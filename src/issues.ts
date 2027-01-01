@@ -4,13 +4,17 @@ import type { MarvelEvent } from './types'
 export const ROLES = { prelude: 'Before', core: 'Main issues', tie: 'Tie-ins', after: 'After' }
 export type Role = keyof typeof ROLES
 /** Issues of one series that play one role in an event. */
-export interface Run { role: Role; series: string; numbers: string[] }
+export interface Run { role: Role; series: string; numbers: string[]; year?: number }
 /**
  * `page` is the Marvel Database wiki page the facts come from. Where the wiki gives an issue no role,
  * its cover month decides: well before the event, during it or after it.
  * Events with no entry show only the main issues from events.json.
  */
-interface Listed { page: string; runs: [Role, string, string][] }
+interface Listed {
+  page: string
+  /** Role, series, numbers, year of the series' first issue, year of the first issue listed here. */
+  runs: [Role, string, string, number | null, number | null][]
+}
 
 const listed = raw as unknown as Record<string, Listed>
 
@@ -28,7 +32,7 @@ export interface IssueList { runs: Run[]; source?: string; count: number }
 export function issuesOf(e: MarvelEvent): IssueList {
   const l = listed[e.id]
   const runs: Run[] = l
-    ? l.runs.map(([role, series, n]) => ({ role, series, numbers: spread(n) }))
+    ? l.runs.map(([role, series, n, began, ran]) => ({ role, series, numbers: spread(n), year: began ?? ran ?? undefined }))
     : e.core.map((c) => {
         const [, series, n] = c.match(/^(.*?)(?: #(.+))?$/)!
         return { role: 'core', series, numbers: spread(n ?? '') }

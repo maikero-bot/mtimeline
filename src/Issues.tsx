@@ -1,11 +1,14 @@
 import { issuesOf, ROLES, type Role } from './issues'
+import { hasReader, openInReader, wanted } from './reader'
 import type { MarvelEvent } from './types'
 
 /** Every issue known to connect to an event, by the part it plays. */
 export function Issues({ event: e }: { event: MarvelEvent }) {
   const { runs, source, count } = issuesOf(e)
+  const links = hasReader()
   return (
     <>
+      {links && <button type="button" className="open title" onClick={() => openInReader(wanted(e))}>{e.name}</button>}
       <div className="roles">
         {(Object.keys(ROLES) as Role[]).map((role) => {
           const mine = runs.filter((r) => r.role === role)
@@ -15,8 +18,10 @@ export function Issues({ event: e }: { event: MarvelEvent }) {
               <ul>
                 {mine.map((r) => (
                   <li key={r.series}>
-                    <span>{r.series}</span>
-                    {r.numbers.length > 0 && <ol aria-label={`${r.series} issues`}>{r.numbers.map((n) => <li key={n}>{n}</li>)}</ol>}
+                    {links ? <button type="button" className="open" onClick={() => openInReader(wanted(e, r))}>{r.series}</button> : <span>{r.series}</span>}
+                    {r.numbers.length > 0 && <ol aria-label={`${r.series} issues`}>{r.numbers.map((n) => (
+                      <li key={n}>{links ? <button type="button" aria-label={`${r.series} ${n}`} onClick={() => openInReader(wanted(e, { ...r, issue: n }))}>{n}</button> : n}</li>
+                    ))}</ol>}
                   </li>
                 ))}
               </ul>
