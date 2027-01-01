@@ -1,52 +1,26 @@
-import raw from './events.json'
-import type { MarvelEvent, Tier, Universe } from './types'
+import { site } from 'site'
+import type { ComicEvent, Lane, Tier } from './types'
 
-export const events = raw as MarvelEvent[]
+export const events = site.events
 export const byId = new Map(events.map((e) => [e.id, e]))
 
 export const TIERS: Record<Tier, string> = { company: 'Company-wide', line: 'Line crossovers', minor: 'Smaller crossovers' }
 export const TIER_ONE: Record<Tier, string> = { company: 'Company-wide event', line: 'Line crossover', minor: 'Smaller crossover' }
-export const UNIVERSES: Record<Universe, string> = {
-  main: 'Main Marvel universe',
-  ultimate: 'Ultimate (2000 to 2015)',
-  'new-ultimate': 'Ultimate (2023 to 2026)',
-  'marvel-2099': '2099',
-  midnight: 'Midnight',
-  mc2: 'MC2',
-  'new-universe': 'New Universe',
-  'heroes-reborn': 'Heroes Reborn (1996)',
-  zombies: 'Marvel Zombies',
-}
-export const LANES = {
-  company: 'Company-wide',
-  avengers: 'Avengers',
-  'x-men': 'X-Men',
-  'spider-man': 'Spider-Man',
-  cosmic: 'Cosmic',
-  other: 'Street, magic and monsters',
-  ultimate: 'Ultimate',
-  'marvel-2099': '2099',
-  worlds: 'Other universes',
-}
-export type Lane = keyof typeof LANES
-export const laneIds = Object.keys(LANES) as Lane[]
-
-export function laneOf(e: MarvelEvent): Lane {
-  if (e.universe === 'ultimate' || e.universe === 'new-ultimate') return 'ultimate'
-  if (e.universe === 'marvel-2099') return 'marvel-2099'
-  if (e.universe !== 'main') return 'worlds'
-  return e.tier === 'company' ? 'company' : e.line
-}
+export const UNIVERSES = site.universes
+export const LANES = site.lanes
+export type { Lane }
+export const laneIds = Object.keys(LANES)
+export const laneOf = site.laneOf
 
 /** Months since January of year 0, so that a month is a plain number on the axis. */
 export const toMonth = (ym: string) => {
   const [y, m] = ym.split('-').map(Number)
   return y * 12 + m - 1
 }
-export const startOf = (e: MarvelEvent) => toMonth(e.start)
+export const startOf = (e: ComicEvent) => toMonth(e.start)
 /** The end month is included, so the bar stops where the next month begins. */
-export const endOf = (e: MarvelEvent) => toMonth(e.end) + 1
-export const yearOf = (e: MarvelEvent) => Number(e.start.slice(0, 4))
+export const endOf = (e: ComicEvent) => toMonth(e.end) + 1
+export const yearOf = (e: ComicEvent) => Number(e.start.slice(0, 4))
 
 export type Status = 'announced' | 'running'
 export const STATUS: Record<Status, string> = { announced: 'Announced', running: 'In progress' }
@@ -54,12 +28,12 @@ const isoDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padSt
 /** The month, two before the cover month, in which an issue usually goes on sale. */
 const saleMonth = (ym: string) => `${Math.floor((toMonth(ym) - 2) / 12)}-${String(((toMonth(ym) - 2) % 12) + 1).padStart(2, '0')}`
 /** Whether an event is still to come or still running on a day. Nothing for one that is over. */
-export function statusOf(e: MarvelEvent, day = isoDay(new Date())): Status | undefined {
+export function statusOf(e: ComicEvent, day = isoDay(new Date())): Status | undefined {
   const first = e.onSale?.[0] ?? `${saleMonth(e.start)}-01`
   const last = e.onSale?.[1] ?? `${saleMonth(e.end)}-31`
   return day < first ? 'announced' : day <= last ? 'running' : undefined
 }
-export function statusNote(e: MarvelEvent, day?: string): string {
+export function statusNote(e: ComicEvent, day?: string): string {
   const status = statusOf(e, day)
   if (!status) return ''
   const full = (d: string) => `${monthName(+d.slice(5, 7) - 1)} ${+d.slice(8)}, ${d.slice(0, 4)}`
@@ -70,7 +44,7 @@ export function statusNote(e: MarvelEvent, day?: string): string {
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 export const monthName = (m: number) => MONTHS[((m % 12) + 12) % 12]
 
-export function dateLabel(e: MarvelEvent): string {
+export function dateLabel(e: ComicEvent): string {
   const s = toMonth(e.start)
   const n = toMonth(e.end)
   const ys = Math.floor(s / 12)
@@ -80,7 +54,7 @@ export function dateLabel(e: MarvelEvent): string {
   return ys === yn ? `${monthName(s)} to ${monthName(n)} ${yn}` : `${monthName(s)} ${ys} to ${monthName(n)} ${yn}`
 }
 
-export function dateNote(e: MarvelEvent): string {
+export function dateNote(e: ComicEvent): string {
   const parts = [e.note]
   const which = [e.startBasis === 'derived' && 'first', e.endBasis === 'derived' && !e.note?.includes('end month') && 'last'].filter(Boolean)
   if (which.length) {
@@ -102,7 +76,7 @@ const text = new Map(
   ]),
 )
 
-export function matches(e: MarvelEvent, query: string, decade: number | null): boolean {
+export function matches(e: ComicEvent, query: string, decade: number | null): boolean {
   if (decade !== null) {
     const a = Math.floor(toMonth(e.start) / 12)
     const b = Math.floor(toMonth(e.end) / 12)
@@ -114,7 +88,7 @@ export function matches(e: MarvelEvent, query: string, decade: number | null): b
 
 export interface Filters { tiers: Tier[]; place: string }
 /** `place` is "all", "lane:<id>" or "universe:<id>". */
-export function shown(e: MarvelEvent, f: Filters): boolean {
+export function shown(e: ComicEvent, f: Filters): boolean {
   if (!f.tiers.includes(e.tier)) return false
   const [kind, id] = f.place.split(':')
   return kind === 'all' || (kind === 'lane' ? laneOf(e) === id : e.universe === id)

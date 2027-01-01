@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Puts main live, and checks that the live copy is the one just built.
 # `npm run deploy` does the same from a signed-in computer. Cloud sessions use this one, because their
-# proxy signs in to Cloudflare but can't upload asset files: the whole site goes inside a small Worker.
+# proxy signs in to Cloudflare but can't upload asset files: both pages go inside a small Worker.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 stop() { echo "STOP: $1" >&2; exit 1; }
@@ -9,10 +9,10 @@ git fetch -q origin main
 [ -z "$(git status --porcelain)" ] || stop 'there are changes that are not committed'
 [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ] || stop 'this is not the latest main'
 npm run preview:file > /tmp/timeline-build.log 2>&1 || { tail -20 /tmp/timeline-build.log; stop 'the build failed'; }
-if grep -q 'image/jpeg;base64' preview/index.html; then stop 'the page has cover images inside it'; fi
+if grep -q 'image/jpeg;base64' preview/index.html preview/dc/index.html; then stop 'a page has cover images inside it'; fi
 dir=$(mktemp -d)
 trap 'rm -rf "$dir"' EXIT
-cp scripts/worker/* "$dir"; cp preview/index.html "$dir/page.html"; cd "$dir"
+cp scripts/worker/* "$dir"; cp preview/index.html "$dir/page.html"; cp preview/dc/index.html "$dir/dc.html"; cd "$dir"
 api=https://api.cloudflare.com/client/v4/accounts
 # The proxy adds the real sign-in. Wrangler only needs something in its place to start.
 export CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN:-dummy0000000000000000000000000000000000000}
@@ -23,8 +23,8 @@ grep -E 'Deployed|Version' wrangler.log
 for wait in 0 5 10 20; do
   sleep "$wait"
   curl -sf "$api/$account/workers/scripts/marvel-events-timeline/content/v2" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" > back.txt || continue
-  if python3 -c "raise SystemExit(open('page.html', newline='').read().strip() not in open('back.txt', newline='').read())"; then
-    echo 'Live, and the same as the build.'
+  if python3 -c "back = open('back.txt', newline='').read(); raise SystemExit(not all(open(p, newline='').read().strip() in back for p in ('page.html', 'dc.html')))"; then
+    echo 'Live, and both pages are the same as the build.'
     exit 0
   fi
 done

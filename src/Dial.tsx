@@ -1,12 +1,12 @@
 import { Mark } from './Mark'
 import { endOf, laneOf, startOf } from './timeline'
-import type { MarvelEvent } from './types'
+import type { ComicEvent } from './types'
 
 const C = 130
 const at = (turn: number, r: number) => [C + r * Math.sin(turn * 2 * Math.PI), C - r * Math.cos(turn * 2 * Math.PI)]
 
 /** One event as a diagram: its lane at the centre, its months as an arc, its characters as numbered nodes. */
-export function Dial({ event: e }: { event: MarvelEvent }) {
+export function Dial({ event: e }: { event: ComicEvent }) {
   const months = Math.min(12, endOf(e) - startOf(e))
   const from = (startOf(e) % 12) / 12
   const gap = 0.006

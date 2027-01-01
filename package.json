@@ -3,11 +3,12 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "vite",
-    "test": "vitest run",
+    "test": "vitest run && vitest run --mode dc",
     "typecheck": "tsc",
-    "build": "tsc && vite build",
+    "build": "tsc && vite build && vite build --mode dc",
     "preview:file": "npm run build && node scripts/inline.mjs",
-    "deploy": "npm run build && npx wrangler deploy"
+    "deploy": "npm run build && npx wrangler deploy",
+    "dev:dc": "vite --mode dc"
   },
   "dependencies": {
     "react": "^19.3.1",

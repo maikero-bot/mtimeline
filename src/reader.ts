@@ -1,4 +1,4 @@
-import type { MarvelEvent } from './types'
+import type { ComicEvent } from './types'
 
 /** What a comic reader app that shows this page inside it can be asked to open. */
 export interface Wanted {
@@ -22,7 +22,7 @@ declare global {
 /** True only inside such an app. In a normal browser nothing links anywhere. */
 export const hasReader = () => window.comicReader?.version === 1
 
-export function wanted(e: MarvelEvent, from?: { series: string; issue?: string; year?: number }): Wanted {
+export function wanted(e: ComicEvent, from?: { series: string; issue?: string; year?: number }): Wanted {
   const eventStart = Number(e.start.slice(0, 4))
   const eventEnd = Number(e.end.slice(0, 4))
   return {

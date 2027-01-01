@@ -17,6 +17,14 @@ const TIMELINES = [
     wanted: 'scripts/covers-wanted.json',
     sources: ['en.wikipedia.org', 'marvel.fandom.com', 'www.marvel.com', 'aiptcomics.com', 'bleedingcool.com', 'www.comicsbeat.com', 'graphicpolicy.com', 'icv2.com', 'www.laughingplace.com'],
   },
+  {
+    name: 'DC',
+    events: 'src/dc/events.json',
+    issues: 'src/dc/issues.json',
+    covers: 'src/dc/covers.json',
+    wanted: 'scripts/covers-wanted-dc.json',
+    sources: ['en.wikipedia.org', 'comicvine.gamespot.com', 'dc.fandom.com', 'www.dc.com', 'dc.com', 'aiptcomics.com', 'bleedingcool.com', 'www.comicsbeat.com', 'www.howtolovecomics.com'],
+  },
 ]
 const MOST_NEW = 8
 const option = (name) => process.argv[process.argv.indexOf(name) + 1]

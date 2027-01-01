@@ -1,10 +1,14 @@
-// Folds the built site into one HTML file, for previews that cannot serve assets.
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
-let html = readFileSync('dist/index.html', 'utf8')
-const read = (p) => readFileSync('dist/' + p.replace(/^\.\//, ''), 'utf8')
-let js = ''
-html = html.replace(/<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/, (_, p) => ((js = read(p)), ''))
-html = html.replace(/<link rel="stylesheet"[^>]*href="(\.\/[^"]+)"[^>]*>/, (_, p) => `<style>${read(p)}</style>`)
-html = html.replace('</body>', () => `<script type="module">${js.replaceAll('</script', '<\\/script')}</script></body>`)
-mkdirSync('preview', { recursive: true })
-writeFileSync('preview/index.html', html)
+// Folds each built page into one HTML file, for previews and Workers that cannot serve assets.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+
+for (const page of ['index.html', 'dc/index.html']) {
+  const read = (p) => readFileSync(join('dist', dirname(page), p), 'utf8')
+  let js = ''
+  const html = readFileSync(join('dist', page), 'utf8')
+    .replace(/<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/, (_, p) => ((js = read(p)), ''))
+    .replace(/<link rel="stylesheet"[^>]*href="(\.[^"]+)"[^>]*>/, (_, p) => `<style>${read(p)}</style>`)
+    .replace('</body>', () => `<script type="module">${js.replaceAll('</script', '<\\/script')}</script></body>`)
+  mkdirSync(dirname(join('preview', page)), { recursive: true })
+  writeFileSync(join('preview', page), html)
+}
