@@ -1,6 +1,6 @@
 import { useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref } from 'react'
 import { Mark } from './Mark'
-import { dateLabel, endOf, LANES, laneIds, laneOf, monthName, pack, startOf } from './timeline'
+import { dateLabel, endOf, LANES, laneIds, laneOf, monthName, pack, startOf, type Lane } from './timeline'
 import type { MarvelEvent } from './types'
 
 export interface TimelineHandle {
@@ -17,13 +17,27 @@ const SPAN = LAST - FIRST
 const MIN = 7
 const MAX = 60
 const AXIS = 40
-/** Width of the lane names, which stay put at the left edge. */
-const SIDE = 132
+/** Width of the lane names, which stay put at the left edge, in full and as marks only. */
+const WIDE = 168
+const SLIM = 54
+/** Height of a folded lane's strip, without its margins. */
+const FOLDED = 32
 /** Same as .event in app.css, to measure labels before they are drawn. */
 const FONTS = { company: '600 15px Jost, Futura, sans-serif', line: '500 15px Jost, Futura, sans-serif', minor: '400 15px Jost, Futura, sans-serif' }
 /** Half the circle that marks an event's first month. */
 const R = 8
 const smooth = (): ScrollBehavior => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')
+
+const KEY = 'timeline-lanes'
+interface Saved { folded: Lane[]; slim: boolean }
+function load(): Saved {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY) ?? '{}')
+    return { folded: laneIds.filter((l) => s.folded?.includes(l)), slim: s.slim === true }
+  } catch {
+    return { folded: [], slim: false }
+  }
+}
 
 interface Props {
   ref: Ref<TimelineHandle>
@@ -43,6 +57,14 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
   const [fontTick, setFontTick] = useState(0)
   // The month to hold still, and where on screen, while the zoom changes.
   const anchor = useRef<{ month: number; at: number } | null>(null)
+  const [{ folded, slim }, setSide] = useState(load)
+  const SIDE = slim ? SLIM : WIDE
+  const sideRef = useRef(SIDE)
+  sideRef.current = SIDE
+  const foldedRef = useRef(folded)
+  foldedRef.current = folded
+  // An event to scroll to once its lane has unfolded.
+  const waiting = useRef<MarvelEvent | null>(null)
   const ppmRef = useRef(ppm)
   ppmRef.current = ppm
 
@@ -50,12 +72,13 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
     const el = box.current!
     const p = Math.min(MAX, Math.max(MIN, next))
     if (p === ppmRef.current) return
-    anchor.current = { month: (el.scrollLeft + at - SIDE) / ppmRef.current, at }
+    anchor.current = { month: (el.scrollLeft + at - sideRef.current) / ppmRef.current, at }
     setPpm(p)
   }
 
   const track = () => {
     const el = box.current!
+    const SIDE = sideRef.current
     thumb.current!.style.left = `${(el.scrollLeft / (el.scrollWidth - SIDE)) * 100}%`
     thumb.current!.style.width = `${Math.min(1, (el.clientWidth - SIDE) / (el.scrollWidth - SIDE)) * 100}%`
   }
@@ -65,7 +88,37 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
     if (a) box.current!.scrollLeft = a.month * ppm + SIDE - a.at
     anchor.current = null
     track()
-  }, [ppm])
+  }, [ppm, SIDE])
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({ folded, slim }))
+    } catch {
+      // Storage can be turned off. The lanes still fold, they just aren't remembered.
+    }
+    const e = waiting.current
+    waiting.current = null
+    if (e) reveal(e)
+  }, [folded, slim])
+
+  const reveal = (e: MarvelEvent) => {
+    const el = box.current!
+    const lane = laneOf(e)
+    if (foldedRef.current.includes(lane)) {
+      waiting.current = e
+      setSide((s) => ({ ...s, folded: s.folded.filter((l) => l !== lane) }))
+      return
+    }
+    const node = el.querySelector<HTMLElement>(`[data-id="${e.id}"]`)
+    if (!node) return
+    const v = el.getBoundingClientRect()
+    const r = node.getBoundingClientRect()
+    const go: ScrollToOptions = { behavior: smooth() }
+    if (r.left < v.left + sideRef.current + 10 || r.right > v.right - 30) go.left = el.scrollLeft + r.left - v.left - v.width / 3
+    if (r.top < v.top + AXIS + 4 || r.bottom > v.bottom - 20) go.top = el.scrollTop + r.top - v.top - v.height / 2
+    if (go.left !== undefined || go.top !== undefined) el.scrollTo(go)
+  }
+  const fold = (id: Lane) => setSide((s) => ({ ...s, folded: s.folded.includes(id) ? s.folded.filter((l) => l !== id) : [...s.folded, id] }))
 
   useEffect(() => {
     const el = box.current!
@@ -99,17 +152,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
     showDecade(d) {
       box.current!.scrollTo({ left: d === null ? 0 : (d * 12 - FIRST) * ppmRef.current - 24, behavior: smooth() })
     },
-    reveal(e) {
-      const el = box.current!
-      const node = el.querySelector<HTMLElement>(`[data-id="${e.id}"]`)
-      if (!node) return
-      const v = el.getBoundingClientRect()
-      const r = node.getBoundingClientRect()
-      const go: ScrollToOptions = { behavior: smooth() }
-      if (r.left < v.left + SIDE + 10 || r.right > v.right - 30) go.left = el.scrollLeft + r.left - v.left - v.width / 3
-      if (r.top < v.top + AXIS + 4 || r.bottom > v.bottom - 20) go.top = el.scrollTop + r.top - v.top - v.height / 2
-      if (go.left !== undefined || go.top !== undefined) el.scrollTo(go)
-    },
+    reveal,
   }), [])
 
   const widths = useMemo(() => {
@@ -138,8 +181,9 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
   }, [events, ppm, widths])
 
   // Rows stretch to fill the height there is, within reason.
-  const rowCount = lanes.reduce((n, l) => n + l.count, 0)
-  const row = Math.min(42, Math.max(29, Math.floor((height - AXIS - lanes.length * 10) / Math.max(1, rowCount))))
+  const spread = lanes.filter((l) => !folded.includes(l.id))
+  const rowCount = spread.reduce((n, l) => n + l.count, 0)
+  const row = Math.min(42, Math.max(29, Math.floor((height - AXIS - lanes.length * 13 - (lanes.length - spread.length) * FOLDED) / Math.max(1, rowCount))))
 
   const ticks = useMemo(() => {
     const out: { m: number; text: string; year: boolean }[] = []
@@ -196,17 +240,34 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
       >
         <div className="world" style={{ width: SPAN * ppm + SIDE, minHeight: '100%' }}>
           <div className="axis" style={{ height: AXIS }}>
-            <div className="corner" style={{ width: SIDE }} />
+            <div className="corner" style={{ width: SIDE }}>
+              <button type="button" aria-expanded={!slim} title={slim ? 'Show subject names' : 'Hide subject names'} aria-label="Subject names" onClick={() => setSide((s) => ({ ...s, slim: !s.slim }))}>
+                {!slim && 'Subjects'}
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={slim ? 'M2 2l5 5-5 5M7 2l5 5-5 5' : 'M12 2L7 7l5 5M7 2L2 7l5 5'} /></svg>
+              </button>
+            </div>
             {ticks.map((t) => <span key={t.m} className={t.year ? 'year' : 'month'} style={{ left: (t.m - FIRST) * ppm + SIDE }}>{t.text}</span>)}
           </div>
           <div className="lines" aria-hidden="true">
             {ticks.filter((t) => t.year).map((t) => <i key={t.m} style={{ left: (t.m - FIRST) * ppm + SIDE }} />)}
             <i className="today" style={{ left: (today - FIRST) * ppm + SIDE }} />
           </div>
-          {lanes.map((l) => (
-            <section key={l.id} className="lane" aria-label={LANES[l.id]}>
-              <h2 style={{ width: SIDE }}><Mark lane={l.id} size={34} />{LANES[l.id]}</h2>
-              <div className="relative" style={{ width: SPAN * ppm, height: l.count * row }}>
+          {lanes.map((l) => {
+            const shut = folded.includes(l.id)
+            return (
+            <section key={l.id} className={`lane${shut ? ' shut' : ''}`} aria-label={LANES[l.id]}>
+              <h2 style={{ width: SIDE }}>
+                <button type="button" aria-expanded={!shut} aria-label={LANES[l.id]} title={`${shut ? 'Expand' : 'Collapse'} ${LANES[l.id]}`} onClick={() => fold(l.id)}>
+                  <Mark lane={l.id} size={30} />
+                  {!slim && <span>{LANES[l.id]}</span>}
+                  {!slim && <svg width="11" height="11" viewBox="0 0 11 11" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={shut ? 'M0 5.5h11M5.5 0v11' : 'M0 5.5h11'} /></svg>}
+                </button>
+              </h2>
+              {shut ? (
+                <div className="strip" aria-hidden="true" style={{ width: SPAN * ppm, height: FOLDED }}>
+                  {l.items.map(({ e, x, bar }) => <i key={e.id} className={`${e.tier}${hits.has(e.id) ? '' : ' dim'}`} style={{ left: x, width: bar }} />)}
+                </div>
+              ) : <div className="relative" style={{ width: SPAN * ppm, height: l.count * row }}>
                 {l.items.map(({ e, x, bar, w, shift }) => (
                   <button
                     type="button"
@@ -224,9 +285,10 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
                     <span>{e.name}</span>
                   </button>
                 ))}
-              </div>
+              </div>}
             </section>
-          ))}
+            )
+          })}
         </div>
       </div>
       <div
