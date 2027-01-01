@@ -1,0 +1,102 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { site } from 'site'
+import { Book as BookPanel } from './BookPanel'
+import { entity, groupBooks, load, MONTHS, monthsOf, plural, type Book, type Entity, type Index, type Kind, type Route, type Series, type Shelf } from './data'
+import { Flow, type FlowHandle } from './Flow'
+
+/** Every comic by month, or only those of one character, creator or title. */
+export function Comics({ route, narrow }: { route: Route; narrow: boolean }) {
+  const [index, setIndex] = useState<Index>()
+  const [failed, setFailed] = useState(false)
+  const [one, setOne] = useState<Entity | null>()
+  const [shelves, setShelves] = useState<Record<number, Shelf>>({})
+  const [open, setOpen] = useState<Book>()
+  const flow = useRef<FlowHandle>(null)
+  const id = route.view === 'all' ? undefined : route.id
+
+  useEffect(() => {
+    load<Index>('index').then((i) => (i ? setIndex(i) : setFailed(true)), () => setFailed(true))
+  }, [])
+  useEffect(() => {
+    setOpen(undefined)
+    setOne(undefined)
+    if (route.view === 'all') return
+    let here = true
+    entity(route.view, route.id).then((e) => here && setOne(e ?? null), () => here && setFailed(true))
+    return () => { here = false }
+  }, [route.view, id])
+  useEffect(() => {
+    const esc = (ev: KeyboardEvent) => ev.key === 'Escape' && setOpen(undefined)
+    addEventListener('keydown', esc)
+    return () => removeEventListener('keydown', esc)
+  }, [])
+
+  const all = route.view === 'all'
+  const months = useMemo(() => (index ? monthsOf(index) : []), [index])
+  const groups = useMemo(() => {
+    if (!all) return one ? groupBooks(one.books) : []
+    return months.map((g) => ({ ...g, books: shelves[g.year]?.books.filter((b) => b[4] === g.month) }))
+  }, [all, one, months, shelves])
+  const fetching = useRef(new Set<number>())
+  const fetchYears = useCallback((years: number[]) => {
+    if (!all) return
+    for (const y of years) {
+      if (fetching.current.has(y)) continue
+      fetching.current.add(y)
+      load<Shelf>(`year/${y}`).then((s) => s && setShelves((now) => ({ ...now, [y]: s })), () => { fetching.current.delete(y); setFailed(true) })
+    }
+  }, [all])
+  const seriesOf = (b: Book): Series | undefined => (all ? shelves[b[3]] : one)?.series[b[1]]
+
+  // Start at the month in the address, or else at the newest comics. A person's or title's list starts at the beginning.
+  const at = route.view === 'all' ? route.at : undefined
+  const ready = groups.length > 0
+  useEffect(() => {
+    if (!ready) return
+    const [y, m] = at ? at.split('-').map(Number) : all ? [months.at(-1)!.year, 1] : [0]
+    flow.current?.go(y, m)
+  }, [ready, at, all, id])
+
+  if (failed) return <p className="empty">The list of comics didn’t load. Reload the page to try again.</p>
+  if (!index || (!all && one === undefined)) return <p className="empty">Loading</p>
+  if (!all && !one) return <p className="empty">That page doesn’t exist any more. Search for the name above.</p>
+
+  const years = Object.keys(index.years).map(Number)
+  const range: [number, number] = [Math.min(...years), Math.max(...years)]
+  const total = months.reduce((n, g) => n + g.count, 0)
+  const cast = Object.values(index.years).reduce((n, y) => n + y.cast, 0)
+  const have = [...new Set(groups.map((g) => g.year))]
+  const first = have[0]
+  const last = have.at(-1)
+  return (
+    <>
+      <div className="comics">
+        <div className="about">
+          <h2>{one ? one.name : `Every ${site.publisher} comic`}</h2>
+          <p>
+            {one
+              ? <>{ROLE[route.view as Kind]}{one.note && `, ${one.note}`}. {plural(one.books.length)}, {first === last ? first : `${first} to ${last}`}.</>
+              : <>{plural(total)}, {range[0]} to {range[1]}.</>}
+            {route.view === 'character' && <> Counts only comics whose character list names them. {Math.round((cast / total) * 100)}% of {site.publisher}’s comics have one, so some appearances are missing.</>}
+          </p>
+          <div className="jump">
+            <label>Year <select className="btn" value="" onChange={(ev) => flow.current?.go(Number(ev.target.value))}><option value="" disabled>Go to</option>{have.map((y) => <option key={y}>{y}</option>)}</select></label>
+            {all && <MonthPick onPick={(m) => (location.hash = `/all/${m}`)} years={have} />}
+          </div>
+        </div>
+        <Flow ref={flow} key={`${route.view} ${id}`} groups={groups} seriesOf={seriesOf} narrow={narrow} label={one ? `Comics of ${one.name}` : `Every ${site.publisher} comic by cover month`} selected={open?.[0]} onYears={fetchYears} onOpen={setOpen} range={range} />
+        <p className="source">
+          {one ? 'Placed' : 'Every series is listed once per issue, without reprint books or variant covers. Placed'} by cover date. Data from the <a href="https://www.comics.org/">Grand Comics Database™</a> as of {day(index.asOf)}, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+        </p>
+      </div>
+      {open && <BookPanel key={open[0]} book={open} series={seriesOf(open)} onClose={() => setOpen(undefined)} />}
+    </>
+  )
+}
+
+const ROLE: Record<Kind, string> = { character: 'Character', creator: 'Creator', title: 'Title' }
+export const day = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}` }
+
+function MonthPick({ years, onPick }: { years: number[]; onPick(ym: string): void }) {
+  return <label>Month <input className="btn" type="month" min={`${years[0]}-01`} max={`${years.at(-1)}-12`} onChange={(ev) => /^\d{4}-\d\d$/.test(ev.target.value) && onPick(ev.target.value)} /></label>
+}

@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { site } from 'site'
+import { Comics } from './comics/Comics'
+import { routeOf } from './comics/data'
+import { Find } from './comics/Find'
 import { Across, type TimelineHandle } from './Across'
 import { Detail } from './Detail'
 import { Down } from './Down'
@@ -32,6 +35,9 @@ export function App() {
   const [open, setOpen] = useState(false)
   const [selected, setSelected] = useState<string | null>(fromHash)
   const line = useRef<TimelineHandle>(null)
+  const [route, setRoute] = useState(() => routeOf(location.hash))
+  const [finding, setFinding] = useState(false)
+  const box = useRef<HTMLFormElement>(null)
 
   const events = useMemo(() => all.filter((e) => shown(e, { tiers, place })), [tiers, place])
   const found = useMemo(() => events.filter((e) => matches(e, query, decade)), [events, query, decade])
@@ -45,8 +51,15 @@ export function App() {
   }, [])
 
   useEffect(() => {
-    const sync = () => setSelected(fromHash())
-    const esc = (ev: KeyboardEvent) => ev.key === 'Escape' && close()
+    const sync = () => {
+      setRoute(routeOf(location.hash))
+      setSelected(fromHash())
+    }
+    const esc = (ev: KeyboardEvent) => {
+      if (ev.key !== 'Escape') return
+      setFinding(false)
+      if (!routeOf(location.hash)) close()
+    }
     addEventListener('hashchange', sync)
     addEventListener('keydown', esc)
     return () => {
@@ -70,6 +83,16 @@ export function App() {
     return () => clearTimeout(t)
   }, [query, place, first])
 
+  useEffect(() => {
+    const away = (ev: Event) => !box.current?.contains(ev.target as Node) && setFinding(false)
+    addEventListener('pointerdown', away)
+    addEventListener('focusin', away)
+    return () => {
+      removeEventListener('pointerdown', away)
+      removeEventListener('focusin', away)
+    }
+  }, [])
+
   const select = (id: string) => {
     location.hash = id
     setSelected(id)
@@ -83,22 +106,34 @@ export function App() {
   return (
     <div className="flex h-full flex-col">
       <header>
-        <h1>{site.publisher} events timeline</h1>
+        <h1>{site.publisher} {route ? 'comics' : 'events'} timeline</h1>
         <nav className="pages" aria-label="Publisher">
           {site.pages.map((p) => <a key={p.name} href={p.href} aria-current={p.href ? undefined : 'page'}>{p.name}</a>)}
         </nav>
-        <form className="search" role="search" onSubmit={(ev) => { ev.preventDefault(); if (first) select(first.id) }}>
-          <label htmlFor="q" className="sr-only">Search events, characters or creators</label>
-          <input id="q" type="search" placeholder="Event, character or creator" autoComplete="off" value={query} onChange={(ev) => setQuery(ev.target.value)} />
+        <nav className="pages" aria-label="View">
+          <a href="#" onClick={(ev) => { ev.preventDefault(); location.hash = '' }} aria-current={route ? undefined : 'page'}>Events</a>
+          <a href="#/all" aria-current={route ? 'page' : undefined}>Every comic</a>
+        </nav>
+        <form ref={box} className="search" role="search" onSubmit={(ev) => { ev.preventDefault(); if (route) box.current?.querySelector<HTMLElement>('.found a')?.click(); else if (first) { select(first.id); setFinding(false) } }}>
+          <label htmlFor="q" className="sr-only">Search events, characters, creators or titles</label>
+          <input id="q" type="search" placeholder="Character, creator, title or event" autoComplete="off" value={query} onFocus={() => setFinding(true)} onChange={(ev) => { setQuery(ev.target.value); setFinding(true) }} />
+          {finding && query.trim() && (
+            <div className="found">
+              {found.length > 0 && found.length < all.length && (
+                <section><h3>Events</h3><ul>{found.slice(0, 5).map((e) => <li key={e.id}><a href={`#${e.id}`} onClick={() => setFinding(false)}><b>{e.name}</b><span>{e.start.slice(0, 4)}</span></a></li>)}</ul></section>
+              )}
+              <Find query={query} onPick={() => setFinding(false)} />
+            </div>
+          )}
         </form>
-        {narrow && <button type="button" className="btn" aria-expanded={open} aria-controls="filters" onClick={() => setOpen(!open)}>Filters{filters > 0 && ` (${filters})`}</button>}
-        {!narrow && (
+        {narrow && !route && <button type="button" className="btn" aria-expanded={open} aria-controls="filters" onClick={() => setOpen(!open)}>Filters{filters > 0 && ` (${filters})`}</button>}
+        {!narrow && !route && (
           <div className="chips zoom" role="group" aria-label="Zoom">
             <button type="button" className="btn square" onClick={() => line.current?.zoomBy(1 / 1.5)} aria-label="Zoom out">−</button>
             <button type="button" className="btn square" onClick={() => line.current?.zoomBy(1.5)} aria-label="Zoom in">+</button>
           </div>
         )}
-        {(!narrow || open) && (
+        {!route && (!narrow || open) && (
           <div id="filters">
             <div className="chips" role="group" aria-label="Decade">
               <button type="button" className="btn" aria-pressed={decade === null} onClick={() => pickDecade(null)}>All years</button>
@@ -121,15 +156,15 @@ export function App() {
         )}
       </header>
       <main className="relative flex min-h-0 flex-1">
-        {narrow ? <Down ref={line} events={found} selected={selected} onSelect={select} /> : (
+        {route ? <Comics route={route} narrow={narrow} /> : narrow ? <Down ref={line} events={found} selected={selected} onSelect={select} /> : (
           <Across ref={line} events={events} hits={hits} selected={selected} onSelect={select} />
         )}
-        {event && <Detail event={event} events={found} onSelect={select} onClose={close} />}
+        {!route && event && <Detail event={event} events={found} onSelect={select} onClose={close} />}
       </main>
-      <footer>
+      {!route && <footer>
         <span role="status">{found.length === 0 ? 'No events match. Try another name or fewer filters.' : found.length === all.length ? `${all.length} events` : `${found.length} of ${all.length} events`}</span>
         <span>{narrow ? `Placed by cover date. ${site.footnote}` : `Placed by cover date. Scroll or drag to move, Ctrl and scroll to zoom, Shift and scroll for lower lanes. ${site.footnote}`}</span>
-      </footer>
+      </footer>}
     </div>
   )
 }
