@@ -14,15 +14,18 @@ export function spread(numbers: string): string[] {
   })
 }
 
+/** The main issues as named on the event itself, such as "Fables #1-150". */
+export const coreRuns = (e: ComicEvent): Run[] => e.core.map((c) => {
+  const [, series, n] = c.match(/^(.*?)(?: #(.+))?$/)!
+  return { role: 'core', series, numbers: spread(n ?? '') }
+})
+
 export interface IssueList { runs: Run[]; source?: ReturnType<typeof site.sourceOf>; count: number }
 
 export function issuesOf(e: ComicEvent): IssueList {
   const l = site.issues[e.id]
   const runs: Run[] = l
     ? l.runs.map(([role, series, n, began, ran]) => ({ role, series, numbers: spread(n), year: began ?? ran ?? undefined }))
-    : e.core.map((c) => {
-        const [, series, n] = c.match(/^(.*?)(?: #(.+))?$/)!
-        return { role: 'core', series, numbers: spread(n ?? '') }
-      })
+    : coreRuns(e)
   return { runs, source: l && site.sourceOf(l), count: runs.reduce((n, r) => n + r.numbers.length, 0) }
 }
