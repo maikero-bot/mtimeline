@@ -97,6 +97,8 @@ export interface Site {
   sourceOf(l: Listed): { url: string; name: string; note: string }
   /** Shown under the writers and artists. */
   creditsNote?: string
+  /** A source whose license asks to be named on the page. */
+  attribution?: { text: string; name: string; url: string; license: string; licenseUrl: string }
   footnote: string
   events: ComicEvent[]
   issues: Record<string, Listed | undefined>

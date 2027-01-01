@@ -53,8 +53,9 @@ Left out on purpose: the yearly JLA and JSA team-ups before 1982, relaunches tha
 `src/vertigo/titles.json` has one entry per title, with the fields of an event. Lanes are formats (`line`) and the filter also has families of titles (`universe`).
 
 - The list of titles, issue ranges and dates come from Wikipedia's [list of Vertigo publications](https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications), compared with the [DC Database wiki](https://dc.fandom.com). A date is `listed` when the wiki's cover month agrees and `list` when only Wikipedia gives it. Where the two are more than a month apart, the title's note says so.
-- Writers and artists are the four with the most issues, from the wiki's issue pages, or from Wikipedia where the wiki has none. Around twenty titles, mostly samplers, name nobody.
+- Writers and artists are the four with the most issues, from the wiki's issue pages, or from Wikipedia where the wiki has none. A few samplers name nobody.
+- Some titles (previews and special editions above all), the dates of most graphic novels and some credits come from the [Grand Comics Database](https://www.comics.org/), April 2026 data, used and adapted under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The page says so too.
 - Series that began elsewhere and moved to Vertigo, such as The Sandman, count from their first issue under the name.
 - Announced titles without a date have the basis `none`. They sit in the middle of 2027 only so that they can be found.
 
-Left out on purpose: collected editions, softcover or deluxe reissues of Vertigo's own books, and The Sandman Universe titles published by DC Black Label.
+Left out on purpose: collected editions, softcover, deluxe or omnibus reissues of Vertigo's own books, and The Sandman Universe titles published by DC Black Label.

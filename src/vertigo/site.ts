@@ -64,6 +64,13 @@ export const site: Site = {
   lanesKey: 'timeline-lanes-vertigo',
   sourceOf: (l) => ({ url: l.page, name: 'the source', note: '' }),
   creditsNote: 'Names the writers and artists with the most issues, up to four of each.',
+  attribution: {
+    text: 'Some titles, dates and credits come from the',
+    name: 'Grand Comics Database',
+    url: 'https://www.comics.org/',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
   footnote: 'Collected editions and reissues are left out. Unofficial fan project.',
   events: titles as ComicEvent[],
   issues: {},
