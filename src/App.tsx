@@ -7,6 +7,7 @@ import { Across, type TimelineHandle } from './Across'
 import { Detail } from './Detail'
 import { Down } from './Down'
 import { byId, events as all, LANES, matches, shown, TIERS, UNIVERSES, WORDS } from './timeline'
+import { pagesFrom } from './pages'
 import type { Tier } from './types'
 
 const TIER_IDS = Object.keys(TIERS) as Tier[]
@@ -110,13 +111,12 @@ export function App() {
     <div className="flex h-full flex-col">
       <header>
         <h1>{route ? `${site.publisher} comics timeline` : WORDS.heading}</h1>
-        <nav className="pages" aria-label="Publisher">
-          {site.pages.map((p) => <a key={p.name} href={p.href} aria-current={p.href ? undefined : 'page'}>{p.name}</a>)}
+        <nav className="pages" aria-label="Timelines">
+          {pagesFrom(site.at, !!route).map((p) => (
+            <a key={p.name} href={p.href} aria-current={p.current ? 'page' : undefined}
+              onClick={p.href === '#' ? (ev) => { ev.preventDefault(); close(); setRoute(null) } : undefined}>{p.name}</a>
+          ))}
         </nav>
-        {EVERY && <nav className="pages" aria-label="View">
-          <a href="#" onClick={(ev) => { ev.preventDefault(); location.hash = '' }} aria-current={route ? undefined : 'page'}>Events</a>
-          <a href="#/all" aria-current={route ? 'page' : undefined}>Every comic</a>
-        </nav>}
         <form ref={box} className="search" role="search" onSubmit={(ev) => { ev.preventDefault(); if (route) box.current?.querySelector<HTMLElement>('.found a')?.click(); else if (first) { select(first.id); setFinding(false) } }}>
           <label htmlFor="q" className="sr-only">Search: {EVERY ? 'character, creator, title or event' : WORDS.search}</label>
           <input id="q" type="search" placeholder={EVERY ? 'Character, creator, title or event' : WORDS.search} autoComplete="off" value={query} onFocus={() => setFinding(true)} onChange={(ev) => { setQuery(ev.target.value); setFinding(true) }} />

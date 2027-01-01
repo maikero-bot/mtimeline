@@ -112,7 +112,7 @@ export function Flow({ ref, groups, seriesOf, narrow, label, selected, onYears, 
                       return (
                         <li key={b[0]}>
                           <button type="button" aria-pressed={selected === b[0]} onClick={() => onOpen(b)} title={`${s?.[0]} ${b[2]}`}>
-                            {g.month === undefined && <i>{b[4] ? MONTHS[b[4] - 1].slice(0, 3) : ''}</i>}
+                            {g.month === undefined && g.books!.some((x) => x[4]) && <i>{b[4] ? MONTHS[b[4] - 1].slice(0, 3) : ''}</i>}
                             <span>{s?.[0]}</span><b>{b[2]}</b>
                           </button>
                         </li>
@@ -143,7 +143,7 @@ function after(starts: number[], point: number) {
 }
 
 /** One bar per year, as tall as the number of comics. Drag or use the arrow keys to move. */
-function Years({ groups, range: [first, last], now, go }: { groups: Group[]; range: [number, number]; now: number; go(year: number): void }) {
+export function Years({ groups, range: [first, last], now, go }: { groups: Group[]; range: [number, number]; now: number; go(year: number): void }) {
   const counts = useMemo(() => countYears(groups), [groups])
   const n = last - first + 1
   const top = Math.max(1, ...counts.values())
@@ -161,7 +161,7 @@ function Years({ groups, range: [first, last], now, go }: { groups: Group[]; ran
     go(step && step < 0 ? have.findLast((y) => y <= to) ?? have[0] : have.find((y) => y >= to) ?? have.at(-1)!)
   }
   return (
-    <div className="skyline" role="slider" tabIndex={0} aria-label="Year" aria-valuemin={first} aria-valuemax={last} aria-valuenow={now} aria-valuetext={`${now}, ${counts.get(now) ?? 0} comics`}
+    <div className="skyline" role="slider" tabIndex={0} aria-label="Year" aria-valuemin={first} aria-valuemax={last} aria-valuenow={now} aria-valuetext={`${now}: ${counts.get(now) ?? 0}`}
       onKeyDown={keys} onPointerDown={(ev) => { ev.currentTarget.setPointerCapture(ev.pointerId); pick(ev) }} onPointerMove={(ev) => ev.buttons && pick(ev)}>
       {Array.from({ length: n }, (_, i) => first + i).map((y) => (
         <div key={y} className={y === now ? 'now' : undefined} title={`${y}: ${counts.get(y) ?? 0}`}>

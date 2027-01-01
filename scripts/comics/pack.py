@@ -6,6 +6,7 @@ The SQLite file is what extract.py makes: tables series, issue, credit and cast 
 Every file is fetched whole, so each holds one thing a reader can ask for:
 
     marvel/index            comics per month
+    marvel/titles           every series
     marvel/year/1991        every comic of a year
     marvel/find/spi         names with a word that starts with "spi"
     marvel/character/12     lists for 64 neighbouring ids, or 1 where a long list has its own file
@@ -15,7 +16,7 @@ Every file is fetched whole, so each holds one thing a reader can ask for:
 src/comics/data.ts reads them. Keep the two in step.
 """
 import json, re, sqlite3, sys, unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 GROUP = 64
@@ -33,6 +34,16 @@ def group(key):
     return str(int(key) // GROUP) if key.isdigit() else key[:3]
 
 
+def kind_of(form, count):
+    if re.search('ongoing|on-going', form):
+        return 'ongoing'
+    if re.search('limited|mini|maxi', form):
+        return 'limited'
+    if count == 1 or re.search('one-shot|graphic novel', form):
+        return 'one'
+    return 'ongoing' if count > 12 else 'limited'
+
+
 def pack(db, company, write):
     series = {r[0]: [r[1], r[2] or 0] + ([r[3]] if r[3] else []) for r in db.execute('SELECT id, name, began, imprint FROM series WHERE company = ?', [company])}
     books, extra = {}, {}
@@ -46,10 +57,29 @@ def pack(db, company, write):
         e['books'].append(book)
         e['series'][book[1]] = series[book[1]]
 
-    for i, key, name, note in db.execute('SELECT issue, who, name, note FROM "cast" ORDER BY rowid'):
-        if i in books:
-            extra[i]['cast'].append([str(key), name + (f' ({note})' if note else '')])
+    # A name found in one comic only, and only as text, has no page of its own.
+    times = Counter(w for w, in db.execute("SELECT who FROM \"cast\" WHERE who LIKE 't%'"))
+    guesses = Counter()
+    for i, key, name, note, shown, again, guess in db.execute('SELECT issue, who, name, note, shown, again, guess FROM "cast" ORDER BY rowid'):
+        if i not in books:
+            continue
+        own = key[0] != 't' or times[key] > 1
+        if shown:
+            # An entity may have only reprints here, and then no page either.
+            extra[i]['cast'].append([key if own else '', name + (f' ({note})' if note else '')])
+        if own and not again:
             add('character', key, name, note, books[i])
+            guesses[key] += guess
+    for key, n in guesses.items():
+        if n:
+            people['character'][key]['guesses'] = n
+    # A bare "Captain Marvel" next to five known ones needs a word of its own.
+    shared = Counter(' '.join(words(e['name'])) for e in people['character'].values())
+    for key, e in people['character'].items():
+        if key[0] == 't' and not e['note'] and shared[' '.join(words(e['name']))] > 1:
+            e['note'] = 'not said which one'
+    for x in extra.values():
+        x['cast'] = [[k if k in people['character'] else '', n] for k, n in x['cast']]
     parts = defaultdict(dict)
     for i, key, name, part in db.execute('SELECT issue, who, name, part FROM credit ORDER BY rowid'):
         if i in books:
@@ -60,7 +90,12 @@ def pack(db, company, write):
         add('creator', key, p['name'], '', books[i] + [', '.join(p['parts'])])
     for b in books.values():
         name, began, *imprint = series[b[1]]
-        add('title', b[1], name, ', '.join([f'began {began}'] * bool(began) + imprint), b)
+        add('title', b[1], name, ', '.join([str(began)] * bool(began) + imprint), b)
+
+    write(f'{company}/titles', sorted(
+        ([sid, name, e['books'][0][3], e['books'][0][4], e['books'][-1][3], e['books'][-1][4], len(e['books']), kind_of(form, len(e['books'])), imprint or '']
+         for sid, name, form, imprint in db.execute('SELECT id, name, format, imprint FROM series WHERE company = ?', [company])
+         for e in [people['title'][str(sid)]]), key=lambda t: (t[2], t[3], t[1])))
 
     years = defaultdict(lambda: {'months': [0] * 13, 'cast': 0})
     shelf = defaultdict(lambda: {'series': {}, 'books': []})
@@ -88,7 +123,7 @@ def pack(db, company, write):
                 groups[group(key)][key] = e
             ys = [b[3] for b in e['books']]
             hit = [kind, key, e['name'], e['note'], len(ys), min(ys), max(ys)]
-            for shard in {w[:SHARD] for w in words(f"{e['name']} {e['note']}")}:
+            for shard in {w[:SHARD] for w in words(f"{e['name']} {e['note'] if kind != 'title' else re.sub(r'[0-9]{4}', '', e['note'])}")}:
                 finds[shard].append(hit)
         for g, es in groups.items():
             write(f'{company}/{kind}/{g}', es)

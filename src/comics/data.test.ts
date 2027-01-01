@@ -29,9 +29,9 @@ test('a short list is grouped by year, a dense one by month', () => {
   expect(groupBooks([...books(1, 3), ...books(1, 2)])).toMatchObject([{ key: '1991', count: 2 }])
   expect(groupBooks([...books(9, 3), ...books(9, 2)]).map((g) => g.key)).toEqual(['1991-2', '1991-3'])
 })
-test('addresses with a slash are comics, others are events', () => {
-  expect(routeOf('#/all/1991-04')).toEqual({ view: 'all', at: '1991-04' })
-  expect(routeOf('#/character/t3fa')).toEqual({ view: 'character', id: 't3fa' })
+test('comics have addresses of their own, others are events', () => {
+  expect(routeOf('#all-1991-04')).toEqual({ view: 'all', at: '1991-04' })
+  expect(routeOf('#character-t3fa0123456')).toEqual({ view: 'character', id: 't3fa0123456' })
   expect(routeOf('#civil-war-2006')).toBeNull()
-  expect(routeOf('#/character')).toBeNull()
+  expect(routeOf('#title-page')).toBeNull()
 })

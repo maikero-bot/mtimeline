@@ -7,20 +7,25 @@ export type Series = [name: string, began: number, imprint?: string]
 export type Kind = 'character' | 'creator' | 'title'
 export type Hit = [kind: Kind, id: string, name: string, note: string, count: number, first: number, last: number]
 export interface Shelf { series: Record<string, Series>; books: Book[] }
-export interface Entity extends Shelf { name: string; note: string }
+/** `guesses` counts the comics that name only "Batman", say, in years when nearly every Batman was this one. */
+export interface Entity extends Shelf { name: string; note: string; guesses?: number }
+export type Sort = 'ongoing' | 'limited' | 'one'
+/** One series: id, name, year and month of its first and last comic, how many there are, kind and imprint. */
+export type Title = [id: number, name: string, y1: number, m1: number, y2: number, m2: number, count: number, sort: Sort, imprint: string]
 export interface Index {
   /** The day the source's copy was made. */
   asOf: string
   /** Comics per month, January first, with those that have no known month at the end. `cast` is how many name their characters. */
   years: Record<string, { months: number[]; cast: number }>
 }
+/** The id is empty for a name with no page of its own. */
 type Who = [id: string, name: string]
 export interface Issue { names: string[]; sale: string; credits: [part: string, who: Who[]][]; cast: Who[] }
 
 declare global {
   interface Window {
-    /** A preview in one file carries its data with it. */
-    comicsData?: Promise<Record<string, unknown>>
+    /** A preview has no server, and brings its own way to get a file. See scripts/comics/preview.py. */
+    comicsFile?: (path: string) => Promise<unknown>
   }
 }
 
@@ -32,8 +37,8 @@ export function load<T>(key: string): Promise<T | undefined> {
   const path = `${company}/${key}`
   let wait = kept.get(path)
   if (!wait) {
-    wait = window.comicsData
-      ? window.comicsData.then((all) => all[path])
+    wait = window.comicsFile
+      ? window.comicsFile(path)
       : fetch(`/data/${path}.json`).then((r) => {
           if (r.status === 404) return undefined
           if (!r.ok) throw new Error(`${r.status}`)
@@ -107,12 +112,14 @@ export const countYears = (groups: Group[]) => {
   return out
 }
 
-export type Route = { view: 'all'; at?: string } | { view: Kind; id: string }
-/** Addresses that start with a slash are for comics. The others name an event. */
+export type Route = { view: 'titles' } | { view: 'all'; at?: string } | { view: Kind; id: string }
+/** The addresses of the comics views. Any other one names an event. */
 export function routeOf(hash: string): Route | null {
-  const [, view, rest] = hash.match(/^#?\/(all|character|creator|title)(?:\/([\w-]+))?$/) ?? []
-  if (!view) return null
-  return view === 'all' ? { view, at: rest } : rest ? { view: view as Kind, id: rest } : null
+  if (/^#(titles|all)$/.test(hash)) return { view: hash.slice(1) as 'titles' | 'all' }
+  const month = hash.match(/^#all-(\d{4}-\d\d)$/)
+  if (month) return { view: 'all', at: month[1] }
+  const one = hash.match(/^#(character|creator|title)-(\d+|t[0-9a-f]{10})$/)
+  return one && { view: one[1] as Kind, id: one[2] }
 }
-export const linkTo = (kind: Kind, id: string) => `#/${kind}/${id}`
+export const linkTo = (kind: Kind, id: string) => `#${kind}-${id}`
 export const plural = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? 'comic' : 'comics'}`
