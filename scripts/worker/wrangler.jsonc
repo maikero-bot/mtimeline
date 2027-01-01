@@ -1,1 +1,9 @@
-{ "name": "marvel-events-timeline", "main": "worker.js", "compatibility_date": "2026-12-01", "workers_dev": true, "preview_urls": false, "rules": [{ "type": "Text", "globs": ["**/*.html"] }] }
+{
+  "name": "marvel-events-timeline",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "rules": [{ "type": "Text", "globs": ["**/*.html"] }],
+  "d1_databases": [{ "binding": "COMICS", "database_name": "comics", "database_id": "not-made-yet" }]
+}

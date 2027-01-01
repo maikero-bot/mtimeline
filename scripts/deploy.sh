@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Puts main live, and checks that the live copy is the one just built.
-# `npm run deploy` does the same from a signed-in computer. Cloud sessions use this one, because their
-# proxy signs in to Cloudflare but can't upload asset files: the pages go inside a small Worker.
+# The pages go inside a small Worker, which also hands out the comics from its database. That way it works in
+# cloud sessions too, whose proxy signs in to Cloudflare but can't upload asset files.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 stop() { echo "STOP: $1" >&2; exit 1; }
 git fetch -q origin main
 [ -z "$(git status --porcelain)" ] || stop 'there are changes that are not committed'
 [ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ] || stop 'this is not the latest main'
+grep -qE '"database_id": "[0-9a-f-]{36}"' scripts/worker/wrangler.jsonc || stop 'scripts/worker/wrangler.jsonc has no database yet'
 npm run preview:file > /tmp/timeline-build.log 2>&1 || { tail -20 /tmp/timeline-build.log; stop 'the build failed'; }
 if grep -q 'image/jpeg;base64' preview/index.html preview/dc/index.html preview/dc/vertigo/index.html; then stop 'a page has cover images inside it'; fi
 dir=$(mktemp -d)

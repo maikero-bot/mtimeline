@@ -3,9 +3,27 @@ import marvel from './page.html'
 import vertigo from './vertigo.html'
 
 const PAGES = { '/': marvel, '/dc/': dc, '/dc/vertigo/': vertigo }
+// The files that scripts/comics/pack.py makes, kept in a database by scripts/comics/upload.py.
+const DATA = /^\/data\/((?:marvel|dc)\/.{1,80})\.json$/
+const JSON_TYPE = { 'content-type': 'application/json; charset=utf-8', 'x-content-type-options': 'nosniff' }
+
+async function data(path, db) {
+  let key
+  try {
+    key = decodeURIComponent(path)
+  } catch {
+    return new Response('Not found', { status: 404 })
+  }
+  const row = await db.prepare('SELECT body FROM file WHERE key = ?').bind(key).first()
+  if (!row) return new Response('null', { status: 404, headers: { ...JSON_TYPE, 'cache-control': 'public, max-age=300' } })
+  return new Response(row.body, { headers: { ...JSON_TYPE, 'cache-control': 'public, max-age=86400' } })
+}
+
 export default {
-  fetch(request) {
+  async fetch(request, env) {
     const { pathname, origin } = new URL(request.url)
+    const file = DATA.exec(pathname)
+    if (file) return data(file[1], env.COMICS)
     if (PAGES[`${pathname}/`]) return Response.redirect(`${origin}${pathname}/`, 301)
     const page = PAGES[pathname]
     if (!page) return new Response('Not found', { status: 404 })
