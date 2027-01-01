@@ -62,7 +62,7 @@ Left out on purpose: collected editions, softcover, deluxe or omnibus reissues o
 
 ## Every comic
 
-"All Marvel" and "All DC" live on the Marvel and DC pages (`src/comics/`), at `#titles` (a bar per title), `#az` (every title from A to Z, with each run and its years), `#all` (every month in a row) and `#date` (everything from one year, or one month of it). `#date-1991`, `#date-1991-04`, `#all-1991-04`, `#title-<id>`, `#character-<id>` and `#creator-<id>` open one thing.
+"All Marvel" and "All DC" live on the Marvel and DC pages (`src/comics/`), at `#titles` (a bar per title), `#az` (every title from A to Z, with each run and its years), `#all` (every month in a row), `#date` (everything from one year, or one month of it) and `#authors` (everyone who wrote a comic). `#date-1991`, `#date-1991-04`, `#all-1991-04`, `#title-<id>`, `#character-<id>` and `#creator-<id>` open one thing. `#author-<id>` is what one person wrote as a timeline, and `#author-<id>-list` the same by title.
 
 The data comes from the [Grand Comics Database™](https://www.comics.org/) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Both must stay named and linked on the page. The packed files are too big for this repository, so they are made by three scripts and kept in a Cloudflare D1 database, which the Worker hands out under `/data/`:
 
@@ -75,4 +75,5 @@ python3 scripts/comics/upload.py data/out                 # sends only what chan
 - US editions in English. Collected editions, books other than graphic novels, and variant covers are left out.
 - A comic sits in its cover month, or only in its year when that is all the source has.
 - An appearance is a story that lists the character. Covers and reprints don't count. About a fifth of the comics have no character list.
+- An author is anyone credited as writer of a story. A story that the source links to an earlier comic on these lists is a reprint, and the author pages leave it out unless asked. Other creator pages include reprints.
 - Characters that share a name stay apart. Where the source gives a bare name such as "Batman", it goes to the character who has at least 95% of the identified uses of it in the three years either side, and the page says how many were placed that way. Otherwise it counts for nobody in particular.
