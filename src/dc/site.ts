@@ -1,4 +1,5 @@
 import type { ComicEvent, Site } from '../types'
+import { eventWords } from '../words'
 import covers from './covers.json'
 import events from './events.json'
 import issues from './issues.json'
@@ -8,7 +9,8 @@ const IMPRINTS = ['milestone', 'impact', 'vertigo', 'wildstorm', 'young-animal']
 
 export const site: Site = {
   publisher: 'DC',
-  pages: [{ name: 'Marvel', href: '../' }, { name: 'DC' }],
+  words: eventWords('DC'),
+  pages: [{ name: 'Marvel', href: '../' }, { name: 'DC' }, { name: 'Vertigo', href: './vertigo/' }],
   universes: {
     main: 'Main DC universe',
     absolute: 'Absolute Universe',

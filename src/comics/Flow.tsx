@@ -28,6 +28,7 @@ export function Flow({ ref, groups, seriesOf, narrow, label, selected, onYears, 
   const box = useRef<HTMLDivElement>(null)
   const [view, setView] = useState({ at: 0, w: 0, h: 0 })
   const rows = Math.max(4, Math.floor((view.h - HEAD - 24) / ROW))
+  const counts = groups.map((g) => g.count).join()
   const { starts, total } = useMemo(() => {
     let at = 0
     const starts = groups.map((g) => {
@@ -36,7 +37,7 @@ export function Flow({ ref, groups, seriesOf, narrow, label, selected, onYears, 
       return here
     })
     return { starts, total: at }
-  }, [groups, narrow, rows])
+  }, [counts, narrow, rows])
 
   useLayoutEffect(() => {
     const el = box.current!
@@ -61,10 +62,24 @@ export function Flow({ ref, groups, seriesOf, narrow, label, selected, onYears, 
     if (years) onYears(years.split(',').map(Number))
   }, [years, onYears])
 
+  // The month at the edge stays there when the window changes size and every month moves.
+  const held = useRef(0)
+  const places = useRef(starts)
+  const show = (i: number) => {
+    held.current = i
+    box.current!.scrollTo(narrow ? { top: starts[i] } : { left: starts[i] })
+  }
+  useLayoutEffect(() => {
+    if (places.current !== starts && starts.length) show(Math.min(held.current, starts.length - 1))
+    places.current = starts
+  }, [starts])
+  useEffect(() => {
+    // Measured after a scroll, never after a change of size.
+    if (places.current === starts && starts.length) held.current = Math.max(0, after(starts, view.at + 2) - 1)
+  }, [view.at])
   const go = (year: number, month?: number) => {
     const i = groups.findIndex((g) => g.year > year || (g.year === year && (!month || !g.month || g.month >= month)))
-    const at = starts[i < 0 ? groups.length - 1 : i] ?? 0
-    box.current!.scrollTo(narrow ? { top: at } : { left: at })
+    show(i < 0 ? groups.length - 1 : i)
   }
   useImperativeHandle(ref, () => ({ go }))
 

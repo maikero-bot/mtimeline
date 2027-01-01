@@ -6,10 +6,13 @@ import { Find } from './comics/Find'
 import { Across, type TimelineHandle } from './Across'
 import { Detail } from './Detail'
 import { Down } from './Down'
-import { byId, events as all, LANES, matches, shown, TIERS, UNIVERSES } from './timeline'
+import { byId, events as all, LANES, matches, shown, TIERS, UNIVERSES, WORDS } from './timeline'
 import type { Tier } from './types'
 
 const TIER_IDS = Object.keys(TIERS) as Tier[]
+/** The Vertigo page is part of DC, whose page has every comic. */
+const EVERY = !site.titles
+const here = () => (EVERY ? routeOf(location.hash) : null)
 const fromHash = () => {
   const id = location.hash.slice(1)
   return byId.has(id) ? id : null
@@ -35,7 +38,7 @@ export function App() {
   const [open, setOpen] = useState(false)
   const [selected, setSelected] = useState<string | null>(fromHash)
   const line = useRef<TimelineHandle>(null)
-  const [route, setRoute] = useState(() => routeOf(location.hash))
+  const [route, setRoute] = useState(here)
   const [finding, setFinding] = useState(false)
   const box = useRef<HTMLFormElement>(null)
 
@@ -52,13 +55,13 @@ export function App() {
 
   useEffect(() => {
     const sync = () => {
-      setRoute(routeOf(location.hash))
+      setRoute(here())
       setSelected(fromHash())
     }
     const esc = (ev: KeyboardEvent) => {
       if (ev.key !== 'Escape') return
       setFinding(false)
-      if (!routeOf(location.hash)) close()
+      if (!here()) close()
     }
     addEventListener('hashchange', sync)
     addEventListener('keydown', esc)
@@ -106,18 +109,18 @@ export function App() {
   return (
     <div className="flex h-full flex-col">
       <header>
-        <h1>{site.publisher} {route ? 'comics' : 'events'} timeline</h1>
+        <h1>{route ? `${site.publisher} comics timeline` : WORDS.heading}</h1>
         <nav className="pages" aria-label="Publisher">
           {site.pages.map((p) => <a key={p.name} href={p.href} aria-current={p.href ? undefined : 'page'}>{p.name}</a>)}
         </nav>
-        <nav className="pages" aria-label="View">
+        {EVERY && <nav className="pages" aria-label="View">
           <a href="#" onClick={(ev) => { ev.preventDefault(); location.hash = '' }} aria-current={route ? undefined : 'page'}>Events</a>
           <a href="#/all" aria-current={route ? 'page' : undefined}>Every comic</a>
-        </nav>
+        </nav>}
         <form ref={box} className="search" role="search" onSubmit={(ev) => { ev.preventDefault(); if (route) box.current?.querySelector<HTMLElement>('.found a')?.click(); else if (first) { select(first.id); setFinding(false) } }}>
-          <label htmlFor="q" className="sr-only">Search events, characters, creators or titles</label>
-          <input id="q" type="search" placeholder="Character, creator, title or event" autoComplete="off" value={query} onFocus={() => setFinding(true)} onChange={(ev) => { setQuery(ev.target.value); setFinding(true) }} />
-          {finding && query.trim() && (
+          <label htmlFor="q" className="sr-only">Search: {EVERY ? 'character, creator, title or event' : WORDS.search}</label>
+          <input id="q" type="search" placeholder={EVERY ? 'Character, creator, title or event' : WORDS.search} autoComplete="off" value={query} onFocus={() => setFinding(true)} onChange={(ev) => { setQuery(ev.target.value); setFinding(true) }} />
+          {EVERY && finding && query.trim() && (
             <div className="found">
               {found.length > 0 && found.length < all.length && (
                 <section><h3>Events</h3><ul>{found.slice(0, 5).map((e) => <li key={e.id}><a href={`#${e.id}`} onClick={() => setFinding(false)}><b>{e.name}</b><span>{e.start.slice(0, 4)}</span></a></li>)}</ul></section>
@@ -139,16 +142,16 @@ export function App() {
               <button type="button" className="btn" aria-pressed={decade === null} onClick={() => pickDecade(null)}>All years</button>
               {site.decades.map((d) => <button type="button" className="btn" key={d} aria-pressed={decade === d} onClick={() => pickDecade(d)}>{d}s</button>)}
             </div>
-            <div className="chips" role="group" aria-label="Size of event">
+            <div className="chips" role="group" aria-label={WORDS.sizes}>
               {TIER_IDS.map((t) => <button type="button" className="btn" data-tier={t} key={t} aria-pressed={tiers.includes(t)} onClick={() => flip(t)}>{TIERS[t]}</button>)}
             </div>
-            <label htmlFor="place" className="sr-only">Family of books or universe</label>
+            <label htmlFor="place" className="sr-only">{WORDS.places}</label>
             <select id="place" className="btn" value={place} onChange={(ev) => setPlace(ev.target.value)}>
-              <option value="all">All books and universes</option>
-              <optgroup label={UNIVERSES.main}>
+              <option value="all">{WORDS.allPlaces}</option>
+              <optgroup label={WORDS.mainGroup}>
                 {site.mainLanes.map((l) => <option key={l} value={`lane:${l}`}>{LANES[l]}</option>)}
               </optgroup>
-              <optgroup label="Other universes">
+              <optgroup label={WORDS.otherGroup}>
                 {Object.entries(UNIVERSES).slice(1).map(([id, name]) => <option key={id} value={`universe:${id}`}>{name}</option>)}
               </optgroup>
             </select>
@@ -162,7 +165,7 @@ export function App() {
         {!route && event && <Detail event={event} events={found} onSelect={select} onClose={close} />}
       </main>
       {!route && <footer>
-        <span role="status">{found.length === 0 ? 'No events match. Try another name or fewer filters.' : found.length === all.length ? `${all.length} events` : `${found.length} of ${all.length} events`}</span>
+        <span role="status">{found.length === 0 ? `No ${WORDS.many} match. Try another name or fewer filters.` : found.length === all.length ? `${all.length} ${WORDS.many}` : `${found.length} of ${all.length} ${WORDS.many}`}</span>
         <span>{narrow ? `Placed by cover date. ${site.footnote}` : `Placed by cover date. Scroll or drag to move, Ctrl and scroll to zoom, Shift and scroll for lower lanes. ${site.footnote}`}</span>
       </footer>}
     </div>

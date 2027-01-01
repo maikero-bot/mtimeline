@@ -1,0 +1,118 @@
+"""Packs the comics in a small SQLite file into the JSON files that the page reads.
+
+    python3 scripts/comics/pack.py comics.sqlite data/out
+
+The SQLite file is what extract.py makes: tables series, issue, credit and cast (see SCHEMA there).
+Every file is fetched whole, so each holds one thing a reader can ask for:
+
+    marvel/index            comics per month
+    marvel/year/1991        every comic of a year
+    marvel/find/spi         names with a word that starts with "spi"
+    marvel/character/12     lists for 64 neighbouring ids, or 1 where a long list has its own file
+    marvel/character/one-9  that file
+    marvel/issue/12         credits and characters for 64 neighbouring comics
+
+src/comics/data.ts reads them. Keep the two in step.
+"""
+import json, re, sqlite3, sys, unicodedata
+from collections import defaultdict
+from pathlib import Path
+
+GROUP = 64
+OWN_FILE = 250
+SHARD = 3
+
+
+def words(s):
+    s = unicodedata.normalize('NFKD', s)
+    s = ''.join(c for c in s if not unicodedata.category(c).startswith('M')).lower()
+    return [w for w in re.split(r'[\W_]+', re.sub(r"['’.]", '', s)) if w]
+
+
+def group(key):
+    return str(int(key) // GROUP) if key.isdigit() else key[:3]
+
+
+def pack(db, company, write):
+    series = {r[0]: [r[1], r[2] or 0] + ([r[3]] if r[3] else []) for r in db.execute('SELECT id, name, began, imprint FROM series WHERE company = ?', [company])}
+    books, extra = {}, {}
+    for i, sid, number, year, month, sale, names in db.execute('SELECT id, series, number, year, month, sale, names FROM issue WHERE company = ? ORDER BY year, month, id', [company]):
+        books[i] = [i, sid, number, year, month]
+        extra[i] = {'names': json.loads(names or '[]'), 'sale': sale or '', 'credits': defaultdict(list), 'cast': []}
+
+    people = {k: {} for k in ('character', 'creator', 'title')}
+    def add(kind, key, name, note, book):
+        e = people[kind].setdefault(str(key), {'name': name, 'note': note or '', 'series': {}, 'books': []})
+        e['books'].append(book)
+        e['series'][book[1]] = series[book[1]]
+
+    for i, key, name, note in db.execute('SELECT issue, who, name, note FROM "cast" ORDER BY rowid'):
+        if i in books:
+            extra[i]['cast'].append([str(key), name + (f' ({note})' if note else '')])
+            add('character', key, name, note, books[i])
+    parts = defaultdict(dict)
+    for i, key, name, part in db.execute('SELECT issue, who, name, part FROM credit ORDER BY rowid'):
+        if i in books:
+            extra[i]['credits'][part].append([str(key), name])
+            parts[(i, str(key))].setdefault('name', name)
+            parts[(i, str(key))].setdefault('parts', []).append(part)
+    for (i, key), p in parts.items():
+        add('creator', key, p['name'], '', books[i] + [', '.join(p['parts'])])
+    for b in books.values():
+        name, began, *imprint = series[b[1]]
+        add('title', b[1], name, ', '.join([f'began {began}'] * bool(began) + imprint), b)
+
+    years = defaultdict(lambda: {'months': [0] * 13, 'cast': 0})
+    shelf = defaultdict(lambda: {'series': {}, 'books': []})
+    for b in books.values():
+        y = years[b[3]]
+        y['months'][(b[4] or 13) - 1] += 1
+        y['cast'] += bool(extra[b[0]]['cast'])
+        shelf[b[3]]['books'].append(b)
+        shelf[b[3]]['series'][b[1]] = series[b[1]]
+    as_of = db.execute("SELECT value FROM about WHERE key = 'asOf'").fetchone()[0]
+    write(f'{company}/index', {'asOf': as_of, 'years': {y: years[y] for y in sorted(years)}})
+    for y, s in shelf.items():
+        s['books'].sort(key=lambda b: (b[4] or 13, words(series[b[1]][0]), b[1], b[0]))
+        write(f'{company}/year/{y}', s)
+
+    finds = defaultdict(list)
+    for kind, every in people.items():
+        groups = defaultdict(dict)
+        for key, e in every.items():
+            e['books'].sort(key=lambda b: (b[3], b[4] or 13, b[0]))
+            if len(e['books']) > OWN_FILE:
+                write(f'{company}/{kind}/one-{key}', e)
+                groups[group(key)][key] = 1
+            else:
+                groups[group(key)][key] = e
+            ys = [b[3] for b in e['books']]
+            hit = [kind, key, e['name'], e['note'], len(ys), min(ys), max(ys)]
+            for shard in {w[:SHARD] for w in words(f"{e['name']} {e['note']}")}:
+                finds[shard].append(hit)
+        for g, es in groups.items():
+            write(f'{company}/{kind}/{g}', es)
+    for shard, hits in finds.items():
+        write(f'{company}/find/{shard}', sorted(hits, key=lambda h: -h[4]))
+    groups = defaultdict(dict)
+    for i, x in extra.items():
+        groups[i // GROUP][i] = {**x, 'credits': list(x['credits'].items())}
+    for g, es in groups.items():
+        write(f'{company}/issue/{g}', es)
+    return len(books)
+
+
+if __name__ == '__main__':
+    source, out = sys.argv[1], Path(sys.argv[2])
+    files = [0, 0]
+    def write(key, data):
+        p = out / f'{key}.json'
+        p.parent.mkdir(parents=True, exist_ok=True)
+        text = json.dumps(data, ensure_ascii=False, separators=(',', ':'))
+        p.write_text(text)
+        files[0] += 1
+        files[1] += len(text.encode())
+    db = sqlite3.connect(source)
+    for company in ('marvel', 'dc'):
+        print(company, pack(db, company, write), 'comics')
+    print(files[0], 'files,', round(files[1] / 1e6, 1), 'MB')

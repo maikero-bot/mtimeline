@@ -1,6 +1,6 @@
 # mtimeline
 
-Interactive timelines of Marvel and DC comics events and crossovers from 1982 to today. Years run sideways on a computer and down the page on a phone. Marvel is the front page, DC is at `/dc/`, and a switch in the header goes from one to the other.
+Interactive timelines of Marvel and DC comics events and crossovers from 1982 to today. Years run sideways on a computer and down the page on a phone. Marvel is the front page, DC is at `/dc/`, and a switch in the header goes from one to the other. `/dc/vertigo/` breaks out every title published under DC's Vertigo imprint.
 
 ## Run it
 
@@ -8,6 +8,7 @@ Interactive timelines of Marvel and DC comics events and crossovers from 1982 to
 npm install
 npm run dev        # the Marvel page, locally
 npm run dev:dc     # the DC page, locally
+npm run dev:vertigo
 npm test           # data and filter tests
 npm run build      # static site in dist/
 npm run deploy     # build, then publish to Cloudflare with wrangler
@@ -15,11 +16,11 @@ npm run deploy     # build, then publish to Cloudflare with wrangler
 
 [UPDATING.md](UPDATING.md) has the steps of the monthly data update.
 
-`npm run preview:file` also writes each page to one file, `preview/index.html` and `preview/dc/index.html`.
+`npm run preview:file` also writes each page to one file, such as `preview/dc/index.html`.
 
-## Two pages, one design
+## Three pages, one design
 
-Both pages are built from the same components. What differs is in `src/marvel/site.ts` and `src/dc/site.ts`: names, lanes, marks, universes, sources and data. The build picks one of them through the `site` import (see `vite.config.ts`). To change the design, change the shared code, and both pages follow.
+The pages are built from the same components. What differs is in the `site.ts` of `src/marvel`, `src/dc` and `src/vertigo`: names, wording, lanes, marks, universes, sources and data. The build picks one of them through the `site` import (see `vite.config.ts`). To change the design, change the shared code, and every page follows.
 
 ## The Marvel data
 
@@ -46,3 +47,14 @@ Most dates come from Wikipedia's [list of Marvel crossover events](https://en.wi
 - Where the wiki doesn't say which issues are the main ones, the series that carries the event's name counts as the main one.
 
 Left out on purpose: the yearly JLA and JSA team-ups before 1982, relaunches that were a new direction rather than a story (The New 52, Rebirth), crossovers with other publishers, and story arcs in one series, except for a few that Wikipedia lists among the crossovers.
+
+## The Vertigo data
+
+`src/vertigo/titles.json` has one entry per title, with the fields of an event. Lanes are formats (`line`) and the filter also has families of titles (`universe`).
+
+- The list of titles, issue ranges and dates come from Wikipedia's [list of Vertigo publications](https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications), compared with the [DC Database wiki](https://dc.fandom.com). A date is `listed` when the wiki's cover month agrees and `list` when only Wikipedia gives it. Where the two are more than a month apart, the title's note says so.
+- Writers and artists are the four with the most issues, from the wiki's issue pages, or from Wikipedia where the wiki has none. Around twenty titles, mostly samplers, name nobody.
+- Series that began elsewhere and moved to Vertigo, such as The Sandman, count from their first issue under the name.
+- Announced titles without a date have the basis `none`. They sit in the middle of 2027 only so that they can be found.
+
+Left out on purpose: collected editions, softcover or deluxe reissues of Vertigo's own books, and The Sandman Universe titles published by DC Black Label.

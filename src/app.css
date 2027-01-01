@@ -272,7 +272,9 @@ footer [role='status'] { font-weight: 600; }
 .source { padding: 6px 20px 8px; font-size: 14px; }
 .names li { padding: 7px 0; line-height: 1.3; border-bottom: 1px solid var(--hair); }
 @media (max-width: 760px) {
-  .found { width: 100%; }
+  header { position: relative; z-index: 6; }
+  .search { position: static; }
+  .found { inset-inline: 0; width: auto; border-inline: 0; }
   .about { padding: 10px 16px; }
   .about h2 { font-size: 20px; }
   .skyline { height: 66px; padding-inline: 16px; }
