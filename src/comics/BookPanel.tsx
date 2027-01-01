@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { hasReader } from '../reader'
 import { day } from './Comics'
 import { openComic } from './reading'
-import { authorLink, issue, linkTo, MONTHS, type Book as TBook, type Issue, type Series } from './data'
+import { authorLink, fromMetron, issue, linkTo, MONTHS, type Book as TBook, type Issue, type Series } from './data'
 
 /** One comic: when it came out, who made it and who is in it. Every name leads to its own timeline. */
 export function Book({ book: [id, sid, number, year, month], series, onClose }: { book: TBook; series?: Series; onClose(): void }) {
@@ -36,7 +36,7 @@ export function Book({ book: [id, sid, number, year, month], series, onClose }: 
           </>
         )}
         <p className="mt-4"><a href={linkTo('title', String(sid))}>Every issue of {title}</a></p>
-        <p className="mt-3"><a href={`https://www.comics.org/issue/${id}/`}>This comic in the Grand Comics Database</a></p>
+        <p className="mt-3">{fromMetron(id) ? <>From <a href="https://metron.cloud/">Metron</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</> : <a href={`https://www.comics.org/issue/${id}/`}>This comic in the Grand Comics Database</a>}</p>
       </div>
     </aside>
   )

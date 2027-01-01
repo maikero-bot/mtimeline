@@ -19,6 +19,8 @@ export type Title = [id: number, name: string, y1: number, m1: number, y2: numbe
 export interface Index {
   /** The day the source's copy was made. */
   asOf: string
+  /** The day the newer comics were last read from Metron. */
+  metron?: string
   /** Comics per month, January first, with those that have no known month at the end. `cast` is how many name their characters. */
   years: Record<string, { months: number[]; cast: number }>
 }
@@ -85,6 +87,8 @@ export async function entity(kind: Kind, id: string): Promise<Entity | undefined
   const found = (await load<Record<string, Entity | 1>>(`${kind}/${groupOf(id)}`))?.[id]
   return found === 1 ? load<Entity>(`${kind}/one-${id}`) : found
 }
+/** Comics that only Metron has carry its id plus this. Keep in step with OWN in scripts/comics/metron.py. */
+export const fromMetron = (id: number) => id >= 50_000_000
 export const issue = async (id: number) => (await load<Record<string, Issue>>(`issue/${groupOf(String(id))}`))?.[id]
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']

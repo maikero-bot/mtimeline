@@ -21,7 +21,7 @@ def call(path, body=None):
     token = os.environ.get('CLOUDFLARE_API_TOKEN', 'dummy')
     request = urllib.request.Request(API + path, json.dumps(body).encode() if body is not None else None, {
         'authorization': f'Bearer {token}', 'content-type': 'application/json', 'user-agent': 'comics-upload'})
-    for wait in (1, 3, 9, 0):
+    for wait in (1, 3, 9, 27, 0):
         try:
             with urllib.request.urlopen(request, timeout=90) as r:
                 return json.load(r)['result']
@@ -29,6 +29,8 @@ def call(path, body=None):
             text = e.read().decode(errors='replace')[:500]
             if not wait or (e.code < 500 and e.code != 429):
                 sys.exit(f'STOP: Cloudflare said {e.code}: {text}')
+            # A busy account is told how long to wait, up to five minutes.
+            wait = max(wait, int(e.headers.get('retry-after') or 0))
         except OSError as e:
             if not wait:
                 sys.exit(f'STOP: {e}')
