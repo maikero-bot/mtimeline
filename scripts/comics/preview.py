@@ -38,6 +38,8 @@ window.comicsFile = async (key) => {
   files.get(n).catch(() => files.delete(n))
   return (await files.get(n)).get(key)
 }
+// Start with the comics, as the events are already on the site.
+if (!location.hash) try { location.replace('#titles') } catch {}
 }</script>'''.replace('LINKS', json.dumps(json.loads(links))).replace('FILES', str(FILES))
 page = Path({'marvel': 'preview/index.html', 'dc': 'preview/dc/index.html'}[company]).read_text()
 (out / 'index.html').write_text(page.replace('<div id="root">', loader + '<div id="root">', 1))
