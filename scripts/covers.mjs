@@ -43,6 +43,9 @@ const ALIAS = {
   'Timestorm 2009-2099': 'Timestorm 2009/2099',
 }
 
+/** What Comic Vine shows for an issue with no cover. */
+const BLANK = /6373148-blank\.png$/
+
 const searches = new Map()
 async function search(name) {
   if (!searches.has(name)) {
@@ -83,7 +86,7 @@ async function find([name, number, ym]) {
   const near = (i) => far(i) <= (number === '1' ? 5 : 3) || (/Annual/.test(series) && ym.endsWith('-01') && i.cover_date?.startsWith(ym.slice(0, 4)))
   for (const n of numbers) {
     const { results } = await get('issues', { filter: `volume:${ids.slice(0, 60).join('|')},issue_number:${n}`, field_list: 'image,issue_number,cover_date,site_detail_url,volume' })
-    const best = results.filter((i) => i.issue_number === n && i.image?.medium_url && near(i)).sort((a, b) => far(a) - far(b))[0]
+    const best = results.filter((i) => i.issue_number === n && i.image?.medium_url && !BLANK.test(i.image.medium_url) && near(i)).sort((a, b) => far(a) - far(b))[0]
     if (best) return { issue: `${name} #${n}`, image: best.image.medium_url, page: best.site_detail_url }
   }
   return null
