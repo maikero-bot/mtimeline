@@ -306,3 +306,60 @@ footer [role='status'] { font-weight: 600; }
   #filters.kinds .chips { gap: 0 16px; }
   #filters.kinds .chips .btn { font-size: 15px; }
 }
+
+/* Titles from A to Z. Every line has the same scale of years, so runs of one name can be compared. */
+.letters { display: flex; flex: none; gap: 2px; padding: 4px 14px; overflow-x: auto; border-bottom: 1px solid var(--ink); }
+.letters button { flex: 1 0 24px; height: 32px; font-size: 16px; cursor: pointer; }
+.letters button:disabled { opacity: .3; cursor: default; }
+.letters button[aria-current] { box-shadow: inset 0 -2px var(--ink); }
+.letters button:not(:disabled):hover { color: var(--red); }
+.az { flex: 1; min-height: 0; overflow: hidden auto; }
+.az-head { position: sticky; top: 0; z-index: 2; height: 30px; padding: 0 20px; background: var(--paper); border-bottom: 1px solid var(--ink); }
+.az-head .track { position: relative; margin-left: 500px; height: 100%; }
+.az-head span { position: absolute; font-size: 14px; line-height: 30px; padding-left: 4px; }
+.az-run { position: absolute; left: 0; right: 0; display: grid; grid-template-columns: 290px 110px 100px 1fr; align-items: center; padding: 0 20px; text-align: left; font-size: 15px; cursor: pointer; }
+.az-run strong { overflow: hidden; padding-right: 14px; white-space: nowrap; text-overflow: ellipsis; }
+.az-run .many { opacity: .65; }
+.az-run .track { position: relative; height: 100%; }
+.az-run u { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--ink); opacity: .18; }
+.az-run i { position: absolute; top: 50%; height: 8px; min-width: 3px; margin-top: -4px; background: currentColor; }
+.az-run:hover { color: var(--red); }
+.az-run.last::after { content: ''; position: absolute; inset: auto 20px 0; border-bottom: 1px solid var(--ink); opacity: .18; }
+.az h3 { position: absolute; margin: 0; border: 0; left: 16px; right: 16px; overflow: hidden; padding-top: 7px; font-size: 16px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.az.narrow .az-head { padding: 0 16px; }
+.az.narrow .az-head .track { margin-left: 190px; }
+.az.narrow .az-run { grid-template-columns: 100px 90px 1fr; padding: 0 16px; }
+.az.narrow .az-run.last::after { inset: auto 16px 0; }
+
+/* Everything from one year or month. */
+.dates { display: flex; flex: none; align-items: center; gap: 4px 12px; padding: 0 20px 8px; border-bottom: 1px solid var(--ink); }
+.dates .chips { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 0 12px; }
+.dates .chips .btn { padding: 0 1px; border-width: 0 0 2px; border-color: transparent; color: var(--soft); }
+.dates .chips .btn:not(:disabled):hover { background: var(--paper); color: var(--ink); }
+.dates .chips .btn[aria-pressed='true'] { border-color: var(--ink); background: var(--paper); color: var(--ink); }
+.dates [role='status'] { margin-left: auto; white-space: nowrap; }
+.dates :disabled { opacity: .3; cursor: default; }
+.day-list { flex: 1; min-height: 0; overflow: hidden auto; }
+.day-list h3 { position: sticky; top: 0; z-index: 1; margin: 0; padding: 8px 20px 4px; border: 0; background: var(--paper); font-size: 19px; }
+.day-list section + section { border-top: 1px solid var(--ink); }
+.day-list h3 small { font-size: 15px; font-weight: 400; color: var(--soft); }
+.day-list ol { columns: 250px; column-gap: 24px; padding: 0 20px 14px; }
+.day-list li { break-inside: avoid; }
+.day-list li button { display: flex; gap: 7px; width: 100%; height: 27px; line-height: 27px; font-size: 15px; text-align: left; cursor: pointer; }
+.day-list li span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.day-list li b { flex: none; font-weight: 600; }
+.day-list li button:hover, .day-list li button[aria-pressed='true'] { color: var(--red); }
+
+/* On a phone these views need the height for their lists. */
+.tight .about p, .tight .kinds label > span, .tight .kinds [role='status'] { display: none; }
+#filters.kinds > select { width: 112px; }
+.tight .kinds { flex-wrap: nowrap; }
+.tight .kinds label, .tight .kinds > select { flex: 1; min-width: 0; }
+#filters.kinds .btn:is(select, input):where(.tight *) { width: 100%; }
+.tight .dates { flex-wrap: wrap; padding: 0 16px 4px; }
+.tight .dates .chips { order: 1; flex-wrap: nowrap; width: 100%; margin: 0; overflow-x: auto; scrollbar-width: none; }
+.tight .dates .chips .btn { flex: none; white-space: nowrap; }
+.tight .day-list h3 { padding-inline: 16px; }
+.tight .day-list ol { columns: auto; padding-inline: 16px; }
+.tight .day-list li button { height: 44px; line-height: 44px; font-size: 16px; border-bottom: 1px solid var(--hair); }
+.tight .jump .pages { flex-wrap: nowrap; }

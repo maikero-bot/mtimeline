@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { site } from 'site'
 import { Book as BookPanel } from './BookPanel'
 import { entity, groupBooks, load, MONTHS, monthsOf, plural, type Book, type Entity, type Index, type Kind, type Route, type Series, type Shelf } from './data'
+import { Dates } from './Dates'
 import { Flow, type FlowHandle } from './Flow'
 import { openComic } from './reading'
 import { hasReader } from '../reader'
@@ -15,7 +16,8 @@ export function Comics({ route, narrow }: { route: Route; narrow: boolean }) {
   const [shelves, setShelves] = useState<Record<number, Shelf>>({})
   const [open, setOpen] = useState<Book>()
   const flow = useRef<FlowHandle>(null)
-  const id = route.view === 'all' || route.view === 'titles' ? undefined : route.id
+  const id = 'id' in route ? route.id : undefined
+  const titles = route.view === 'titles' || route.view === 'az'
 
   useEffect(() => {
     load<Index>('index').then((i) => (i ? setIndex(i) : setFailed(true)), () => setFailed(true))
@@ -23,7 +25,7 @@ export function Comics({ route, narrow }: { route: Route; narrow: boolean }) {
   useEffect(() => {
     setOpen(undefined)
     setOne(undefined)
-    if (route.view === 'all' || route.view === 'titles') return
+    if (!('id' in route)) return
     let here = true
     entity(route.view, route.id).then((e) => here && setOne(e ?? null), () => here && setFailed(true))
     return () => { here = false }
@@ -34,7 +36,7 @@ export function Comics({ route, narrow }: { route: Route; narrow: boolean }) {
     return () => removeEventListener('keydown', esc)
   }, [])
 
-  const all = route.view === 'all' || route.view === 'titles'
+  const all = !('id' in route)
   const months = useMemo(() => (index ? monthsOf(index) : []), [index])
   const groups = useMemo(() => {
     if (!all) return one ? groupBooks(one.books) : []
@@ -71,9 +73,11 @@ export function Comics({ route, narrow }: { route: Route; narrow: boolean }) {
   const have = [...new Set(groups.map((g) => g.year))]
   const first = have[0]
   const last = have.at(-1)
+  const show = (b: Book) => { setOpen(b); openComic(seriesOf(b), b[2]) }
+  const [year, month] = route.view === 'date' && route.at ? route.at.split('-').map(Number) : [range[1]]
   return (
     <>
-      <div className="comics">
+      <div className={`comics ${narrow && (route.view === 'az' || route.view === 'date') ? 'tight' : ''}`}>
         <div className="about">
           <h2>{one ? route.view === 'title' && hasReader() ? <button type="button" className="open" onClick={() => openComic([one.name, Object.values(one.series)[0][1]])}>{one.name}</button> : one.name : `All ${site.publisher} comics`}</h2>
           <p>
@@ -85,15 +89,18 @@ export function Comics({ route, narrow }: { route: Route; narrow: boolean }) {
           <div className="jump">
             {all && <nav className="pages" aria-label="Arrange by">
               <a href="#titles" aria-current={route.view === 'titles' ? 'page' : undefined}>Titles</a>
+              <a href="#az" aria-current={route.view === 'az' ? 'page' : undefined}>A to Z</a>
               <a href="#all" aria-current={route.view === 'all' ? 'page' : undefined}>Months</a>
+              <a href="#date" aria-current={route.view === 'date' ? 'page' : undefined}>Pick a date</a>
             </nav>}
-            {route.view !== 'titles' && <label>Year <select className="btn" value="" onChange={(ev) => flow.current?.go(Number(ev.target.value))}><option value="" disabled>Go to</option>{have.map((y) => <option key={y}>{y}</option>)}</select></label>}
+            {!titles && route.view !== 'date' && <label>Year <select className="btn" value="" onChange={(ev) => flow.current?.go(Number(ev.target.value))}><option value="" disabled>Go to</option>{have.map((y) => <option key={y}>{y}</option>)}</select></label>}
             {route.view === 'all' && <MonthPick onPick={(m) => (location.hash = `all-${m}`)} years={have} />}
           </div>
         </div>
-        {route.view === 'titles' ? <Titles narrow={narrow} range={range} /> : <Flow ref={flow} key={`${route.view} ${id}`} groups={groups} seriesOf={seriesOf} narrow={narrow} label={one ? `Comics of ${one.name}` : `All ${site.publisher} comics by cover month`} selected={open?.[0]} onYears={fetchYears} onOpen={(b) => { setOpen(b); openComic(seriesOf(b), b[2]) }} range={range} />}
+        {titles ? <Titles key={route.view} az={route.view === 'az'} narrow={narrow} range={range} /> : route.view === 'date' ? <Dates year={year} month={month} months={months} shelf={shelves[year]} fetchYears={fetchYears} range={range} selected={open?.[0]} onOpen={show} />
+          : <Flow ref={flow} key={`${route.view} ${id}`} groups={groups} seriesOf={seriesOf} narrow={narrow} label={one ? `Comics of ${one.name}` : `All ${site.publisher} comics by cover month`} selected={open?.[0]} onYears={fetchYears} onOpen={show} range={range} />}
         <p className="source">
-          {one ? 'Placed' : 'US editions, without collected editions and variant covers. Placed'} by cover date. Data from the <a href="https://www.comics.org/">Grand Comics Database™</a> as of {day(index.asOf)}, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+          {one || narrow ? 'Placed' : 'US editions, without collected editions and variant covers. Placed'} by cover date. Data from the <a href="https://www.comics.org/">Grand Comics Database™</a> as of {day(index.asOf)}, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
         </p>
       </div>
       {open && <BookPanel key={open[0]} book={open} series={seriesOf(open)} onClose={() => setOpen(undefined)} />}

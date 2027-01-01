@@ -5,5 +5,5 @@
   "workers_dev": true,
   "preview_urls": false,
   "rules": [{ "type": "Text", "globs": ["**/*.html"] }],
-  "d1_databases": [{ "binding": "COMICS", "database_name": "comics", "database_id": "not-made-yet" }]
+  "d1_databases": [{ "binding": "COMICS", "database_name": "comics", "database_id": "796905cb-9ebd-4283-9064-8dac3f363283" }]
 }

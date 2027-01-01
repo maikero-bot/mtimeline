@@ -1,21 +1,21 @@
 import { useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref } from 'react'
-import { linkTo, load, plural, words, type Group, type Sort, type Title } from './data'
+import { linkTo, load, monthAt, plural, words, type Group, type Sort, type Title } from './data'
+import { Alphabet } from './Alphabet'
 import { Flow, Years, type FlowHandle } from './Flow'
 import { openComic } from './reading'
 
 const SORTS: Record<Sort, string> = { ongoing: 'Ongoing series', limited: 'Limited series', one: 'One-shots' }
 const ROW = 24
-const monthAt = (y: number, m: number) => y + ((m || 1) - 1) / 12
 
 const open = (t: Title) => {
   openComic([t[1], t[2]])
   location.hash = linkTo('title', String(t[0]))
 }
 
-/** Every series as a line from its first comic to its last. On a phone, by the year it began. */
-export function Titles({ narrow, range }: { narrow: boolean; range: [number, number] }) {
+/** Every series as a line from its first comic to its last. On a phone, by the year it began. Or else from A to Z. */
+export function Titles({ az, narrow, range }: { az: boolean; narrow: boolean; range: [number, number] }) {
   const [all, setAll] = useState<Title[]>()
-  const [sort, setSort] = useState<Sort>('ongoing')
+  const [sort, setSort] = useState<Sort | ''>(az ? '' : 'ongoing')
   const [imprint, setImprint] = useState('')
   const [text, setText] = useState('')
   const [failed, setFailed] = useState(false)
@@ -24,7 +24,7 @@ export function Titles({ narrow, range }: { narrow: boolean; range: [number, num
   const imprints = useMemo(() => [...new Set(all?.map((t) => t[8]).filter(Boolean))].sort(), [all])
   const list = useMemo(() => {
     const asked = words(text)
-    return (all ?? []).filter((t) => t[7] === sort && (!imprint || t[8] === imprint) && asked.every((a) => words(t[1]).some((w) => w.startsWith(a))))
+    return (all ?? []).filter((t) => (!sort || t[7] === sort) && (!imprint || t[8] === imprint) && asked.every((a) => words(t[1]).some((w) => w.startsWith(a))))
   }, [all, sort, imprint, text])
   const groups = useMemo(() => {
     const by = new Map<number, Group>()
@@ -43,14 +43,16 @@ export function Titles({ narrow, range }: { narrow: boolean; range: [number, num
   return (
     <>
       <div id="filters" className="kinds">
-        <div className="chips" role="group" aria-label="Kind of title">
+        {az && narrow ? <select className="btn" aria-label="Kind of title" value={sort} onChange={(ev) => setSort(ev.target.value as Sort | '')}><option value="">All kinds</option>{(Object.keys(SORTS) as Sort[]).map((s) => <option key={s} value={s}>{SORTS[s]}</option>)}</select> : <div className="chips" role="group" aria-label="Kind of title">
+          {az && <button type="button" className="btn" aria-pressed={!sort} onClick={() => setSort('')}>All</button>}
           {(Object.keys(SORTS) as Sort[]).map((s) => <button type="button" className="btn" key={s} aria-pressed={sort === s} onClick={() => setSort(s)}>{SORTS[s]}</button>)}
-        </div>
-        <label>Imprint <select className="btn" value={imprint} onChange={(ev) => setImprint(ev.target.value)}><option value="">Any</option>{imprints.map((i) => <option key={i}>{i}</option>)}</select></label>
-        <label>Name <input className="btn" type="search" value={text} onChange={(ev) => setText(ev.target.value)} /></label>
+        </div>}
+        <label><span>Imprint </span><select className="btn" value={imprint} onChange={(ev) => setImprint(ev.target.value)}><option value="">{az && narrow ? 'All imprints' : 'Any'}</option>{imprints.map((i) => <option key={i}>{i}</option>)}</select></label>
+        <label><span>Name </span><input className="btn" placeholder={az && narrow ? 'Name' : undefined} type="search" value={text} onChange={(ev) => setText(ev.target.value)} /></label>
         <span role="status">{list.length.toLocaleString('en-US')} {list.length === 1 ? 'title' : 'titles'}</span>
       </div>
       {!list.length ? <p className="empty">No titles match. Try another kind, imprint or name.</p>
+        : az ? <Alphabet list={list} narrow={narrow} range={range} onOpen={open} key={`${sort} ${imprint} ${text}`} />
         : narrow ? <Flow ref={flow} groups={groups} seriesOf={(b) => { const t = byId.get(b[1]); return t && [t[1], t[2]] }} narrow label="Titles by the year they began" onYears={none} onOpen={(b) => open(byId.get(b[0])!)} range={range} />
           : <Bars ref={flow} list={list} groups={groups} range={range} key={`${sort} ${imprint} ${text}`} />}
     </>

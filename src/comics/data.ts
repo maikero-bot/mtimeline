@@ -112,14 +112,33 @@ export const countYears = (groups: Group[]) => {
   return out
 }
 
-export type Route = { view: 'titles' } | { view: 'all'; at?: string } | { view: Kind; id: string }
+export type Route = { view: 'titles' | 'az' } | { view: 'all' | 'date'; at?: string } | { view: Kind; id: string }
 /** The addresses of the comics views. Any other one names an event. */
 export function routeOf(hash: string): Route | null {
-  if (/^#(titles|all)$/.test(hash)) return { view: hash.slice(1) as 'titles' | 'all' }
+  if (/^#(titles|az|all|date)$/.test(hash)) return { view: hash.slice(1) as 'titles' | 'az' | 'all' | 'date' }
   const month = hash.match(/^#all-(\d{4}-\d\d)$/)
   if (month) return { view: 'all', at: month[1] }
+  const date = hash.match(/^#date-(\d{4}(-(0\d|1[012]))?)$/)
+  if (date) return { view: 'date', at: date[1] }
   const one = hash.match(/^#(character|creator|title)-(\d+|t[0-9a-f]{10})$/)
   return one && { view: one[1] as Kind, id: one[2] }
+}
+export const monthAt = (y: number, m: number) => y + ((m || 1) - 1) / 12
+
+/** A title is filed without the article it starts with: The Avengers is under A. */
+export const filed = (name: string) => words(name.replace(/^(the|an?)\s+(?=\S)/i, '')).join(' ')
+export const letterOf = (name: string) => filed(name).match(/^[a-z]/)?.[0].toUpperCase() ?? '#'
+/** Titles from A to Z, numbers first. Runs that share a name are together, oldest first. */
+export function byName(list: Title[]): Title[][] {
+  const by = new Map<string, Title[]>()
+  for (const t of list) {
+    const key = filed(t[1]) || t[1]
+    by.get(key)?.push(t) ?? by.set(key, [t])
+  }
+  const order = new Intl.Collator('en', { numeric: true }).compare
+  return [...by]
+    .sort(([a], [b]) => Number(/^[a-z]/.test(a)) - Number(/^[a-z]/.test(b)) || order(a, b))
+    .map(([, runs]) => runs.sort((a, b) => monthAt(a[2], a[3]) - monthAt(b[2], b[3])))
 }
 export const linkTo = (kind: Kind, id: string) => `#${kind}-${id}`
 export const plural = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? 'comic' : 'comics'}`

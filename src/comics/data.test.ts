@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { groupBooks, groupOf, monthsOf, rank, routeOf, shardOf, words, type Book, type Hit } from './data'
+import { byName, groupBooks, groupOf, letterOf, monthsOf, rank, routeOf, shardOf, words, type Book, type Hit, type Title } from './data'
 
 const hit = (name: string, count: number, note = ''): Hit => ['character', name, name, note, count, 1990, 2000]
 
@@ -34,4 +34,14 @@ test('comics have addresses of their own, others are events', () => {
   expect(routeOf('#character-t3fa0123456')).toEqual({ view: 'character', id: 't3fa0123456' })
   expect(routeOf('#civil-war-2006')).toBeNull()
   expect(routeOf('#title-page')).toBeNull()
+})
+test('titles go from A to Z without their article, with every run of a name together', () => {
+  const title = (id: number, name: string, year: number): Title => [id, name, year, 1, year + 1, 1, 12, 'ongoing', '']
+  const list = [title(1, 'X-Men', 1991), title(2, 'The Avengers', 1998), title(3, 'Avengers', 1963), title(4, '2099 Unlimited', 1993), title(5, 'A-Force', 2015)]
+  expect(byName(list).map((runs) => runs.map((t) => t[0]))).toEqual([[4], [5], [3, 2], [1]])
+  expect(['The Avengers', '2099 Unlimited', 'A-Force'].map(letterOf)).toEqual(['A', '#', 'A'])
+  expect(routeOf('#date-1991')).toEqual({ view: 'date', at: '1991' })
+  expect(routeOf('#date-1991-04')).toEqual({ view: 'date', at: '1991-04' })
+  expect(routeOf('#date-1991-13')).toBeNull()
+  expect(routeOf('#az')).toEqual({ view: 'az' })
 })
