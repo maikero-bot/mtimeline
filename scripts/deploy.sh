@@ -19,8 +19,13 @@ export CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN:-dummy00000000000000000000000
 account=$(curl -sf "$api" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | python3 -c "import json,sys;print(json.load(sys.stdin)['result'][0]['id'])") || stop 'no access to Cloudflare'
 CLOUDFLARE_ACCOUNT_ID=$account timeout 100 npx -y wrangler deploy > wrangler.log 2>&1 || { tail -20 wrangler.log; stop 'the deploy failed'; }
 grep -E 'Deployed|Version' wrangler.log
-curl -sf "$api/$account/workers/scripts/marvel-events-timeline/content/v2" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" > back.txt
-python3 -c "
-live = open('back.txt', newline='').read()
-if open('page.html', newline='').read().strip() not in live: raise SystemExit('STOP: the live copy is not the one just built')
-print('Live, and the same as the build.')"
+# Cloudflare can hand back the previous copy for a few seconds after a deploy.
+for wait in 0 5 10 20; do
+  sleep "$wait"
+  curl -sf "$api/$account/workers/scripts/marvel-events-timeline/content/v2" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" > back.txt || continue
+  if python3 -c "raise SystemExit(open('page.html', newline='').read().strip() not in open('back.txt', newline='').read())"; then
+    echo 'Live, and the same as the build.'
+    exit 0
+  fi
+done
+stop 'the live copy is not the one just built'
