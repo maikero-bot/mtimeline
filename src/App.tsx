@@ -89,6 +89,12 @@ export function App() {
           <input id="q" type="search" placeholder="Event, character or creator" autoComplete="off" value={query} onChange={(ev) => setQuery(ev.target.value)} />
         </form>
         {narrow && <button type="button" className="btn" aria-expanded={open} aria-controls="filters" onClick={() => setOpen(!open)}>Filters{filters > 0 && ` (${filters})`}</button>}
+        {!narrow && (
+          <div className="chips zoom" role="group" aria-label="Zoom">
+            <button type="button" className="btn square" onClick={() => line.current?.zoomBy(1 / 1.5)} aria-label="Zoom out">−</button>
+            <button type="button" className="btn square" onClick={() => line.current?.zoomBy(1.5)} aria-label="Zoom in">+</button>
+          </div>
+        )}
         {(!narrow || open) && (
           <div id="filters">
             <div className="chips" role="group" aria-label="Decade">
@@ -96,7 +102,7 @@ export function App() {
               {DECADES.map((d) => <button type="button" className="btn" key={d} aria-pressed={decade === d} onClick={() => pickDecade(d)}>{d}s</button>)}
             </div>
             <div className="chips" role="group" aria-label="Size of event">
-              {TIER_IDS.map((t) => <button type="button" className="btn" key={t} aria-pressed={tiers.includes(t)} onClick={() => flip(t)}>{TIERS[t]}</button>)}
+              {TIER_IDS.map((t) => <button type="button" className="btn" data-tier={t} key={t} aria-pressed={tiers.includes(t)} onClick={() => flip(t)}>{TIERS[t]}</button>)}
             </div>
             <label htmlFor="place" className="sr-only">Family of books or universe</label>
             <select id="place" className="btn" value={place} onChange={(ev) => setPlace(ev.target.value)}>
@@ -108,12 +114,6 @@ export function App() {
                 {Object.entries(UNIVERSES).slice(1).map(([id, name]) => <option key={id} value={`universe:${id}`}>{name}</option>)}
               </optgroup>
             </select>
-            {!narrow && (
-              <div className="chips" role="group" aria-label="Zoom">
-                <button type="button" className="btn square" onClick={() => line.current?.zoomBy(1 / 1.5)} aria-label="Zoom out">−</button>
-                <button type="button" className="btn square" onClick={() => line.current?.zoomBy(1.5)} aria-label="Zoom in">+</button>
-              </div>
-            )}
           </div>
         )}
       </header>

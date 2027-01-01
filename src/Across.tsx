@@ -17,8 +17,9 @@ const MIN = 7
 const MAX = 60
 const AXIS = 40
 /** Width of the lane names, which stay put at the left edge. */
-const SIDE = 112
-const FONT = '600 15px "Barlow Semi Condensed", "Arial Narrow", sans-serif'
+const SIDE = 118
+/** Same as .event in app.css, to measure labels before they are drawn. */
+const FONT = '500 14px "Helvetica Neue", Helvetica, Inter, Arial, sans-serif'
 const smooth = (): ScrollBehavior => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')
 
 interface Props {
@@ -111,7 +112,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
   const widths = useMemo(() => {
     const ctx = document.createElement('canvas').getContext('2d')!
     ctx.font = FONT
-    return new Map(events.map((e) => [e.id, Math.ceil(ctx.measureText(e.name).width) + 18]))
+    return new Map(events.map((e) => [e.id, Math.ceil(ctx.measureText(e.name).width) + 22]))
   }, [events, fontTick])
 
   const lanes = useMemo(() => {
