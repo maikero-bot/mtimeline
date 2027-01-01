@@ -54,18 +54,19 @@ export function Titles({ az, narrow, range }: { az: boolean; narrow: boolean; ra
       {!list.length ? <p className="empty">No titles match. Try another kind, imprint or name.</p>
         : az ? <Alphabet list={list} narrow={narrow} range={range} onOpen={open} key={`${sort} ${imprint} ${text}`} />
         : narrow ? <Flow ref={flow} groups={groups} seriesOf={(b) => { const t = byId.get(b[1]); return t && [t[1], t[2]] }} narrow label="Titles by the year they began" onYears={none} onOpen={(b) => open(byId.get(b[0])!)} range={range} />
-          : <Bars ref={flow} list={list} groups={groups} range={range} key={`${sort} ${imprint} ${text}`} />}
+          : <Bars ref={flow} onOpen={open} list={list} groups={groups} range={range} key={`${sort} ${imprint} ${text}`} />}
     </>
   )
 }
 const none = () => {}
 
-function Bars({ ref, list, groups, range }: { ref: Ref<FlowHandle>; list: Title[]; groups: Group[]; range: [number, number] }) {
+/** Titles side by side in time. `until` is the last year to leave room for, if that isn't the end of the range. */
+export function Bars({ ref, list, groups, range, until = range[1], onOpen }: { ref?: Ref<FlowHandle>; list: Title[]; groups: Group[]; range: [number, number]; until?: number; onOpen(t: Title): void }) {
   const box = useRef<HTMLDivElement>(null)
   const [view, setView] = useState({ x: 0, y: 0, w: 0, h: 0 })
   const [year, setYear] = useState(110)
   const first = groups[0].year
-  const last = range[1] + 1
+  const last = until + 1
   const { placed, rows } = useMemo(() => {
     // Each title goes in the first row where its line and its name are free.
     const free: number[] = []
@@ -108,7 +109,7 @@ function Bars({ ref, list, groups, range }: { ref: Ref<FlowHandle>; list: Title[
             {Array.from({ length: last - first }, (_, i) => first + i).filter((y) => y % step === 0).map((y) => <span key={y} style={{ left: (y - first) * year }}>{y}</span>)}
           </div>
           {seen.map(({ t, x, end, row }) => (
-            <button type="button" key={t[0]} className="title-bar" style={{ left: x, top: 46 + row * ROW }} onClick={() => open(t)} title={`${t[1]}, ${t[2] === t[4] ? t[2] : `${t[2]} to ${t[4]}`}, ${plural(t[6])}${t[8] && `, ${t[8]}`}`}>
+            <button type="button" key={`${t[0]} ${x}`} className="title-bar" style={{ left: x, top: 46 + row * ROW }} onClick={() => onOpen(t)} title={`${t[1]}, ${t[2] === t[4] ? t[2] : `${t[2]} to ${t[4]}`}, ${plural(t[6])}${t[8] && `, ${t[8]}`}`}>
               <i style={{ width: Math.max(3, end - x) }} /><b /><span>{t[1]}</span>
             </button>
           ))}

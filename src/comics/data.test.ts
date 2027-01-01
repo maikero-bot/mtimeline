@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { byName, groupBooks, groupOf, letterOf, monthsOf, rank, routeOf, shardOf, words, type Book, type Hit, type Title } from './data'
+import { authorLink, byName, groupBooks, groupOf, letterOf, monthsOf, rank, routeOf, shardOf, stints, words, written, type Book, type Hit, type Title } from './data'
 
 const hit = (name: string, count: number, note = ''): Hit => ['character', name, name, note, count, 1990, 2000]
 
@@ -44,4 +44,22 @@ test('titles go from A to Z without their article, with every run of a name toge
   expect(routeOf('#date-1991-04')).toEqual({ view: 'date', at: '1991-04' })
   expect(routeOf('#date-1991-13')).toBeNull()
   expect(routeOf('#az')).toEqual({ view: 'az' })
+})
+test('authors have a timeline and a list, which can start at a title', () => {
+  expect(routeOf('#authors')).toEqual({ view: 'authors' })
+  expect(routeOf(authorLink('2215'))).toEqual({ view: 'author', id: '2215', list: false })
+  expect(routeOf(authorLink('2215', true, 77))).toEqual({ view: 'author', id: '2215', list: true, at: 77 })
+  expect(routeOf('#author-t3fa0123456')).toMatchObject({ id: 't3fa0123456' })
+  expect(routeOf('#author-x')).toBeNull()
+})
+test('only what someone wrote counts, and reprints only when asked for', () => {
+  const book = (id: number, parts: string): Book => [id, 1, '', 1980, 1, parts]
+  const books = [book(1, 'Writer, Penciler'), book(2, 'Penciler'), book(3, 'Writer (reprint), Editor')]
+  expect(written(books, false).map((b) => b[0])).toEqual([1])
+  expect(written(books, true).map((b) => b[0])).toEqual([1, 3])
+})
+test('an author who comes back to a title years later gets a second bar', () => {
+  const book = (id: number, year: number, month: number): Book => [id, 1, '', year, month, 'Writer']
+  const bars = stints([book(1, 1975, 8), book(2, 1977, 8), book(3, 1991, 2)], { 1: ['X-Men', 1963] })
+  expect(bars.map((t) => [t[2], t[4], t[6]])).toEqual([[1975, 1977, 2], [1991, 1991, 1]])
 })

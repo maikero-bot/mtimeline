@@ -2,6 +2,10 @@ import { site } from 'site'
 
 /** A published comic: database id, series id, number, year, month (0 if the source gives none), and for a creator's list, the parts they had. */
 export type Book = [id: number, series: number, number: string, year: number, month: number, parts?: string]
+/** Added to a part that someone only has in a comic because it reprints their work. Keep in step with scripts/comics/pack.py. */
+const REPRINT = ' (reprint)'
+/** Someone who wrote comics. `filed` is the name as in a card index, `years` how many comics a year, and `also` is 1 if the other publisher has some too. Reprints don't count. */
+export type Writer = [id: string, name: string, filed: string, count: number, titles: number, years: [year: number, count: number][], also: 0 | 1]
 /** Name, year of the first issue, and the imprint if it isn't the main company. */
 export type Series = [name: string, began: number, imprint?: string]
 export type Kind = 'character' | 'creator' | 'title'
@@ -112,7 +116,34 @@ export const countYears = (groups: Group[]) => {
   return out
 }
 
-export type Route = { view: 'titles' | 'az' } | { view: 'all' | 'date'; at?: string } | { view: Kind; id: string }
+/** What someone wrote, oldest first. */
+export const written = (books: Book[], reprints: boolean) => books.filter((b) => {
+  const parts = b[5]?.split(', ') ?? []
+  return parts.includes('Writer') || (reprints && parts.includes(`Writer${REPRINT}`))
+})
+/** One author's books by title, in the order they began. */
+export function byTitle(books: Book[]): Book[][] {
+  const by = new Map<number, Book[]>()
+  for (const b of books) by.get(b[1])?.push(b) ?? by.set(b[1], [b])
+  return [...by.values()]
+}
+/** An author's bars on the timeline: one per title, and a new one when they come back after more than two years. */
+export function stints(books: Book[], series: Record<string, Series>): Title[] {
+  return byTitle(books).flatMap((list) => {
+    const runs: Book[][] = []
+    for (const b of list) {
+      const last = runs.at(-1)?.at(-1)
+      if (last && monthAt(b[3], b[4]) - monthAt(last[3], last[4]) <= 2) runs.at(-1)!.push(b)
+      else runs.push([b])
+    }
+    return runs.map((run): Title => {
+      const [a, z] = [run[0], run.at(-1)!]
+      return [a[1], series[a[1]][0], a[3], a[4], z[3], z[4], run.length, 'ongoing', series[a[1]][2] ?? '']
+    })
+  }).sort((a, b) => monthAt(a[2], a[3]) - monthAt(b[2], b[3]))
+}
+
+export type Route = { view: 'authors' } | { view: 'author'; id: string; list: boolean; at?: number } | { view: 'titles' | 'az' } | { view: 'all' | 'date'; at?: string } | { view: Kind; id: string }
 /** The addresses of the comics views. Any other one names an event. */
 export function routeOf(hash: string): Route | null {
   if (/^#(titles|az|all|date)$/.test(hash)) return { view: hash.slice(1) as 'titles' | 'az' | 'all' | 'date' }
@@ -120,6 +151,9 @@ export function routeOf(hash: string): Route | null {
   if (month) return { view: 'all', at: month[1] }
   const date = hash.match(/^#date-(\d{4}(-(0\d|1[012]))?)$/)
   if (date) return { view: 'date', at: date[1] }
+  if (hash === '#authors') return { view: 'authors' }
+  const author = hash.match(/^#author-(\d+|t[0-9a-f]{10})(-list(?:-(\d+))?)?$/)
+  if (author) return { view: 'author', id: author[1], list: !!author[2], ...(author[3] && { at: Number(author[3]) }) }
   const one = hash.match(/^#(character|creator|title)-(\d+|t[0-9a-f]{10})$/)
   return one && { view: one[1] as Kind, id: one[2] }
 }
@@ -141,4 +175,5 @@ export function byName(list: Title[]): Title[][] {
     .map(([, runs]) => runs.sort((a, b) => monthAt(a[2], a[3]) - monthAt(b[2], b[3])))
 }
 export const linkTo = (kind: Kind, id: string) => `#${kind}-${id}`
+export const authorLink = (id: string, list = false, title?: number) => `#author-${id}${list ? '-list' : ''}${title ? `-${title}` : ''}`
 export const plural = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? 'comic' : 'comics'}`

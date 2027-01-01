@@ -2,11 +2,12 @@
 
     python3 scripts/comics/pack.py comics.sqlite data/out
 
-The SQLite file is what extract.py makes: tables series, issue, credit and cast (see SCHEMA there).
+The SQLite file is what extract.py makes: tables series, issue, credit, creator and cast (see SCHEMA there).
 Every file is fetched whole, so each holds one thing a reader can ask for:
 
     marvel/index            comics per month
     marvel/titles           every series
+    marvel/writers          everyone who wrote a comic, with how many a year
     marvel/year/1991        every comic of a year
     marvel/find/spi         names with a word that starts with "spi"
     marvel/character/12     lists for 64 neighbouring ids, or 1 where a long list has its own file
@@ -22,6 +23,7 @@ from pathlib import Path
 GROUP = 64
 OWN_FILE = 250
 SHARD = 3
+REPRINT = ' (reprint)'
 
 
 def words(s):
@@ -42,6 +44,24 @@ def kind_of(form, count):
     if count == 1 or re.search('one-shot|graphic novel', form):
         return 'one'
     return 'ongoing' if count > 12 else 'limited'
+
+
+def writers(db, company, creators):
+    """Everyone with a story that was new in one of these comics, by last name."""
+    filed = dict(db.execute('SELECT who, filed FROM creator'))
+    elsewhere = {w for w, in db.execute("SELECT DISTINCT c.who FROM credit c JOIN issue i ON i.id = c.issue WHERE i.company != ? AND c.part = 'Writer' AND NOT c.again", [company])}
+    out = []
+    for key, e in creators.items():
+        mine = [b for b in e['books'] if 'Writer' in b[5].split(', ')]
+        if mine:
+            by_year = sorted(Counter(b[3] for b in mine).items())
+            out.append([key, e['name'], filed.get(key) or last_first(e['name']), len(mine), len({b[1] for b in mine}), by_year, int(key in elsewhere)])
+    return sorted(out, key=lambda w: (words(w[2]), w[0]))
+
+
+def last_first(name):
+    first, _, last = name.rpartition(' ')
+    return f'{last}, {first}' if first else last
 
 
 def pack(db, company, write):
@@ -81,16 +101,18 @@ def pack(db, company, write):
     for x in extra.values():
         x['cast'] = [[k if k in people['character'] else '', n] for k, n in x['cast']]
     parts = defaultdict(dict)
-    for i, key, name, part in db.execute('SELECT issue, who, name, part FROM credit ORDER BY rowid'):
+    for i, key, name, part, again in db.execute('SELECT issue, who, name, part, again FROM credit ORDER BY rowid'):
         if i in books:
             extra[i]['credits'][part].append([str(key), name])
             parts[(i, str(key))].setdefault('name', name)
-            parts[(i, str(key))].setdefault('parts', []).append(part)
+            parts[(i, str(key))].setdefault('parts', []).append(part + REPRINT * again)
     for (i, key), p in parts.items():
         add('creator', key, p['name'], '', books[i] + [', '.join(p['parts'])])
     for b in books.values():
         name, began, *imprint = series[b[1]]
         add('title', b[1], name, ', '.join([str(began)] * bool(began) + imprint), b)
+
+    write(f'{company}/writers', writers(db, company, people['creator']))
 
     write(f'{company}/titles', sorted(
         ([sid, name, e['books'][0][3], e['books'][0][4], e['books'][-1][3], e['books'][-1][4], len(e['books']), kind_of(form, len(e['books'])), imprint or '']

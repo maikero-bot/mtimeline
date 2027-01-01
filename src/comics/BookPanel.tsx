@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { hasReader } from '../reader'
 import { day } from './Comics'
 import { openComic } from './reading'
-import { issue, linkTo, MONTHS, type Book as TBook, type Issue, type Series } from './data'
+import { authorLink, issue, linkTo, MONTHS, type Book as TBook, type Issue, type Series } from './data'
 
 /** One comic: when it came out, who made it and who is in it. Every name leads to its own timeline. */
 export function Book({ book: [id, sid, number, year, month], series, onClose }: { book: TBook; series?: Series; onClose(): void }) {
@@ -32,7 +32,7 @@ export function Book({ book: [id, sid, number, year, month], series, onClose }: 
           <>
             <h3>Characters</h3>
             {about.cast.length ? <Names kind="character" list={about.cast} /> : <p>The database doesn’t list any for this comic.</p>}
-            {about.credits.map(([part, who]) => <div key={part}><h3>{part}</h3><Names kind="creator" list={who} /></div>)}
+            {about.credits.map(([part, who]) => <div key={part}><h3>{part}</h3><Names kind={part === 'Writer' ? 'author' : 'creator'} list={who} /></div>)}
           </>
         )}
         <p className="mt-4"><a href={linkTo('title', String(sid))}>Every issue of {title}</a></p>
@@ -42,6 +42,6 @@ export function Book({ book: [id, sid, number, year, month], series, onClose }: 
   )
 }
 
-const Names = ({ kind, list }: { kind: 'character' | 'creator'; list: [id: string, name: string][] }) => (
-  <ul className="names">{list.map(([id, name]) => <li key={id || name}>{id ? <a href={linkTo(kind, id)}>{name}</a> : name}</li>)}</ul>
+const Names = ({ kind, list }: { kind: 'character' | 'creator' | 'author'; list: [id: string, name: string][] }) => (
+  <ul className="names">{list.map(([id, name]) => <li key={id || name}>{id ? <a href={kind === 'author' ? authorLink(id) : linkTo(kind, id)}>{name}</a> : name}</li>)}</ul>
 )

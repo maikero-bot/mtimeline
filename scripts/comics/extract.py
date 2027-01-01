@@ -17,8 +17,9 @@ SCHEMA = '''
 CREATE TABLE about (key TEXT, value TEXT);
 CREATE TABLE series (id INTEGER, company TEXT, name TEXT, began INTEGER, ended INTEGER, format TEXT, imprint TEXT);
 CREATE TABLE issue (id INTEGER, company TEXT, series INTEGER, number TEXT, year INTEGER, month INTEGER, sale TEXT, names TEXT);
-CREATE TABLE credit (issue INTEGER, who TEXT, name TEXT, part TEXT);
+CREATE TABLE credit (issue INTEGER, who TEXT, name TEXT, part TEXT, again INTEGER);
 CREATE TABLE "cast" (issue INTEGER, who TEXT, name TEXT, note TEXT, shown INTEGER, again INTEGER, guess INTEGER);
+CREATE TABLE creator (who TEXT, filed TEXT);
 '''
 US, ENGLISH = 225, 25
 COMPANY = {54: 'dc', 78: 'marvel'}
@@ -156,19 +157,28 @@ def main(path, out, as_of):
     # A story first printed in another comic on this list counts as an appearance there, not here.
     again = {t for t, o in db.execute('SELECT target_id, origin_id FROM gcd_reprint WHERE target_id IS NOT NULL AND origin_id IS NOT NULL') if t in stories and o in stories and stories[o][0] != stories[t][0]}
 
-    creators = {r[0]: r[1:] for r in db.execute('SELECT id, gcd_official_name, disambiguation FROM gcd_creator WHERE deleted = 0')}
+    # The official name can be in another script, such as 大友克洋. Katsuhiro Otomo is then the first name in Latin letters.
+    latin = {}
+    for who, name, filed in db.execute('SELECT creator_id, name, sort_name FROM gcd_creator_name_detail WHERE deleted = 0 ORDER BY id DESC'):
+        if re.search('[A-Za-z]', name):
+            latin[who] = name, filed
+    creators = {who: (name, filed) if re.search('[A-Za-z]', name) else latin.get(who, (name, filed))
+                for who, name, filed in db.execute('SELECT id, gcd_official_name, sort_name FROM gcd_creator WHERE deleted = 0')}
     creator_of = {r[0]: r[1] for r in db.execute('SELECT id, creator_id FROM gcd_creator_name_detail')}
     by_name = defaultdict(Counter)
-    def credit(i, who, name, parts):
+    def credit(i, who, name, parts, again=False):
+        # Work that is only in the comic as a reprint is marked.
         for p in parts:
-            issues[i]['credits'][p].setdefault(str(who), name)
+            has = issues[i]['credits'][p]
+            known = has.get(str(who))
+            has[str(who)] = (known[0], known[1] and again) if known else (name, again)
     for _, sid, cid, kind in rows('gcd_story_credit', 'id, story_id, creator_id, credit_type_id', 'story_id', stories.keys()):
         who = creator_of.get(cid)
         if who in creators:
             name = creators[who][0]
             by_name[norm(name)][who] += 1
             cover = stories[sid][1] == COVER
-            credit(stories[sid][0], who, name, ['Cover artist'] if cover and kind not in (4, 5, 6) else [] if cover else PARTS.get(kind, []))
+            credit(stories[sid][0], who, name, ['Cover artist'] if cover and kind not in (4, 5, 6) else [] if cover else PARTS.get(kind, []), sid in again)
     for _, i, cid, kind in rows('gcd_issue_credit', 'id, issue_id, creator_id, credit_type_id', 'issue_id', issues.keys()):
         who = creator_of.get(cid)
         if who in creators:
@@ -261,9 +271,9 @@ def main(path, out, as_of):
                     continue
                 known = by_name.get(norm(name))
                 if known and len(known) == 1:
-                    credit(i, next(iter(known)), creators[next(iter(known))][0], [part])
+                    credit(i, next(iter(known)), creators[next(iter(known))][0], [part], sid in again)
                 elif not known:
-                    credit(i, made_up('creator', name), name, [part])
+                    credit(i, made_up('creator', name), name, [part], sid in again)
     print('names from text:', dict(from_text))
 
     for i in twice:
@@ -279,7 +289,9 @@ def main(path, out, as_of):
         to.executemany('INSERT INTO issue VALUES (?,?,?,?,?,?,?,?)', [(i, company, x['series'], x['number'], x['year'], x['month'], x['sale'], json.dumps(([x['title']] if x['title'] else []) + [n for n in x['names'] if n != x['title']], ensure_ascii=False))
                                                                   for i, x in issues.items() if company in series[x['series']]['companies']])
     to.executemany('INSERT INTO "cast" VALUES (?,?,?,?,?,?,?)', [(i, w, n, t, w not in x['hidden'], a, g) for i, x in issues.items() for w, (n, t, a, g) in x['cast'].items()])
-    to.executemany('INSERT INTO credit VALUES (?,?,?,?)', [(i, w, n, p) for i, x in issues.items() for p in ORDER for w, n in x['credits'].get(p, {}).items()])
+    to.executemany('INSERT INTO credit VALUES (?,?,?,?,?)', [(i, w, n, p, a) for i, x in issues.items() for p in ORDER for w, (n, a) in x['credits'].get(p, {}).items()])
+    credited = {w for x in issues.values() for p in x['credits'].values() for w in p}
+    to.executemany('INSERT INTO creator VALUES (?,?)', [(str(w), filed) for w, (_, filed) in creators.items() if str(w) in credited])
     to.commit()
 
 
