@@ -1,0 +1,55 @@
+import { useEffect, useRef } from 'react'
+import { byId, dateLabel, dateNote, events as all, LANES, laneOf, TIER_ONE, UNIVERSES } from './timeline'
+import type { MarvelEvent } from './types'
+
+interface Props {
+  event: MarvelEvent
+  /** The events on show, which Previous and Next step through. */
+  events: MarvelEvent[]
+  onSelect(id: string): void
+  onClose(): void
+}
+
+export function Detail({ event: e, events, onSelect, onClose }: Props) {
+  const panel = useRef<HTMLElement>(null)
+  useEffect(() => {
+    panel.current?.scrollTo(0, 0)
+  }, [e])
+  const i = events.indexOf(e)
+  const prev = i > 0 ? events[i - 1] : undefined
+  const next = i >= 0 ? events[i + 1] : undefined
+  const from = all.filter((o) => o.leadsInto.includes(e.id))
+  const note = dateNote(e)
+  const facts = ([['Writers', e.writers], ['Artists', e.artists], ['Key characters', e.characters]] as [string, string[]][]).filter(([, v]) => v.length)
+  const place = e.universe !== 'main' ? UNIVERSES[e.universe] : e.tier === 'company' ? '' : LANES[laneOf(e)]
+
+  return (
+    <aside ref={panel} className="detail" aria-label={`About ${e.name}`}>
+      <div className="flex items-start gap-3">
+        <h2 className="flex-1">{e.name}</h2>
+        <button type="button" className="btn square" onClick={onClose} aria-label="Close details">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" strokeWidth="2.5" /></svg>
+        </button>
+      </div>
+      <p className="when">{dateLabel(e)}</p>
+      <p>{TIER_ONE[e.tier]}{place && `, ${place}`}</p>
+      <p className="mt-3">{e.summary}</p>
+      <h3>Where it ran</h3>
+      <p>{e.format}</p>
+      {e.core.length > 0 && <ul className="issues">{e.core.map((c) => <li key={c}>{c}</li>)}</ul>}
+      {facts.length > 0 && <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v.join(', ')}</dd></div>)}</dl>}
+      {(from.length > 0 || e.leadsInto.length > 0) && (
+        <div className="mt-4 flex flex-wrap gap-2">
+          {from.map((o) => <button type="button" className="btn" key={o.id} onClick={() => onSelect(o.id)}>Follows {o.name}</button>)}
+          {e.leadsInto.map((id) => <button type="button" className="btn" key={id} onClick={() => onSelect(id)}>Leads into {byId.get(id)!.name}</button>)}
+        </div>
+      )}
+      {note && <p className="note">{note}</p>}
+      <p className="mt-3"><a href={e.source}>Source on Wikipedia</a></p>
+      <nav className="mt-4 flex gap-2" aria-label="Other events">
+        <button type="button" className="btn flex-1" disabled={!prev} onClick={() => prev && onSelect(prev.id)}>Previous</button>
+        <button type="button" className="btn flex-1" disabled={!next} onClick={() => next && onSelect(next.id)}>Next</button>
+      </nav>
+    </aside>
+  )
+}
