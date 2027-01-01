@@ -75,6 +75,7 @@ export function Detail({ event: e, events, onSelect, onClose }: Props) {
       )}
       {note && <p className="note">{note}</p>}
       <p className="mt-3"><a href={e.source}>Source{/wikipedia\.org/.test(e.source) ? ' on Wikipedia' : /comicvine/.test(e.source) ? ' on Comic Vine' : ` on ${new URL(e.source).hostname.replace(/^www\./, '')}`}</a></p>
+      {site.attribution && <p className="credits">{site.attribution.text} <a href={site.attribution.url}>{site.attribution.name}</a>, used and adapted under <a href={site.attribution.licenseUrl}>{site.attribution.license}</a>.</p>}
       <nav className="mt-4 flex gap-2" aria-label={`Other ${WORDS.many}`}>
         <button type="button" className="btn flex-1" disabled={!prev} onClick={() => prev && onSelect(prev.id)}>Previous</button>
         <button type="button" className="btn flex-1" disabled={!next} onClick={() => next && onSelect(next.id)}>Next</button>

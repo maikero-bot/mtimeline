@@ -6,7 +6,7 @@ import { wanted } from '../reader'
 
 test('every title is complete and in order', () => {
   expect(byId.size).toBe(events.length)
-  expect(events.length).toBeGreaterThan(450)
+  expect(events.length).toBeGreaterThan(500)
   let last = 0
   for (const e of events) {
     expect(e.id).toMatch(/^[a-z0-9-]+$/)
@@ -16,7 +16,7 @@ test('every title is complete and in order', () => {
     expect(endOf(e), e.id).toBeGreaterThan(startOf(e))
     expect(startOf(e), e.id).toBeGreaterThanOrEqual(last)
     last = startOf(e)
-    expect(e.source, e.id).toMatch(/^https:\/\/(dc\.fandom\.com|en\.wikipedia\.org)\//)
+    expect(e.source, e.id).toMatch(/^https:\/\/(dc\.fandom\.com|en\.wikipedia\.org|www\.comics\.org)\//)
     expect(laneIds, e.id).toContain(laneOf(e))
     expect(Object.keys(site.universes), e.id).toContain(e.universe)
     const numbers = issuesOf(e).runs.flatMap((r) => r.numbers)
