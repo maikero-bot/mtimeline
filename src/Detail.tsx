@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { site } from 'site'
 import { Dial } from './Dial'
+import { RunItem } from './Issues'
+import { coreRuns, issuesOf } from './issues'
 import { hasReader, openInReader, wanted } from './reader'
 import { byId, dateLabel, dateNote, events as all, LANES, laneOf, STATUS, statusNote, statusOf, TIER_ONE, UNIVERSES, WORDS } from './timeline'
 import type { ComicEvent } from './types'
@@ -23,6 +25,9 @@ export function Detail({ event: e, events, onSelect, onClose }: Props) {
   const next = i >= 0 ? events[i + 1] : undefined
   const from = all.filter((o) => o.leadsInto.includes(e.id))
   const note = dateNote(e)
+  // The full issue list knows the year of a series, which tells two with one name apart.
+  const known = issuesOf(e).runs
+  const core = coreRuns(e).map((r) => ({ ...r, year: known.find((k) => k.series === r.series)?.year }))
   const status = statusOf(e)
   // Comic Vine asks for a link back wherever its data is used.
   const cover = site.covers[e.id]
@@ -49,6 +54,7 @@ export function Detail({ event: e, events, onSelect, onClose }: Props) {
       <div className="data">
       <p className="kind">{kind.filter(Boolean).join(', ')}</p>
       <p className="summary">{e.summary}</p>
+      {site.titles && hasReader() && e.startBasis !== 'none' && <button type="button" className="btn read" onClick={() => openInReader(wanted(e))}>Open this comic</button>}
       {cover && (
         <figure key={e.id} className="cover">
           <img src={cover.image} alt={`Cover of ${cover.issue}`} loading="lazy" onError={(ev) => (ev.currentTarget.parentElement!.hidden = true)} />
@@ -58,7 +64,7 @@ export function Detail({ event: e, events, onSelect, onClose }: Props) {
       {e.characters.length > 0 && <><h3>Key characters</h3><ol className="cast">{e.characters.map((c) => <li key={c}>{c}</li>)}</ol></>}
       <h3>{site.titles ? 'Issues' : 'Where it ran'}</h3>
       <p>{e.format}</p>
-      {e.core.length > 0 && <ul className="issues">{e.core.map((c) => <li key={c}>{c}</li>)}</ul>}
+      {e.core.length > 0 && <ul className="issues">{hasReader() ? core.map((r, i) => <RunItem key={i} event={e} run={r} />) : e.core.map((c) => <li key={c}>{c}</li>)}</ul>}
       {facts.length > 0 && <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v.join(', ')}</dd></div>)}</dl>}
       {(facts.length > 0 || (site.titles && e.writers.length + e.artists.length > 0)) && site.creditsNote && <p className="credits">{site.creditsNote}</p>}
       {(from.length > 0 || e.leadsInto.length > 0) && (

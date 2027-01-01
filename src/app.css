@@ -131,17 +131,18 @@ option, optgroup { background: var(--paper); color: var(--ink); }
 .roles { columns: 3 250px; column-gap: 32px; }
 .tray h3 { margin-top: 12px; break-after: avoid; }
 .tray ul > li { padding: 7px 0; line-height: 1.3; border-bottom: 1px solid var(--hair); break-inside: avoid; }
-.tray ol { display: flex; flex-wrap: wrap; gap: 4px; padding: 5px 0 2px; }
-.tray ol li { min-width: 28px; padding: 0 6px; font-size: 14px; line-height: 24px; text-align: center; border: 1px solid var(--ink); border-radius: 12px; }
-.tray .core ol li { background: var(--ink); color: var(--paper); }
+.numbers { display: flex; flex-wrap: wrap; gap: 4px; padding: 5px 0 2px; }
+.numbers li { min-width: 28px; padding: 0 6px; font-size: 14px; line-height: 24px; text-align: center; border: 1px solid var(--ink); border-radius: 12px; }
+.detail .numbers li, .tray .core .numbers li { background: var(--ink); color: var(--paper); }
 /* Only inside a comic reader app. */
 .open { text-align: inherit; letter-spacing: inherit; text-transform: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
 .open:hover { color: var(--red); }
 .plate .open:hover { color: inherit; text-decoration-thickness: 3px; }
+.read { margin-top: 14px; }
 .tray .title { display: block; margin-top: 12px; font-size: 20px; }
-.tray ol li:has(button) { padding: 0; }
-.tray ol button { width: 100%; padding: 0 6px; cursor: pointer; }
-.tray ol li:has(button):hover { background: var(--red); border-color: var(--red); color: var(--paper); }
+.numbers li:has(button) { padding: 0; }
+.numbers button { width: 100%; padding: 0 6px; cursor: pointer; }
+.numbers li:has(button):hover { background: var(--red); border-color: var(--red); color: var(--paper); }
 .tray .note { margin-top: 14px; }
 
 .map { position: relative; flex: none; display: flex; height: 62px; overflow: hidden; cursor: pointer; touch-action: none; background: linear-gradient(var(--ink), var(--ink)) 0 40px / 100% 1px no-repeat var(--paper); border-top: 2px solid var(--ink); }
@@ -174,7 +175,7 @@ option, optgroup { background: var(--paper); color: var(--ink); }
 .cast li { counter-increment: c; display: flex; gap: 8px; line-height: 1.35; }
 .cast li::before { content: counter(c); flex: none; width: 22px; height: 22px; border: 1px solid var(--ink); border-radius: 50%; font-size: 14px; line-height: 20px; text-align: center; }
 h3 + p { padding-top: 8px; }
-.issues li { padding: 5px 0; border-bottom: 1px solid var(--hair); }
+.issues > li { padding: 5px 0; border-bottom: 1px solid var(--hair); }
 dl { margin-top: 20px; display: grid; gap: 12px; }
 dt { font-weight: 600; }
 .credits { margin-top: 8px; color: var(--soft); font-size: 15px; }
