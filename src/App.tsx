@@ -66,7 +66,7 @@ export function App() {
   const first = found[0]
   useEffect(() => {
     if (!first || (!query && place === 'all')) return
-    const t = setTimeout(() => line.current?.reveal(first), 300)
+    const t = setTimeout(() => line.current?.reveal(first, found), 300)
     return () => clearTimeout(t)
   }, [query, place, first])
 

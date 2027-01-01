@@ -81,13 +81,15 @@ option, optgroup { background: var(--paper); color: var(--ink); }
 .shut h2 button { align-items: center; padding-block: 0; }
 .shut h2 button span { padding: 0; }
 .shut h2 button > svg:last-child:not(.mark) { margin: 0; }
-.shut h2 .mark { opacity: 0.6; }
-.strip { position: relative; }
-.strip::before { content: ''; position: absolute; inset: 15.5px 0 auto; border-top: 1px solid var(--hair); }
-.strip i { position: absolute; top: 12px; height: 8px; border: 1px solid var(--paper); border-width: 0 1px; background: var(--ink); }
-.strip .company { top: 8px; height: 16px; }
-.strip .minor { top: 14px; height: 4px; }
-.strip .dim { opacity: 0.18; }
+.shut h2 button > svg.mark:last-child { margin-inline: auto; }
+/* Dragging a title moves its lane. The red line shows where it will land. */
+.lane h2 { touch-action: pan-x pan-y; }
+.lane h2 .mark { touch-action: none; cursor: grab; }
+.moving h2 { z-index: 4; cursor: grabbing; box-shadow: 0 0 0 2px var(--red); }
+.moving > div { opacity: 0.25; }
+.lane.before::before, .lane.after::after { content: ''; position: absolute; inset-inline: 0; z-index: 3; height: 3px; background: var(--red); pointer-events: none; }
+.lane.before::before { top: -2px; }
+.lane.after::after { bottom: -1px; }
 
 .event { position: absolute; display: flex; align-items: center; gap: 6px; height: 21px; padding: 0; text-align: left; font-size: 15px; font-weight: 400; line-height: 21px; color: var(--ink); white-space: nowrap; cursor: pointer; }
 .event b { position: relative; }

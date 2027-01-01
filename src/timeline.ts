@@ -100,6 +100,36 @@ export function shown(e: MarvelEvent, f: Filters): boolean {
   return kind === 'all' || (kind === 'lane' ? laneOf(e) === id : e.universe === id)
 }
 
+/**
+ * Shares out the height so that lanes with more events get more of it, and none gets less than it needs.
+ * When there isn't enough for all, every lane gets what it needs and the timeline scrolls.
+ */
+export function share(total: number, lanes: { need: number; events: number }[]): number[] {
+  const out = lanes.map((l) => l.need)
+  let open = lanes.map((_, i) => i)
+  let left = total
+  while (open.length) {
+    const events = open.reduce((n, i) => n + lanes[i].events, 0)
+    const short = open.filter((i) => (left * lanes[i].events) / events < lanes[i].need)
+    if (!short.length) {
+      for (const i of open) out[i] = Math.floor((left * lanes[i].events) / events)
+      break
+    }
+    left -= short.reduce((n, i) => n + lanes[i].need, 0)
+    open = open.filter((i) => !short.includes(i))
+  }
+  return out
+}
+
+/** Moves a lane to just before another, or after the last of those on show. */
+export function moveLane(order: Lane[], id: Lane, shown: Lane[], to: number): Lane[] {
+  const rest = order.filter((l) => l !== id)
+  const others = shown.filter((l) => l !== id)
+  if (!others.length) return order
+  const at = to < others.length ? rest.indexOf(others[Math.max(0, to)]) : rest.indexOf(others[others.length - 1]) + 1
+  return [...rest.slice(0, at), id, ...rest.slice(at)]
+}
+
 export interface Box { id: string; x0: number; x1: number }
 
 /** Puts each box in the first row with room for it. Boxes must come sorted by x0. */
