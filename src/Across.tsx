@@ -1,4 +1,5 @@
-import { useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref } from 'react'
+import { Fragment, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref } from 'react'
+import { Issues } from './Issues'
 import { Mark } from './Mark'
 import { dateLabel, endOf, LANES, laneIds, laneOf, monthName, pack, startOf, type Lane } from './timeline'
 import type { MarvelEvent } from './types'
@@ -22,6 +23,9 @@ const WIDE = 168
 const SLIM = 54
 /** Height of a folded lane's strip, without its margins. */
 const FOLDED = 32
+/** Room after each name for the button that shows its issues. */
+const PLUS = 24
+const TRAY = 940
 /** Same as .event in app.css, to measure labels before they are drawn. */
 const FONTS = { company: '600 15px Jost, Futura, sans-serif', line: '500 15px Jost, Futura, sans-serif', minor: '400 15px Jost, Futura, sans-serif' }
 /** Half the circle that marks an event's first month. */
@@ -54,7 +58,12 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
   const thumb = useRef<HTMLDivElement>(null)
   const [ppm, setPpm] = useState(15)
   const [height, setHeight] = useState(0)
+  const [width, setWidth] = useState(0)
   const [fontTick, setFontTick] = useState(0)
+  // The event whose issues are on show, and the height they need.
+  const [opened, setOpened] = useState<string | null>(null)
+  const [trayH, setTrayH] = useState(0)
+  const tray = useRef<HTMLDivElement>(null)
   // The month to hold still, and where on screen, while the zoom changes.
   const anchor = useRef<{ month: number; at: number } | null>(null)
   const [{ folded, slim }, setSide] = useState(load)
@@ -125,10 +134,13 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
     Promise.all(Object.values(FONTS).map((f) => document.fonts.load(f))).then(() => setFontTick((n) => n + 1), () => {})
     const watch = new ResizeObserver(() => {
       setHeight(el.clientHeight)
+      setWidth(el.clientWidth)
       track()
     })
     watch.observe(el)
     const wheel = (ev: WheelEvent) => {
+      const list = (ev.target as Element).closest('.tray')
+      if (list && !ev.ctrlKey && !ev.metaKey && list.scrollHeight > list.clientHeight) return
       if (ev.ctrlKey || ev.metaKey) {
         ev.preventDefault()
         zoomTo(ppmRef.current * Math.exp(-ev.deltaY * (ev.deltaMode ? 0.05 : 0.004)), ev.clientX - el.getBoundingClientRect().left)
@@ -147,6 +159,22 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
     }
   }, [])
 
+  const trayW = Math.min(TRAY, Math.max(280, width - SIDE - 32))
+  useLayoutEffect(() => setTrayH(tray.current ? tray.current.offsetHeight + 14 : 0), [opened, events, trayW, folded])
+  // Once the lane has made room, bring the whole tray into view.
+  useEffect(() => {
+    const t = tray.current
+    if (!t || !trayH) return
+    const el = box.current!
+    const v = el.getBoundingClientRect()
+    const r = t.getBoundingClientRect()
+    const left = v.left + sideRef.current + 16
+    const go: ScrollToOptions = { behavior: smooth() }
+    if (r.left < left || r.right > v.right - 16) go.left = el.scrollLeft + r.left - left
+    if (r.bottom > v.bottom - 20 || r.top < v.top + AXIS + 40) go.top = el.scrollTop + Math.min(r.bottom - v.bottom + 30, r.top - v.top - AXIS - 50)
+    if (go.left !== undefined || go.top !== undefined) el.scrollTo(go)
+  }, [opened, trayH])
+
   useImperativeHandle(ref, () => ({
     zoomBy: (f) => zoomTo(ppmRef.current * f),
     showDecade(d) {
@@ -160,7 +188,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
     return new Map(events.map((e) => {
       ctx.font = FONTS[e.tier]
       const big = e.tier === 'company'
-      return [e.id, Math.ceil(ctx.measureText(big ? e.name.toUpperCase() : e.name).width + (big ? e.name.length * 1.2 : 0)) + 2 * R + 14]
+      return [e.id, Math.ceil(ctx.measureText(big ? e.name.toUpperCase() : e.name).width + (big ? e.name.length * 1.2 : 0)) + 2 * R + 14 + PLUS]
     }))
   }, [events, fontTick])
 
@@ -219,7 +247,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
         aria-label="Timeline of Marvel events by cover date, scrolls sideways"
         onScroll={track}
         onPointerDown={(ev) => {
-          if (ev.pointerType !== 'mouse' || ev.button) return
+          if (ev.pointerType !== 'mouse' || ev.button || (ev.target as Element).closest('.tray')) return
           const el = box.current!
           if (ev.nativeEvent.offsetY > el.clientHeight && ev.target === el) return
           drag.current = { x: ev.clientX, y: ev.clientY, left: el.scrollLeft, top: el.scrollTop, moved: false }
@@ -254,6 +282,9 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
           </div>
           {lanes.map((l) => {
             const shut = folded.includes(l.id)
+            const at = opened && !shut ? l.items.find((i) => i.e.id === opened) : undefined
+            const under = at ? l.rows.get(at.e.id)! : Infinity
+            const topOf = (id: string) => l.rows.get(id)! * row + (l.rows.get(id)! > under ? trayH : 0)
             return (
             <section key={l.id} className={`lane${shut ? ' shut' : ''}`} aria-label={LANES[l.id]}>
               <h2 style={{ width: SIDE }}>
@@ -267,23 +298,40 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
                 <div className="strip" aria-hidden="true" style={{ width: SPAN * ppm, height: FOLDED }}>
                   {l.items.map(({ e, x, bar }) => <i key={e.id} className={`${e.tier}${hits.has(e.id) ? '' : ' dim'}`} style={{ left: x, width: bar }} />)}
                 </div>
-              ) : <div className="relative" style={{ width: SPAN * ppm, height: l.count * row }}>
+              ) : <div className="relative" style={{ width: SPAN * ppm, height: l.count * row + (at ? trayH : 0) }}>
                 {l.items.map(({ e, x, bar, w, shift }) => (
+                  <Fragment key={e.id}>
                   <button
                     type="button"
-                    key={e.id}
                     data-id={e.id}
                     className={`event ${e.tier}${hits.has(e.id) ? '' : ' dim'}`}
                     aria-pressed={selected === e.id}
                     title={`${e.name}, ${dateLabel(e)}`}
                     aria-label={`${e.name}, ${dateLabel(e)}`}
-                    style={{ left: x + shift - R, top: l.rows.get(e.id)! * row, width: w }}
+                    style={{ left: x + shift - R, top: topOf(e.id), width: w - PLUS }}
                     onClick={() => onSelect(e.id)}
                   >
                     <i className={e.startBasis === 'year' ? 'loose' : ''} style={{ left: R - 1 - shift, width: bar }} />
                     <b />
                     <span>{e.name}</span>
                   </button>
+                  <button
+                    type="button"
+                    className={`plus${hits.has(e.id) ? '' : ' dim'}`}
+                    aria-expanded={at?.e === e}
+                    aria-label={`Issues of ${e.name}`}
+                    title={at?.e === e ? 'Hide issues' : 'Show issues'}
+                    style={{ left: x + shift - R + w - PLUS, top: topOf(e.id) }}
+                    onClick={() => setOpened(at?.e === e ? null : e.id)}
+                  >
+                    <svg width="9" height="9" viewBox="0 0 9 9" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={at?.e === e ? 'M0 4.5h9' : 'M0 4.5h9M4.5 0v9'} /></svg>
+                  </button>
+                  {at?.e === e && (
+                    <div ref={tray} className="tray" tabIndex={0} role="region" aria-label={`Issues of ${e.name}`} style={{ left: Math.max(0, Math.min(x, SPAN * ppm - trayW - 8)), top: (under + 1) * row, width: trayW }}>
+                      <Issues event={e} />
+                    </div>
+                  )}
+                  </Fragment>
                 ))}
               </div>}
             </section>
