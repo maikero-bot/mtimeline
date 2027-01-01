@@ -1,20 +1,21 @@
 import { Fragment, type KeyboardEvent, type PointerEvent, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref } from 'react'
 import { flushSync } from 'react-dom'
+import { site } from 'site'
 import { Issues } from './Issues'
 import { Mark } from './Mark'
 import { byId, dateLabel, events as all, endOf, LANES, laneIds, laneOf, monthName, moveLane, pack, share, startOf, STATUS, statusOf, tile, type Lane } from './timeline'
-import type { MarvelEvent } from './types'
+import type { ComicEvent } from './types'
 
 export interface TimelineHandle {
   zoomBy(factor: number): void
   showDecade(decade: number | null): void
   /** Opens the event's lane if it is collapsed, unless one of `others` is in an open lane. */
-  reveal(e: MarvelEvent, others?: MarvelEvent[]): void
+  reveal(e: ComicEvent, others?: ComicEvent[]): void
 }
 
 const now = new Date()
 const today = now.getFullYear() * 12 + now.getMonth() + now.getDate() / 31
-const FIRST = 1982 * 12
+const FIRST = site.firstYear * 12
 /** Leaves room after the newest events for their names. */
 const LAST = Math.max(Math.ceil(today) + 8, ...all.map((e) => Math.max(endOf(e) + 2, startOf(e) + 14)))
 const SPAN = LAST - FIRST
@@ -41,7 +42,6 @@ const TAG_FONT = '600 11px Jost, Futura, sans-serif'
 const R = 8
 const smooth = (): ScrollBehavior => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')
 
-const KEY = 'timeline-lanes'
 interface Saved {
   order: Lane[]
   folded: Lane[]
@@ -51,7 +51,7 @@ interface Saved {
 }
 function load(): Saved {
   try {
-    const s = JSON.parse(localStorage.getItem(KEY) ?? '{}')
+    const s = JSON.parse(localStorage.getItem(site.lanesKey) ?? '{}')
     const known: Lane[] = Array.isArray(s.order) ? laneIds.filter((l) => s.order.includes(l)).sort((a, b) => s.order.indexOf(a) - s.order.indexOf(b)) : []
     return { order: [...known, ...laneIds.filter((l) => !known.includes(l))], folded: laneIds.filter((l) => s.folded?.includes(l)), slim: s.slim === true, home: typeof s.home === 'object' && s.home ? s.home : {} }
   } catch {
@@ -61,7 +61,7 @@ function load(): Saved {
 
 interface Props {
   ref: Ref<TimelineHandle>
-  events: MarvelEvent[]
+  events: ComicEvent[]
   hits: Set<string>
   selected: string | null
   onSelect(id: string): void
@@ -89,7 +89,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
   const foldedRef = useRef(folded)
   foldedRef.current = folded
   // An event to scroll to once its lane has unfolded.
-  const waiting = useRef<MarvelEvent | null>(null)
+  const waiting = useRef<ComicEvent | null>(null)
   const ppmRef = useRef(ppm)
   ppmRef.current = ppm
 
@@ -117,7 +117,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
 
   useEffect(() => {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ order, folded, slim, home }))
+      localStorage.setItem(site.lanesKey, JSON.stringify({ order, folded, slim, home }))
     } catch {
       // Storage can be turned off. The lanes still fold, they just aren't remembered.
     }
@@ -126,9 +126,9 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
     if (e) reveal(e)
   }, [order, folded, slim])
 
-  const reveal = (first: MarvelEvent, others: MarvelEvent[] = []) => {
+  const reveal = (first: ComicEvent, others: ComicEvent[] = []) => {
     const el = box.current!
-    const shut = (o: MarvelEvent) => foldedRef.current.includes(laneOf(o))
+    const shut = (o: ComicEvent) => foldedRef.current.includes(laneOf(o))
     const e = shut(first) ? (others.find((o) => !shut(o)) ?? first) : first
     const lane = laneOf(e)
     if (foldedRef.current.includes(lane)) {
@@ -313,7 +313,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
     return r * row + (row - ROW) / 2 + (l.id === openLane && r > l.rows.get(opened!)! ? trayH : 0)
   }
   /** Where an event will be, from the top of the timeline, once everything has stopped moving. */
-  const spot = useRef<(e: MarvelEvent) => number | undefined>(() => undefined)
+  const spot = useRef<(e: ComicEvent) => number | undefined>(() => undefined)
   spot.current = (e) => {
     const l = lanes.find((l) => l.id === laneOf(e))
     return l && l.rows.has(e.id) ? AXIS + tileOf.get(l.id)!.top + 6 + topIn(l, e.id) : undefined
@@ -386,7 +386,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
         className="stage"
         tabIndex={0}
         role="region"
-        aria-label="Timeline of Marvel events by cover date, scrolls sideways"
+        aria-label={`Timeline of ${site.publisher} events by cover date, scrolls sideways`}
         onScroll={track}
         onPointerDown={(ev) => {
           if (ev.pointerType !== 'mouse' || ev.button || (ev.target as Element).closest('.tray, .lane h2')) return
@@ -506,7 +506,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
         {busy.map((n, i) => (
           <div key={i} style={{ width: `${1200 / SPAN}%` }}>
             {n > 0 && <b style={{ width: 6 + Math.sqrt(n / most) * 20, height: 6 + Math.sqrt(n / most) * 20 }} />}
-            {(1982 + i) % 10 === 0 && <span>{1982 + i}</span>}
+            {(site.firstYear + i) % 10 === 0 && <span>{site.firstYear + i}</span>}
           </div>
         ))}
         <div ref={thumb} className="thumb" />

@@ -33,6 +33,15 @@ Company-wide events, crossovers within a line, and small crossovers of two or mo
 - The **Announced** and **In progress** marks aren't stored. The page works them out from `onSale`, or from the cover months less two, each time it is opened. So they change by themselves between updates.
 - `source` is the page you used, from one of the sites listed in `scripts/check-update.mjs`.
 
+## DC
+
+The DC page isn't part of the automatic monthly update. When the owner asks for a DC update, follow the same steps with these differences:
+
+- The files are in `src/dc/`, and the covers to look for are in `scripts/covers-wanted-dc.json`.
+- Look for new events on the [DC Database wiki](https://dc.fandom.com) and in Wikipedia's [history of DC crossover events](https://en.wikipedia.org/wiki/Publication_history_of_DC_Comics_crossover_events).
+- `scripts/issues.mjs` only knows the Marvel wiki, so fill in DC issues by hand from the event's wiki page.
+- Fetch covers with `node scripts/covers.mjs --dc`. It shares the hourly limit with Marvel's covers.
+
 ## Adding another timeline
 
 `scripts/check-update.mjs` has a `TIMELINES` list. Add an entry with the new timeline's files and sources, and it gets the same checks.

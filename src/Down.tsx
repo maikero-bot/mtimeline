@@ -1,13 +1,14 @@
 import { useImperativeHandle, useRef, useState, type Ref } from 'react'
+import { site } from 'site'
 import type { TimelineHandle } from './Across'
 import { Issues } from './Issues'
 import { Mark } from './Mark'
 import { dateLabel, LANES, laneOf, STATUS, statusOf, UNIVERSES, yearOf } from './timeline'
-import type { MarvelEvent } from './types'
+import type { ComicEvent } from './types'
 
 interface Props {
   ref: Ref<TimelineHandle>
-  events: MarvelEvent[]
+  events: ComicEvent[]
   selected: string | null
   onSelect(id: string): void
 }
@@ -22,11 +23,11 @@ export function Down({ ref, events, selected, onSelect }: Props) {
     reveal: (e) => box.current!.querySelector(`[data-id="${e.id}"]`)?.scrollIntoView({ block: 'start' }),
   }), [])
 
-  const years = new Map<number, MarvelEvent[]>()
+  const years = new Map<number, ComicEvent[]>()
   for (const e of events) years.set(yearOf(e), [...(years.get(yearOf(e)) ?? []), e])
 
   return (
-    <div ref={box} className="down" tabIndex={0} role="region" aria-label="Timeline of Marvel events by cover date">
+    <div ref={box} className="down" tabIndex={0} role="region" aria-label={`Timeline of ${site.publisher} events by cover date`}>
       {[...years].map(([y, list]) => (
         <section key={y}>
           <h2>{y}</h2>

@@ -1,9 +1,9 @@
 import { issuesOf, ROLES, type Role } from './issues'
 import { hasReader, openInReader, wanted } from './reader'
-import type { MarvelEvent } from './types'
+import type { ComicEvent } from './types'
 
 /** Every issue known to connect to an event, by the part it plays. */
-export function Issues({ event: e }: { event: MarvelEvent }) {
+export function Issues({ event: e }: { event: ComicEvent }) {
   const { runs, source, count } = issuesOf(e)
   const links = hasReader()
   return (
@@ -30,7 +30,7 @@ export function Issues({ event: e }: { event: MarvelEvent }) {
         })}
       </div>
       <p className="note">
-        {source ? <>{count} issues, from the <a href={source}>Marvel Database wiki</a>. Some may be missing. Where the wiki doesn’t say what part an issue plays, it’s placed by cover month.</>
+        {source ? <>{count} issues, from {source.name.startsWith('the ') && 'the '}<a href={source.url}>{source.name.replace(/^the /, '')}</a>. Some may be missing. {source.note}</>
           : runs.length ? 'Only the main issues or series are listed for this event so far. Issues before and after it, and tie-ins, are missing.'
           : 'No issues are listed for this event yet.'}
       </p>

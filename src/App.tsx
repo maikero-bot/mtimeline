@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { site } from 'site'
 import { Across, type TimelineHandle } from './Across'
 import { Detail } from './Detail'
 import { Down } from './Down'
-import { byId, events as all, LANES, laneIds, matches, shown, TIERS, UNIVERSES } from './timeline'
+import { byId, events as all, LANES, matches, shown, TIERS, UNIVERSES } from './timeline'
 import type { Tier } from './types'
 
-const DECADES = [1980, 1990, 2000, 2010, 2020]
 const TIER_IDS = Object.keys(TIERS) as Tier[]
 const fromHash = () => {
   const id = location.hash.slice(1)
@@ -83,7 +83,10 @@ export function App() {
   return (
     <div className="flex h-full flex-col">
       <header>
-        <h1>Marvel events timeline</h1>
+        <h1>{site.publisher} events timeline</h1>
+        <nav className="pages" aria-label="Publisher">
+          {site.pages.map((p) => <a key={p.name} href={p.href} aria-current={p.href ? undefined : 'page'}>{p.name}</a>)}
+        </nav>
         <form className="search" role="search" onSubmit={(ev) => { ev.preventDefault(); if (first) select(first.id) }}>
           <label htmlFor="q" className="sr-only">Search events, characters or creators</label>
           <input id="q" type="search" placeholder="Event, character or creator" autoComplete="off" value={query} onChange={(ev) => setQuery(ev.target.value)} />
@@ -99,7 +102,7 @@ export function App() {
           <div id="filters">
             <div className="chips" role="group" aria-label="Decade">
               <button type="button" className="btn" aria-pressed={decade === null} onClick={() => pickDecade(null)}>All years</button>
-              {DECADES.map((d) => <button type="button" className="btn" key={d} aria-pressed={decade === d} onClick={() => pickDecade(d)}>{d}s</button>)}
+              {site.decades.map((d) => <button type="button" className="btn" key={d} aria-pressed={decade === d} onClick={() => pickDecade(d)}>{d}s</button>)}
             </div>
             <div className="chips" role="group" aria-label="Size of event">
               {TIER_IDS.map((t) => <button type="button" className="btn" data-tier={t} key={t} aria-pressed={tiers.includes(t)} onClick={() => flip(t)}>{TIERS[t]}</button>)}
@@ -107,8 +110,8 @@ export function App() {
             <label htmlFor="place" className="sr-only">Family of books or universe</label>
             <select id="place" className="btn" value={place} onChange={(ev) => setPlace(ev.target.value)}>
               <option value="all">All books and universes</option>
-              <optgroup label="Main Marvel universe">
-                {laneIds.slice(0, 6).map((l) => <option key={l} value={`lane:${l}`}>{LANES[l]}</option>)}
+              <optgroup label={UNIVERSES.main}>
+                {site.mainLanes.map((l) => <option key={l} value={`lane:${l}`}>{LANES[l]}</option>)}
               </optgroup>
               <optgroup label="Other universes">
                 {Object.entries(UNIVERSES).slice(1).map(([id, name]) => <option key={id} value={`universe:${id}`}>{name}</option>)}
@@ -125,7 +128,7 @@ export function App() {
       </main>
       <footer>
         <span role="status">{found.length === 0 ? 'No events match. Try another name or fewer filters.' : found.length === all.length ? `${all.length} events` : `${found.length} of ${all.length} events`}</span>
-        <span>{narrow ? 'Placed by cover date. Unofficial fan project.' : 'Placed by cover date. Scroll or drag to move, Ctrl and scroll to zoom, Shift and scroll for lower lanes. Unofficial fan project.'}</span>
+        <span>{narrow ? `Placed by cover date. ${site.footnote}` : `Placed by cover date. Scroll or drag to move, Ctrl and scroll to zoom, Shift and scroll for lower lanes. ${site.footnote}`}</span>
       </footer>
     </div>
   )
