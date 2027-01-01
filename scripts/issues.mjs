@@ -9,6 +9,11 @@
 // usually means that the wiki page is being edited or was damaged.
 import { readFileSync, writeFileSync } from 'node:fs'
 
+// Fandom's terms of use (revised December 19, 2025) bar automated access without its written permission.
+// Remove this only if the owner has that permission, or once the script reads another source.
+console.error('Paused: the wiki does not allow automated access. See UPDATING.md.')
+process.exit(1)
+
 const at = (p) => new URL(p, import.meta.url)
 const load = (p) => JSON.parse(readFileSync(at(p), 'utf8'))
 const save = (p, data) => writeFileSync(at(p), `{\n${Object.entries(data).map(([k, v]) => `${JSON.stringify(k)}: ${spaced(v)}`).join(',\n')}\n}\n`)
