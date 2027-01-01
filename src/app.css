@@ -1,15 +1,17 @@
 @import 'tailwindcss';
 
 :root {
-  color-scheme: light dark;
+  /* Inverted on purpose: a light device gets the black page, a dark device the white one. */
+  color-scheme: dark;
   --paper: light-dark(#ffffff, #000000);
   --ink: light-dark(#000000, #ffffff);
   --soft: light-dark(#5c5c5c, #a8a8a8);
   --hair: light-dark(#d4d4d4, #343434);
   --red: light-dark(#d8141c, #ff3a3f);
 }
-:root[data-theme='light'] { color-scheme: light; }
-:root[data-theme='dark'] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: light; } }
+:root[data-theme='light'] { color-scheme: dark; }
+:root[data-theme='dark'] { color-scheme: light; }
 
 html, body, #root { height: 100%; }
 body { margin: 0; overflow: hidden; background: var(--paper); color: var(--ink); font: 400 16px/1.5 Jost, Futura, 'Century Gothic', sans-serif; }
