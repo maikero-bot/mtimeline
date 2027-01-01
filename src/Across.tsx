@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom'
 import { site } from 'site'
 import { Issues } from './Issues'
 import { Mark } from './Mark'
-import { byId, dateLabel, events as all, endOf, LANES, laneIds, laneOf, monthName, moveLane, pack, share, startOf, STATUS, statusOf, tile, type Lane } from './timeline'
+import { byId, dateLabel, events as all, endOf, LANES, laneIds, laneOf, monthName, moveLane, pack, share, startOf, STATUS, statusOf, tile, type Lane, WORDS } from './timeline'
 import type { ComicEvent } from './types'
 
 export interface TimelineHandle {
@@ -17,7 +17,7 @@ const now = new Date()
 const today = now.getFullYear() * 12 + now.getMonth() + now.getDate() / 31
 const FIRST = site.firstYear * 12
 /** Leaves room after the newest events for their names. */
-const LAST = Math.max(Math.ceil(today) + 8, ...all.map((e) => Math.max(endOf(e) + 2, startOf(e) + 14)))
+const LAST = Math.max(Math.ceil(today) + 8, ...all.map((e) => Math.max(endOf(e) + 2, startOf(e) + (site.titles ? 24 : 14))))
 const SPAN = LAST - FIRST
 const MIN = 7
 const MAX = 60
@@ -386,7 +386,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
         className="stage"
         tabIndex={0}
         role="region"
-        aria-label={`Timeline of ${site.publisher} events by cover date, scrolls sideways`}
+        aria-label={`Timeline of ${site.publisher} ${WORDS.many} by cover date, scrolls sideways`}
         onScroll={track}
         onPointerDown={(ev) => {
           if (ev.pointerType !== 'mouse' || ev.button || (ev.target as Element).closest('.tray, .lane h2')) return
@@ -411,8 +411,8 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
         <div className="world" style={{ width: SPAN * ppm + SIDE, minHeight: '100%' }}>
           <div className="axis" style={{ height: AXIS }}>
             <div className="corner" style={{ width: SIDE }}>
-              <button type="button" aria-expanded={!slim} title={slim ? 'Show subject names' : 'Hide subject names'} aria-label="Subject names" onClick={() => setSide((s) => ({ ...s, slim: !s.slim }))}>
-                {!slim && 'Subjects'}
+              <button type="button" aria-expanded={!slim} title={slim ? 'Show lane names' : 'Hide lane names'} aria-label="Lane names" onClick={() => setSide((s) => ({ ...s, slim: !s.slim }))}>
+                {!slim && WORDS.lanes}
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={slim ? 'M2 2l5 5-5 5M7 2l5 5-5 5' : 'M12 2L7 7l5 5M7 2L2 7l5 5'} /></svg>
               </button>
             </div>
@@ -463,7 +463,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
                     style={{ left: x + shift - R, top: topIn(l, e.id), width: w - PLUS }}
                     onClick={() => onSelect(e.id)}
                   >
-                    <i className={e.startBasis === 'year' || statusOf(e) === 'announced' ? 'loose' : ''} style={{ left: R - 1 - shift, width: bar }} />
+                    <i className={e.startBasis === 'year' || e.startBasis === 'none' || statusOf(e) === 'announced' ? 'loose' : ''} style={{ left: R - 1 - shift, width: bar }} />
                     <b />
                     <span>{e.name}</span>
                     {statusOf(e) && <em className="tag">{STATUS[statusOf(e)!]}</em>}

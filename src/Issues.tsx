@@ -1,3 +1,4 @@
+import { site } from 'site'
 import { issuesOf, ROLES, type Role } from './issues'
 import { hasReader, openInReader, wanted } from './reader'
 import type { ComicEvent } from './types'
@@ -14,7 +15,7 @@ export function Issues({ event: e }: { event: ComicEvent }) {
           const mine = runs.filter((r) => r.role === role)
           return mine.length > 0 && (
             <section key={role} className={role}>
-              <h3>{ROLES[role]}</h3>
+              <h3>{site.titles ? 'Issues' : ROLES[role]}</h3>
               <ul>
                 {mine.map((r) => (
                   <li key={r.series}>
@@ -31,6 +32,7 @@ export function Issues({ event: e }: { event: ComicEvent }) {
       </div>
       <p className="note">
         {source ? <>{count} issues, from {source.name.startsWith('the ') && 'the '}<a href={source.url}>{source.name.replace(/^the /, '')}</a>. Some may be missing. {source.note}</>
+          : site.titles ? (count ? e.format + '.' : 'Issue numbers aren’t known.')
           : runs.length ? 'Only the main issues or series are listed for this event so far. Issues before and after it, and tie-ins, are missing.'
           : 'No issues are listed for this event yet.'}
       </p>

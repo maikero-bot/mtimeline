@@ -1,3 +1,4 @@
+import { site } from 'site'
 import type { ComicEvent } from './types'
 
 /** What a comic reader app that shows this page inside it can be asked to open. */
@@ -23,6 +24,9 @@ declare global {
 export const hasReader = () => window.comicReader?.version === 1
 
 export function wanted(e: ComicEvent, from?: { series: string; issue?: string; year?: number }): Wanted {
+  // On a page of titles, a name is always a series and never an event.
+  if (!from && site.titles) from = { series: e.core[0]?.replace(/ #.*$/, '') ?? e.name }
+  if (from && site.titles) from = { ...from, year: e.began ?? Number(e.start.slice(0, 4)) }
   const eventStart = Number(e.start.slice(0, 4))
   const eventEnd = Number(e.end.slice(0, 4))
   return {
