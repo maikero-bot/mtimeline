@@ -1,5 +1,6 @@
-import { useImperativeHandle, useRef, type Ref } from 'react'
+import { useImperativeHandle, useRef, useState, type Ref } from 'react'
 import type { TimelineHandle } from './Across'
+import { Issues } from './Issues'
 import { Mark } from './Mark'
 import { dateLabel, LANES, laneOf, UNIVERSES, yearOf } from './timeline'
 import type { MarvelEvent } from './types'
@@ -13,6 +14,7 @@ interface Props {
 
 /** The phone timeline: years run down the page. */
 export function Down({ ref, events, selected, onSelect }: Props) {
+  const [opened, setOpened] = useState<string | null>(null)
   const box = useRef<HTMLDivElement>(null)
   useImperativeHandle(ref, () => ({
     zoomBy() {},
@@ -37,6 +39,10 @@ export function Down({ ref, events, selected, onSelect }: Props) {
                   <span>{dateLabel(e)}</span>
                   <span>{e.universe === 'main' ? LANES[laneOf(e)] : UNIVERSES[e.universe]}</span>
                 </button>
+                <button type="button" className="plus" aria-expanded={opened === e.id} aria-label={`Issues of ${e.name}`} onClick={() => setOpened(opened === e.id ? null : e.id)}>
+                  <svg width="13" height="13" viewBox="0 0 13 13" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={opened === e.id ? 'M0 6.5h13' : 'M0 6.5h13M6.5 0v13'} /></svg>
+                </button>
+                {opened === e.id && <div className="tray"><Issues event={e} /></div>}
               </li>
             ))}
           </ol>

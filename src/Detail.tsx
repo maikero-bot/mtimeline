@@ -1,7 +1,11 @@
 import { useEffect, useRef } from 'react'
+import rawCovers from './covers.json'
 import { Dial } from './Dial'
 import { byId, dateLabel, dateNote, events as all, LANES, laneOf, TIER_ONE, UNIVERSES } from './timeline'
 import type { MarvelEvent } from './types'
+
+/** Found by scripts/covers.mjs. Comic Vine asks for a link back wherever its data is used. */
+const covers = rawCovers as Record<string, { issue: string; image: string; page: string } | undefined>
 
 interface Props {
   event: MarvelEvent
@@ -21,6 +25,7 @@ export function Detail({ event: e, events, onSelect, onClose }: Props) {
   const next = i >= 0 ? events[i + 1] : undefined
   const from = all.filter((o) => o.leadsInto.includes(e.id))
   const note = dateNote(e)
+  const cover = covers[e.id]
   const facts = ([['Writers', e.writers], ['Artists', e.artists]] as [string, string[]][]).filter(([, v]) => v.length)
   const place = e.universe !== 'main' ? UNIVERSES[e.universe] : e.tier === 'company' ? '' : LANES[laneOf(e)]
 
@@ -38,6 +43,12 @@ export function Detail({ event: e, events, onSelect, onClose }: Props) {
       <div className="data">
       <p className="kind">{TIER_ONE[e.tier]}{place && `, ${place}`}</p>
       <p className="summary">{e.summary}</p>
+      {cover && (
+        <figure key={e.id} className="cover">
+          <img src={cover.image} alt={`Cover of ${cover.issue}`} loading="lazy" onError={(ev) => (ev.currentTarget.parentElement!.hidden = true)} />
+          <figcaption>{cover.issue}. Cover from <a href={cover.page}>Comic Vine</a>.</figcaption>
+        </figure>
+      )}
       {e.characters.length > 0 && <><h3>Key characters</h3><ol className="cast">{e.characters.map((c) => <li key={c}>{c}</li>)}</ol></>}
       <h3>Where it ran</h3>
       <p>{e.format}</p>

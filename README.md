@@ -25,3 +25,7 @@ Everything on the timeline comes from `src/events.json`. To add or fix an event,
 Left out on purpose: story arcs that stayed in one series, stand-alone limited series with no tie-ins (except those that carry a universe of their own, such as Marvel Zombies), and most crossovers with other publishers.
 
 Most dates come from Wikipedia's [list of Marvel crossover events](https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe) and each event's own page. This is an unofficial fan project.
+
+`src/issues.json` lists the issues connected to each event, with their part in it. The facts (series, number, role) come from the [Marvel Database wiki](https://marvel.fandom.com). Events it doesn't cover show only their main issues.
+
+`src/covers.json` holds one cover address per event, from [Comic Vine](https://comicvine.gamespot.com). To fill it, run `node scripts/covers.mjs` with `COMIC_VINE_KEY` set. The key stays on your machine and is never part of the site. Comic Vine allows non-commercial use only and asks for a link back.
