@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { site } from 'site'
 import { Dial } from './Dial'
 import { hasReader, openInReader, wanted } from './reader'
-import { byId, dateLabel, dateNote, events as all, LANES, laneOf, STATUS, statusNote, statusOf, TIER_ONE, UNIVERSES } from './timeline'
+import { byId, dateLabel, dateNote, events as all, LANES, laneOf, STATUS, statusNote, statusOf, TIER_ONE, UNIVERSES, WORDS } from './timeline'
 import type { ComicEvent } from './types'
 
 interface Props {
@@ -26,8 +26,11 @@ export function Detail({ event: e, events, onSelect, onClose }: Props) {
   const status = statusOf(e)
   // Comic Vine asks for a link back wherever its data is used.
   const cover = site.covers[e.id]
-  const facts = ([['Writers', e.writers], ['Artists', e.artists]] as [string, string[]][]).filter(([, v]) => v.length)
+  const facts = site.titles ? [] : ([['Writers', e.writers], ['Artists', e.artists]] as [string, string[]][]).filter(([, v]) => v.length)
+  // A comic's summary already says what it is and who made it.
   const place = e.universe !== 'main' ? UNIVERSES[e.universe] : laneOf(e) === 'company' ? '' : LANES[laneOf(e)]
+
+  const kind = !site.titles ? [TIER_ONE[e.tier], place] : [e.startBasis !== 'none' && LANES[laneOf(e)], e.universe !== 'main' && place]
 
   return (
     <aside ref={panel} className="detail" aria-label={`About ${e.name}`}>
@@ -38,11 +41,13 @@ export function Detail({ event: e, events, onSelect, onClose }: Props) {
         <h2>{hasReader() ? <button type="button" className="open" onClick={() => openInReader(wanted(e))}>{e.name}</button> : e.name}</h2>
         <p>{dateLabel(e)}</p>
         {status && <p className="status"><b className="tag">{STATUS[status]}</b> {statusNote(e)}</p>}
-        <Dial event={e} />
-        <p className="key">The red arc is when it ran, with January at the top.</p>
+        {e.startBasis !== 'none' && <>
+          <Dial event={e} />
+          <p className="key">{site.titles ? `The red arc is when it ran. The circle starts in ${site.firstYear}, with a mark for each year.` : 'The red arc is when it ran, with January at the top.'}</p>
+        </>}
       </div>
       <div className="data">
-      <p className="kind">{TIER_ONE[e.tier]}{place && `, ${place}`}</p>
+      <p className="kind">{kind.filter(Boolean).join(', ')}</p>
       <p className="summary">{e.summary}</p>
       {cover && (
         <figure key={e.id} className="cover">
@@ -51,11 +56,11 @@ export function Detail({ event: e, events, onSelect, onClose }: Props) {
         </figure>
       )}
       {e.characters.length > 0 && <><h3>Key characters</h3><ol className="cast">{e.characters.map((c) => <li key={c}>{c}</li>)}</ol></>}
-      <h3>Where it ran</h3>
+      <h3>{site.titles ? 'Issues' : 'Where it ran'}</h3>
       <p>{e.format}</p>
       {e.core.length > 0 && <ul className="issues">{e.core.map((c) => <li key={c}>{c}</li>)}</ul>}
       {facts.length > 0 && <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v.join(', ')}</dd></div>)}</dl>}
-      {facts.length > 0 && site.creditsNote && <p className="credits">{site.creditsNote}</p>}
+      {(facts.length > 0 || (site.titles && e.writers.length + e.artists.length > 0)) && site.creditsNote && <p className="credits">{site.creditsNote}</p>}
       {(from.length > 0 || e.leadsInto.length > 0) && (
         <div className="mt-4 flex flex-wrap gap-2">
           {from.map((o) => <button type="button" className="btn" key={o.id} onClick={() => onSelect(o.id)}>Follows {o.name}</button>)}
@@ -64,7 +69,7 @@ export function Detail({ event: e, events, onSelect, onClose }: Props) {
       )}
       {note && <p className="note">{note}</p>}
       <p className="mt-3"><a href={e.source}>Source{/wikipedia\.org/.test(e.source) ? ' on Wikipedia' : /comicvine/.test(e.source) ? ' on Comic Vine' : ` on ${new URL(e.source).hostname.replace(/^www\./, '')}`}</a></p>
-      <nav className="mt-4 flex gap-2" aria-label="Other events">
+      <nav className="mt-4 flex gap-2" aria-label={`Other ${WORDS.many}`}>
         <button type="button" className="btn flex-1" disabled={!prev} onClick={() => prev && onSelect(prev.id)}>Previous</button>
         <button type="button" className="btn flex-1" disabled={!next} onClick={() => next && onSelect(next.id)}>Next</button>
       </nav>

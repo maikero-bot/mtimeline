@@ -3,7 +3,7 @@ import { site } from 'site'
 import type { TimelineHandle } from './Across'
 import { Issues } from './Issues'
 import { Mark } from './Mark'
-import { dateLabel, LANES, laneOf, STATUS, statusOf, UNIVERSES, yearOf } from './timeline'
+import { dateLabel, LANES, laneOf, STATUS, statusOf, UNIVERSES, WORDS, yearOf } from './timeline'
 import type { ComicEvent } from './types'
 
 interface Props {
@@ -27,7 +27,7 @@ export function Down({ ref, events, selected, onSelect }: Props) {
   for (const e of events) years.set(yearOf(e), [...(years.get(yearOf(e)) ?? []), e])
 
   return (
-    <div ref={box} className="down" tabIndex={0} role="region" aria-label={`Timeline of ${site.publisher} events by cover date`}>
+    <div ref={box} className="down" tabIndex={0} role="region" aria-label={`Timeline of ${site.publisher} ${WORDS.many} by cover date`}>
       {[...years].map(([y, list]) => (
         <section key={y}>
           <h2>{y}</h2>

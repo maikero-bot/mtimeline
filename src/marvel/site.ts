@@ -2,9 +2,11 @@ import covers from '../covers.json'
 import events from '../events.json'
 import issues from '../issues.json'
 import type { ComicEvent, Site } from '../types'
+import { eventWords } from '../words'
 
 export const site: Site = {
   publisher: 'Marvel',
+  words: eventWords('Marvel'),
   pages: [{ name: 'Marvel' }, { name: 'DC', href: './dc/' }],
   universes: {
     main: 'Main Marvel universe',

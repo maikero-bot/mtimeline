@@ -3,12 +3,13 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "vite",
-    "test": "vitest run && vitest run --mode dc",
+    "test": "vitest run && vitest run --mode dc && vitest run --mode vertigo",
     "typecheck": "tsc",
-    "build": "tsc && vite build && vite build --mode dc",
+    "build": "tsc && vite build && vite build --mode dc && vite build --mode vertigo",
     "preview:file": "npm run build && node scripts/inline.mjs",
     "deploy": "npm run build && npx wrangler deploy",
-    "dev:dc": "vite --mode dc"
+    "dev:dc": "vite --mode dc",
+    "dev:vertigo": "vite --mode vertigo"
   },
   "dependencies": {
     "react": "^19.3.1",

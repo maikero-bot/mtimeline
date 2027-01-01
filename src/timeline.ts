@@ -4,13 +4,16 @@ import type { ComicEvent, Lane, Tier } from './types'
 export const events = site.events
 export const byId = new Map(events.map((e) => [e.id, e]))
 
-export const TIERS: Record<Tier, string> = { company: 'Company-wide', line: 'Line crossovers', minor: 'Smaller crossovers' }
-export const TIER_ONE: Record<Tier, string> = { company: 'Company-wide event', line: 'Line crossover', minor: 'Smaller crossover' }
+export const WORDS = site.words
+export const TIERS = WORDS.tiers
+export const TIER_ONE = WORDS.tierOne
 export const UNIVERSES = site.universes
 export const LANES = site.lanes
 export type { Lane }
 export const laneIds = Object.keys(LANES)
 export const laneOf = site.laneOf
+
+const now = new Date()
 
 /** Months since January of year 0, so that a month is a plain number on the axis. */
 export const toMonth = (ym: string) => {
@@ -19,7 +22,7 @@ export const toMonth = (ym: string) => {
 }
 export const startOf = (e: ComicEvent) => toMonth(e.start)
 /** The end month is included, so the bar stops where the next month begins. */
-export const endOf = (e: ComicEvent) => toMonth(e.end) + 1
+export const endOf = (e: ComicEvent) => Math.max(toMonth(e.end), e.open ? now.getFullYear() * 12 + now.getMonth() : 0) + 1
 export const yearOf = (e: ComicEvent) => Number(e.start.slice(0, 4))
 
 export type Status = 'announced' | 'running'
@@ -29,13 +32,15 @@ const isoDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padSt
 const saleMonth = (ym: string) => `${Math.floor((toMonth(ym) - 2) / 12)}-${String(((toMonth(ym) - 2) % 12) + 1).padStart(2, '0')}`
 /** Whether an event is still to come or still running on a day. Nothing for one that is over. */
 export function statusOf(e: ComicEvent, day = isoDay(new Date())): Status | undefined {
+  if (e.startBasis === 'none') return 'announced'
   const first = e.onSale?.[0] ?? `${saleMonth(e.start)}-01`
   const last = e.onSale?.[1] ?? `${saleMonth(e.end)}-31`
-  return day < first ? 'announced' : day <= last ? 'running' : undefined
+  return day < first ? 'announced' : e.open || day <= last ? 'running' : undefined
 }
 export function statusNote(e: ComicEvent, day?: string): string {
   const status = statusOf(e, day)
   if (!status) return ''
+  if (e.startBasis === 'none') return 'No date has been given.'
   const full = (d: string) => `${monthName(+d.slice(5, 7) - 1)} ${+d.slice(8)}, ${d.slice(0, 4)}`
   const when = status === 'announced' ? e.onSale && `The first issue goes on sale ${full(e.onSale[0])}.` : e.onSale?.[1] && `The last main issue goes on sale ${full(e.onSale[1])}.`
   return [when, 'Dates and issues may still change.'].filter(Boolean).join(' ')
@@ -45,7 +50,9 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 export const monthName = (m: number) => MONTHS[((m % 12) + 12) % 12]
 
 export function dateLabel(e: ComicEvent): string {
+  if (e.startBasis === 'none') return 'No date yet'
   const s = toMonth(e.start)
+  if (e.open) return `${monthName(s)} ${Math.floor(s / 12)} to now`
   const n = toMonth(e.end)
   const ys = Math.floor(s / 12)
   const yn = Math.floor(n / 12)
@@ -61,9 +68,9 @@ export function dateNote(e: ComicEvent): string {
     const what = e.start === e.end ? 'month is' : which.length > 1 ? 'first and last months are' : `${which[0]} month is`
     parts.push(`The ${what} worked out from when the comic went on sale, usually two months before its cover date.`)
   }
-  if (e.startBasis === 'list') parts.push("These months are as Wikipedia's list gives them. It doesn't say whether they are cover dates, so they may be about two months off.")
+  if (e.startBasis === 'list') parts.push(WORDS.listNote)
   if (e.startBasis === 'estimate') parts.push('These months are an estimate. The source gives only part of the dates.')
-  else if (e.endBasis === 'estimate') parts.push('The last month is an estimate, because no end date has been given.')
+  else if (e.endBasis === 'estimate' && !e.open) parts.push('The last month is an estimate, because no end date has been given.')
   return parts.filter(Boolean).join(' ')
 }
 
