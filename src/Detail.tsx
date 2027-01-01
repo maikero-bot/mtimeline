@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { Dial } from './Dial'
 import { byId, dateLabel, dateNote, events as all, LANES, laneOf, TIER_ONE, UNIVERSES } from './timeline'
 import type { MarvelEvent } from './types'
 
@@ -20,20 +21,24 @@ export function Detail({ event: e, events, onSelect, onClose }: Props) {
   const next = i >= 0 ? events[i + 1] : undefined
   const from = all.filter((o) => o.leadsInto.includes(e.id))
   const note = dateNote(e)
-  const facts = ([['Writers', e.writers], ['Artists', e.artists], ['Key characters', e.characters]] as [string, string[]][]).filter(([, v]) => v.length)
+  const facts = ([['Writers', e.writers], ['Artists', e.artists]] as [string, string[]][]).filter(([, v]) => v.length)
   const place = e.universe !== 'main' ? UNIVERSES[e.universe] : e.tier === 'company' ? '' : LANES[laneOf(e)]
 
   return (
     <aside ref={panel} className="detail" aria-label={`About ${e.name}`}>
-      <div className="flex items-start gap-3">
-        <h2 className="flex-1">{e.name}</h2>
+      <div className="plate">
         <button type="button" className="btn square" onClick={onClose} aria-label="Close details">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" strokeWidth="2.5" /></svg>
         </button>
+        <h2>{e.name}</h2>
+        <p>{dateLabel(e)}</p>
+        <Dial event={e} />
+        <p className="key">The red arc is when it ran, with January at the top.</p>
       </div>
-      <p className="when">{dateLabel(e)}</p>
-      <p>{TIER_ONE[e.tier]}{place && `, ${place}`}</p>
-      <p className="mt-3">{e.summary}</p>
+      <div className="data">
+      <p className="kind">{TIER_ONE[e.tier]}{place && `, ${place}`}</p>
+      <p className="summary">{e.summary}</p>
+      {e.characters.length > 0 && <><h3>Key characters</h3><ol className="cast">{e.characters.map((c) => <li key={c}>{c}</li>)}</ol></>}
       <h3>Where it ran</h3>
       <p>{e.format}</p>
       {e.core.length > 0 && <ul className="issues">{e.core.map((c) => <li key={c}>{c}</li>)}</ul>}
@@ -50,6 +55,7 @@ export function Detail({ event: e, events, onSelect, onClose }: Props) {
         <button type="button" className="btn flex-1" disabled={!prev} onClick={() => prev && onSelect(prev.id)}>Previous</button>
         <button type="button" className="btn flex-1" disabled={!next} onClick={() => next && onSelect(next.id)}>Next</button>
       </nav>
+      </div>
     </aside>
   )
 }

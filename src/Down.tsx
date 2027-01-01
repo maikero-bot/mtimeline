@@ -1,5 +1,6 @@
 import { useImperativeHandle, useRef, type Ref } from 'react'
 import type { TimelineHandle } from './Across'
+import { Mark } from './Mark'
 import { dateLabel, LANES, laneOf, UNIVERSES, yearOf } from './timeline'
 import type { MarvelEvent } from './types'
 
@@ -31,6 +32,7 @@ export function Down({ ref, events, selected, onSelect }: Props) {
             {list.map((e) => (
               <li key={e.id}>
                 <button type="button" data-id={e.id} className={`stop ${e.tier}`} aria-pressed={selected === e.id} onClick={() => onSelect(e.id)}>
+                  <Mark lane={laneOf(e)} size={e.tier === 'company' ? 38 : 28} />
                   <strong>{e.name}</strong>
                   <span>{dateLabel(e)}</span>
                   <span>{e.universe === 'main' ? LANES[laneOf(e)] : UNIVERSES[e.universe]}</span>
