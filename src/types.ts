@@ -79,8 +79,8 @@ export interface Site {
   words: Words
   /** Each bar is a comic of its own and not a story across several. */
   titles?: boolean
-  /** Shown in the switch at the top. Exactly one has no address, the page you are on. */
-  pages: { name: string; href?: string }[]
+  /** Where the page is on the site, for the switch at the top. See pages.ts. */
+  at: string
   universes: Record<Universe, string>
   /** In the order they first appear. */
   lanes: Record<Lane, string>
@@ -97,6 +97,8 @@ export interface Site {
   sourceOf(l: Listed): { url: string; name: string; note: string }
   /** Shown under the writers and artists. */
   creditsNote?: string
+  /** A source whose license asks to be named on the page. */
+  attribution?: { text: string; name: string; url: string; license: string; licenseUrl: string }
   footnote: string
   events: ComicEvent[]
   issues: Record<string, Listed | undefined>

@@ -10,7 +10,7 @@ const IMPRINTS = ['milestone', 'impact', 'vertigo', 'wildstorm', 'young-animal']
 export const site: Site = {
   publisher: 'DC',
   words: eventWords('DC'),
-  pages: [{ name: 'Marvel', href: '../' }, { name: 'DC' }, { name: 'Vertigo', href: './vertigo/' }],
+  at: 'dc/',
   universes: {
     main: 'Main DC universe',
     absolute: 'Absolute Universe',

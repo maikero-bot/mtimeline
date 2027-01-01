@@ -7,7 +7,7 @@
     "typecheck": "tsc",
     "build": "tsc && vite build && vite build --mode dc && vite build --mode vertigo",
     "preview:file": "npm run build && node scripts/inline.mjs",
-    "deploy": "npm run build && npx wrangler deploy",
+    "deploy": "bash scripts/deploy.sh",
     "dev:dc": "vite --mode dc",
     "dev:vertigo": "vite --mode vertigo"
   },

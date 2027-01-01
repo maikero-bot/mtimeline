@@ -266,31 +266,6 @@
   "source": "https://dc.fandom.com/wiki/Enigma_Vol_1"
  },
  {
-  "id": "mercy-1993",
-  "name": "Mercy",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "1993-03",
-  "end": "1993-03",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "Mercy"
-  ],
-  "writers": [
-   "J. M. DeMatteis"
-  ],
-  "artists": [
-   "Paul Johnson"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by J. M. DeMatteis, drawn by Paul Johnson.",
-  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
- },
- {
   "id": "sandman-mystery-theatre-1993",
   "name": "Sandman Mystery Theatre",
   "tier": "company",
@@ -318,6 +293,31 @@
   "leadsInto": [],
   "summary": "Ongoing series written by Matt Wagner and Steven T. Seagle, drawn by Guy Davis, John Watkiss, R.G. Taylor and Warren Pleece.",
   "source": "https://dc.fandom.com/wiki/Sandman_Mystery_Theatre_Vol_1"
+ },
+ {
+  "id": "mercy-1993",
+  "name": "Mercy",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "1993-04",
+  "end": "1993-04",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Mercy"
+  ],
+  "writers": [
+   "J. M. DeMatteis"
+  ],
+  "artists": [
+   "Paul Johnson"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by J. M. DeMatteis, drawn by Paul Johnson.",
+  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
   "id": "kid-eternity-1993",
@@ -841,6 +841,73 @@
   "note": "Part of The Children's Crusade."
  },
  {
+  "id": "mobfire-preview-1994",
+  "name": "Mobfire Preview",
+  "tier": "minor",
+  "universe": "main",
+  "line": "reprint",
+  "start": "1994-01",
+  "end": "1994-12",
+  "startBasis": "year",
+  "endBasis": "year",
+  "format": "1 issue",
+  "core": [
+   "Mobfire Preview #1"
+  ],
+  "writers": [
+   "Gary Ushaw"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Gary Ushaw.",
+  "source": "https://www.comics.org/"
+ },
+ {
+  "id": "preacher-preview-1994",
+  "name": "Preacher Preview",
+  "tier": "minor",
+  "universe": "preacher",
+  "line": "reprint",
+  "start": "1994-01",
+  "end": "1994-12",
+  "startBasis": "year",
+  "endBasis": "year",
+  "format": "1 issue",
+  "core": [
+   "Preacher Preview #1"
+  ],
+  "writers": [
+   "Garth Ennis"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Garth Ennis.",
+  "source": "https://www.comics.org/"
+ },
+ {
+  "id": "the-invisibles-preview-1994",
+  "name": "The Invisibles Preview",
+  "tier": "minor",
+  "universe": "invisibles",
+  "line": "reprint",
+  "start": "1994-01",
+  "end": "1994-12",
+  "startBasis": "year",
+  "endBasis": "year",
+  "format": "1 issue",
+  "core": [
+   "The Invisibles Preview #1"
+  ],
+  "writers": [],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler.",
+  "source": "https://www.comics.org/"
+ },
+ {
   "id": "american-freak-a-tale-of-the-un-men-1994",
   "name": "American Freak: A Tale of the Un-Men",
   "tier": "line",
@@ -864,31 +931,6 @@
   "leadsInto": [],
   "summary": "Limited series written by Dave Louapre, drawn by Vince Locke.",
   "source": "https://dc.fandom.com/wiki/American_Freak_Vol_1"
- },
- {
-  "id": "the-mystery-play-1994",
-  "name": "The Mystery Play",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "1994-03",
-  "end": "1994-03",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "The Mystery Play"
-  ],
-  "writers": [
-   "Grant Morrison"
-  ],
-  "artists": [
-   "Jon J Muth"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Grant Morrison, drawn by Jon J Muth.",
-  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
   "id": "the-books-of-magic-1994",
@@ -948,29 +990,28 @@
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
-  "id": "the-heart-of-the-beast-1994",
-  "name": "The Heart of the Beast",
+  "id": "the-mystery-play-1994",
+  "name": "The Mystery Play",
   "tier": "minor",
   "universe": "main",
   "line": "novel",
   "start": "1994-05",
   "end": "1994-05",
-  "startBasis": "list",
-  "endBasis": "list",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "The Heart of the Beast"
+   "The Mystery Play"
   ],
   "writers": [
-   "Dean Motter",
-   "Judith Dupré"
+   "Grant Morrison"
   ],
   "artists": [
-   "Sean Phillips"
+   "Jon J Muth"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel written by Dean Motter and Judith Dupré, drawn by Sean Phillips.",
+  "summary": "Graphic novel written by Grant Morrison, drawn by Jon J Muth.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
@@ -1000,6 +1041,32 @@
   "leadsInto": [],
   "summary": "Limited series written by James Robinson, drawn by Teddy Kristiansen, Michael Zulli, Peter Snejbjerg and Steve Yeowell.",
   "source": "https://dc.fandom.com/wiki/Witchcraft_Vol_1"
+ },
+ {
+  "id": "the-heart-of-the-beast-1994",
+  "name": "The Heart of the Beast",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "1994-07",
+  "end": "1994-07",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "The Heart of the Beast"
+  ],
+  "writers": [
+   "Dean Motter",
+   "Judith Dupré"
+  ],
+  "artists": [
+   "Sean Phillips"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Dean Motter and Judith Dupré, drawn by Sean Phillips.",
+  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
   "id": "vertigo-visions-doctor-occult-1994",
@@ -1119,11 +1186,19 @@
   "core": [
    "Sandman Mystery Theatre Annual #1"
   ],
-  "writers": [],
-  "artists": [],
+  "writers": [
+   "Matt Wagner",
+   "Steven T. Seagle"
+  ],
+  "artists": [
+   "John Bolton",
+   "George Pratt",
+   "Dean Ormston",
+   "David Lloyd"
+  ],
   "characters": [],
   "leadsInto": [],
-  "summary": "One-shot.",
+  "summary": "One-shot written by Matt Wagner and Steven T. Seagle, drawn by John Bolton, George Pratt, Dean Ormston and David Lloyd.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
@@ -1259,36 +1334,6 @@
   "leadsInto": [],
   "summary": "Limited series written by Gary Ushaw, drawn by Warren Pleece.",
   "source": "https://dc.fandom.com/wiki/Mobfire_Vol_1"
- },
- {
-  "id": "absolute-vertigo-1995",
-  "name": "Absolute Vertigo",
-  "tier": "minor",
-  "universe": "vertigo-books",
-  "line": "reprint",
-  "start": "1995-01",
-  "end": "1995-01",
-  "startBasis": "year",
-  "endBasis": "year",
-  "format": "1 issue",
-  "core": [
-   "Absolute Vertigo #1"
-  ],
-  "writers": [
-   "Garth Ennis",
-   "Grant Morrison",
-   "Jamie Delano"
-  ],
-  "artists": [
-   "Phil Winslade",
-   "Richard Case",
-   "Steve Dillon",
-   "Steve Yeowell"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Reprint or sampler written by Garth Ennis, Grant Morrison and Jamie Delano, drawn by Phil Winslade, Richard Case, Steve Dillon and Steve Yeowell.",
-  "source": "https://dc.fandom.com/wiki/Absolute_Vertigo_Vol_1"
  },
  {
   "id": "face-1995",
@@ -1770,6 +1815,36 @@
   "source": "https://dc.fandom.com/wiki/The_Horrorist_Vol_1"
  },
  {
+  "id": "absolute-vertigo-1995",
+  "name": "Absolute Vertigo",
+  "tier": "minor",
+  "universe": "vertigo-books",
+  "line": "reprint",
+  "start": "1995-12",
+  "end": "1995-12",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "Absolute Vertigo #1"
+  ],
+  "writers": [
+   "Garth Ennis",
+   "Grant Morrison",
+   "Jamie Delano"
+  ],
+  "artists": [
+   "Phil Winslade",
+   "Richard Case",
+   "Steve Dillon",
+   "Steve Yeowell"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Garth Ennis, Grant Morrison and Jamie Delano, drawn by Phil Winslade, Richard Case, Steve Dillon and Steve Yeowell.",
+  "source": "https://dc.fandom.com/wiki/Absolute_Vertigo_Vol_1"
+ },
+ {
   "id": "seekers-into-the-mystery-1996",
   "name": "Seekers into the Mystery",
   "tier": "company",
@@ -1848,31 +1923,6 @@
   "source": "https://dc.fandom.com/wiki/Vamps:_Hollywood_%26_Vein_Vol_1"
  },
  {
-  "id": "dog-moon-1996",
-  "name": "Dog Moon",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "1996-02",
-  "end": "1996-02",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "Dog Moon"
-  ],
-  "writers": [
-   "Robert Hunter"
-  ],
-  "artists": [
-   "Timothy Truman"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Robert Hunter, drawn by Timothy Truman.",
-  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
- },
- {
   "id": "blood-and-shadows-1996",
   "name": "Blood and Shadows",
   "tier": "line",
@@ -1922,6 +1972,31 @@
   "leadsInto": [],
   "summary": "Limited series written by Neil Gaiman, drawn by Chris Bachalo and Mark Buckingham.",
   "source": "https://dc.fandom.com/wiki/Death:_The_Time_of_Your_Life_Vol_1"
+ },
+ {
+  "id": "dog-moon-1996",
+  "name": "Dog Moon",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "1996-04",
+  "end": "1996-04",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Dog Moon"
+  ],
+  "writers": [
+   "Robert Hunter"
+  ],
+  "artists": [
+   "Timothy Truman"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Robert Hunter, drawn by Timothy Truman.",
+  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
   "id": "the-system-1996",
@@ -2340,6 +2415,29 @@
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
+  "id": "neil-gaiman-and-charles-vess-stardust-preview-1997",
+  "name": "Neil Gaiman and Charles Vess' Stardust Preview",
+  "tier": "minor",
+  "universe": "main",
+  "line": "reprint",
+  "start": "1997-01",
+  "end": "1997-12",
+  "startBasis": "year",
+  "endBasis": "year",
+  "format": "1 issue",
+  "core": [
+   "Neil Gaiman and Charles Vess' Stardust Preview #1"
+  ],
+  "writers": [
+   "Neil Gaiman"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Neil Gaiman.",
+  "source": "https://www.comics.org/"
+ },
+ {
   "id": "the-invisibles-second-series-1997",
   "name": "The Invisibles (second series)",
   "tier": "company",
@@ -2606,31 +2704,6 @@
   "source": "https://dc.fandom.com/wiki/Pride_%26_Joy_Vol_1"
  },
  {
-  "id": "menz-insana-1997",
-  "name": "Menz Insana",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "1997-07",
-  "end": "1997-07",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "Menz Insana"
-  ],
-  "writers": [
-   "Christopher Fowler"
-  ],
-  "artists": [
-   "John Bolton"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Christopher Fowler, drawn by John Bolton.",
-  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
- },
- {
   "id": "preacher-special-the-good-old-boys-1997",
   "name": "Preacher Special: The Good Old Boys",
   "tier": "minor",
@@ -2680,6 +2753,31 @@
   "summary": "Graphic novel written by Garth Ennis, drawn by Warren Pleece.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications",
   "note": "Published before by someone else. This is its edition from Vertigo."
+ },
+ {
+  "id": "menz-insana-1997",
+  "name": "Menz Insana",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "1997-09",
+  "end": "1997-09",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Menz Insana"
+  ],
+  "writers": [
+   "Christopher Fowler"
+  ],
+  "artists": [
+   "John Bolton"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Christopher Fowler, drawn by John Bolton.",
+  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
   "id": "destiny-a-chronicle-of-deaths-foretold-1997",
@@ -3047,6 +3145,29 @@
   "source": "https://dc.fandom.com/wiki/Gangland_Vol_1"
  },
  {
+  "id": "the-dreaming-special-1998",
+  "name": "The Dreaming Special",
+  "tier": "minor",
+  "universe": "sandman",
+  "line": "oneshot",
+  "start": "1998-07",
+  "end": "1998-07",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "The Dreaming Special #1"
+  ],
+  "writers": [
+   "Len Wein"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "One-shot written by Len Wein.",
+  "source": "https://www.comics.org/"
+ },
+ {
   "id": "vertigo-visions-tomahawk-1998",
   "name": "Vertigo Visions: Tomahawk",
   "tier": "minor",
@@ -3307,31 +3428,6 @@
   "note": "Published before by someone else. This is its edition from Vertigo."
  },
  {
-  "id": "you-are-here-1998",
-  "name": "You Are Here",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "1998-11",
-  "end": "1998-11",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "You Are Here"
-  ],
-  "writers": [
-   "Kyle Baker"
-  ],
-  "artists": [
-   "Kyle Baker"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel by Kyle Baker.",
-  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
- },
- {
   "id": "the-girl-who-would-be-death-1998",
   "name": "The Girl Who Would Be Death",
   "tier": "line",
@@ -3435,6 +3531,31 @@
   "characters": [],
   "leadsInto": [],
   "summary": "Graphic novel written by Neil Gaiman, drawn by Yoshitaka Amano.",
+  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
+ },
+ {
+  "id": "you-are-here-1999",
+  "name": "You Are Here",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "1999-01",
+  "end": "1999-01",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "You Are Here"
+  ],
+  "writers": [
+   "Kyle Baker"
+  ],
+  "artists": [
+   "Kyle Baker"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel by Kyle Baker.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
@@ -3592,33 +3713,6 @@
   "note": "Numbered backwards, from #12 down to #1."
  },
  {
-  "id": "veils-1999",
-  "name": "Veils",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "1999-04",
-  "end": "1999-04",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "Veils"
-  ],
-  "writers": [
-   "Pat McGreal"
-  ],
-  "artists": [
-   "Stephen John Phillips",
-   "Rebecca Guay",
-   "José Villarrubia"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Pat McGreal, drawn by Stephen John Phillips, Rebecca Guay and José Villarrubia.",
-  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
- },
- {
   "id": "scene-of-the-crime-1999",
   "name": "Scene of the Crime",
   "tier": "line",
@@ -3701,30 +3795,31 @@
   "source": "https://dc.fandom.com/wiki/Cruel_and_Unusual_Vol_1"
  },
  {
-  "id": "the-witching-hour-1999",
-  "name": "The Witching Hour",
-  "tier": "line",
-  "universe": "mystery",
-  "line": "limited",
+  "id": "veils-1999",
+  "name": "Veils",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
   "start": "1999-06",
-  "end": "1999-08",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "3 issues",
+  "end": "1999-06",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
   "core": [
-   "The Witching Hour #1-3"
+   "Veils"
   ],
   "writers": [
-   "Jeph Loeb"
+   "Pat McGreal"
   ],
   "artists": [
-   "Chris Bachalo"
+   "Stephen John Phillips",
+   "Rebecca Guay",
+   "José Villarrubia"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Limited series written by Jeph Loeb, drawn by Chris Bachalo.",
-  "source": "https://dc.fandom.com/wiki/The_Witching_Hour_Vol_2",
-  "note": "Sources disagree on the dates. The DC Database wiki has January 2000 to March 2000."
+  "summary": "Graphic novel written by Pat McGreal, drawn by Stephen John Phillips, Rebecca Guay and José Villarrubia.",
+  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
   "id": "the-sandman-presents-love-street-1999",
@@ -3990,6 +4085,53 @@
   "source": "https://dc.fandom.com/wiki/Proposition_Player_Vol_1"
  },
  {
+  "id": "the-witching-hour-2000",
+  "name": "The Witching Hour",
+  "tier": "line",
+  "universe": "mystery",
+  "line": "limited",
+  "start": "2000-01",
+  "end": "2000-03",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "3 issues",
+  "core": [
+   "The Witching Hour #1-3"
+  ],
+  "writers": [
+   "Jeph Loeb"
+  ],
+  "artists": [
+   "Chris Bachalo"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Limited series written by Jeph Loeb, drawn by Chris Bachalo.",
+  "source": "https://dc.fandom.com/wiki/The_Witching_Hour_Vol_2",
+  "note": "Wikipedia has June to August 1999. The Grand Comics Database and the DC Database wiki agree on these dates."
+ },
+ {
+  "id": "outlaw-nation-preview-2000",
+  "name": "Outlaw Nation Preview",
+  "tier": "minor",
+  "universe": "main",
+  "line": "reprint",
+  "start": "2000-01",
+  "end": "2000-12",
+  "startBasis": "year",
+  "endBasis": "year",
+  "format": "1 issue",
+  "core": [
+   "Outlaw Nation Preview #1"
+  ],
+  "writers": [],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler.",
+  "source": "https://www.comics.org/"
+ },
+ {
   "id": "sleepy-hollow-2000",
   "name": "Sleepy Hollow",
   "tier": "minor",
@@ -4013,6 +4155,27 @@
   "leadsInto": [],
   "summary": "One-shot written by Steven T. Seagle, drawn by Kelley Jones.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
+ },
+ {
+  "id": "swamp-thing-lucifer-preview-2000",
+  "name": "Swamp Thing / Lucifer Preview",
+  "tier": "minor",
+  "universe": "swamp",
+  "line": "reprint",
+  "start": "2000-01",
+  "end": "2000-12",
+  "startBasis": "year",
+  "endBasis": "year",
+  "format": "1 issue",
+  "core": [
+   "Swamp Thing / Lucifer Preview #1"
+  ],
+  "writers": [],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler.",
+  "source": "https://www.comics.org/"
  },
  {
   "id": "brave-old-world-2000",
@@ -4364,11 +4527,18 @@
   "core": [
    "Transmetropolitan: I Hate It Here #1"
   ],
-  "writers": [],
-  "artists": [],
+  "writers": [
+   "Warren Ellis"
+  ],
+  "artists": [
+   "Mick Gray",
+   "Matt Brooker",
+   "Marcelo Frusin",
+   "Lea Hernandez"
+  ],
   "characters": [],
   "leadsInto": [],
-  "summary": "One-shot.",
+  "summary": "One-shot written by Warren Ellis, drawn by Mick Gray, Matt Brooker, Marcelo Frusin and Lea Hernandez.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
@@ -4436,11 +4606,17 @@
   "core": [
    "Vertigo Secret Files: Hellblazer #1"
   ],
-  "writers": [],
-  "artists": [],
+  "writers": [
+   "Jamie Delano",
+   "Brian Azzarello"
+  ],
+  "artists": [
+   "Dave Taylor",
+   "Tim Bradstreet"
+  ],
   "characters": [],
   "leadsInto": [],
-  "summary": "One-shot.",
+  "summary": "One-shot written by Jamie Delano and Brian Azzarello, drawn by Dave Taylor and Tim Bradstreet.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
@@ -4592,33 +4768,6 @@
   "source": "https://dc.fandom.com/wiki/Millennium_Edition:_Saga_of_the_Swamp_Thing_Vol_1"
  },
  {
-  "id": "the-house-on-the-borderland-2000",
-  "name": "The House on the Borderland",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "2000-11",
-  "end": "2000-11",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "The House on the Borderland"
-  ],
-  "writers": [
-   "William Hope Hodgson",
-   "Richard Corben",
-   "Simon Revelstroke"
-  ],
-  "artists": [
-   "Richard Corben"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by William Hope Hodgson, Richard Corben and Simon Revelstroke, drawn by Richard Corben.",
-  "source": "https://dc.fandom.com/wiki/The_House_on_the_Borderland"
- },
- {
   "id": "vertigo-secret-files-origins-swamp-thing-2000",
   "name": "Vertigo Secret Files & Origins: Swamp Thing",
   "tier": "minor",
@@ -4671,6 +4820,33 @@
   "leadsInto": [],
   "summary": "One-shot written by Bill Willingham, drawn by Mark Buckingham.",
   "source": "https://dc.fandom.com/wiki/The_Sandman_Presents:_Merv_Pumpkinhead,_Agent_of_D.R.E.A.M._Vol_1"
+ },
+ {
+  "id": "the-house-on-the-borderland-2001",
+  "name": "The House on the Borderland",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2001-01",
+  "end": "2001-01",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "The House on the Borderland"
+  ],
+  "writers": [
+   "William Hope Hodgson",
+   "Richard Corben",
+   "Simon Revelstroke"
+  ],
+  "artists": [
+   "Richard Corben"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by William Hope Hodgson, Richard Corben and Simon Revelstroke, drawn by Richard Corben.",
+  "source": "https://dc.fandom.com/wiki/The_House_on_the_Borderland"
  },
  {
   "id": "the-names-of-magic-2001",
@@ -4794,11 +4970,16 @@
   "core": [
    "The Crusades: Urban Decree #1"
   ],
-  "writers": [],
-  "artists": [],
+  "writers": [
+   "Steven T. Seagle"
+  ],
+  "artists": [
+   "Kelley Jones",
+   "Jason Moore"
+  ],
   "characters": [],
   "leadsInto": [],
-  "summary": "One-shot.",
+  "summary": "One-shot written by Steven T. Seagle, drawn by Kelley Jones and Jason Moore.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
@@ -4951,11 +5132,18 @@
   "core": [
    "Transmetropolitan: Filth of the City #1"
   ],
-  "writers": [],
-  "artists": [],
+  "writers": [
+   "Warren Ellis"
+  ],
+  "artists": [
+   "Michael Avon Oeming",
+   "Michael Wm. Kaluta",
+   "Matt Howarth",
+   "Mark Buckingham"
+  ],
   "characters": [],
   "leadsInto": [],
-  "summary": "One-shot.",
+  "summary": "One-shot written by Warren Ellis, drawn by Michael Avon Oeming, Michael Wm. Kaluta, Matt Howarth and Mark Buckingham.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
@@ -5086,32 +5274,6 @@
   "source": "https://dc.fandom.com/wiki/Angel_and_the_Ape_Vol_3"
  },
  {
-  "id": "i-paparazzi-2001",
-  "name": "I, Paparazzi",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "2001-10",
-  "end": "2001-10",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "I, Paparazzi"
-  ],
-  "writers": [
-   "Pat McGreal"
-  ],
-  "artists": [
-   "Stephen John Phillips",
-   "Steven Parke"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Pat McGreal, drawn by Stephen John Phillips and Steven Parke.",
-  "source": "https://dc.fandom.com/wiki/I,_Paparazzi"
- },
- {
   "id": "war-story-johanns-tiger-2001",
   "name": "War Story: Johann's Tiger",
   "tier": "minor",
@@ -5161,6 +5323,32 @@
   "leadsInto": [],
   "summary": "Limited series written by Darko Macan, drawn by Danijel Zezelj.",
   "source": "https://dc.fandom.com/wiki/Sandman_Presents:_The_Corinthian_Vol_1"
+ },
+ {
+  "id": "i-paparazzi-2001",
+  "name": "I, Paparazzi",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2001-12",
+  "end": "2001-12",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "I, Paparazzi"
+  ],
+  "writers": [
+   "Pat McGreal"
+  ],
+  "artists": [
+   "Stephen John Phillips",
+   "Steven Parke"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Pat McGreal, drawn by Stephen John Phillips and Steven Parke.",
+  "source": "https://dc.fandom.com/wiki/I,_Paparazzi"
  },
  {
   "id": "war-story-d-day-dodgers-2001",
@@ -5314,31 +5502,6 @@
   "source": "https://dc.fandom.com/wiki/S.C.I._Spy_Vol_1"
  },
  {
-  "id": "human-target-final-cut-2002",
-  "name": "Human Target: Final Cut",
-  "tier": "minor",
-  "universe": "heroes",
-  "line": "novel",
-  "start": "2002-05",
-  "end": "2002-05",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "Human Target: Final Cut"
-  ],
-  "writers": [
-   "Peter Milligan"
-  ],
-  "artists": [
-   "Javier Pulido"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Peter Milligan, drawn by Javier Pulido.",
-  "source": "https://dc.fandom.com/wiki/Human_Target:_Final_Cut"
- },
- {
   "id": "king-david-2002",
   "name": "King David",
   "tier": "minor",
@@ -5418,6 +5581,31 @@
   "leadsInto": [],
   "summary": "Ongoing series written by Bill Willingham, Chrissie Zullo, Mark Buckingham and Russell Braun, drawn by Mark Buckingham, Shawn McManus, Lan Medina and Gene Ha.",
   "source": "https://dc.fandom.com/wiki/Fables_Vol_1"
+ },
+ {
+  "id": "human-target-final-cut-2002",
+  "name": "Human Target: Final Cut",
+  "tier": "minor",
+  "universe": "heroes",
+  "line": "novel",
+  "start": "2002-07",
+  "end": "2002-07",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Human Target: Final Cut"
+  ],
+  "writers": [
+   "Peter Milligan"
+  ],
+  "artists": [
+   "Javier Pulido"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Peter Milligan, drawn by Javier Pulido.",
+  "source": "https://dc.fandom.com/wiki/Human_Target:_Final_Cut"
  },
  {
   "id": "100-2002",
@@ -5549,33 +5737,6 @@
   "source": "https://dc.fandom.com/wiki/Vertigo_Pop!:_Tokyo_Vol_1"
  },
  {
-  "id": "in-the-shadow-of-edgar-allan-poe-2002",
-  "name": "In the Shadow of Edgar Allan Poe",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "2002-09",
-  "end": "2002-09",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "In the Shadow of Edgar Allan Poe"
-  ],
-  "writers": [
-   "Jonathon Scott Fuqua",
-   "Steven Parke"
-  ],
-  "artists": [
-   "Steven Parke",
-   "Stephen John Phillips"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Jonathon Scott Fuqua and Steven Parke, drawn by Steven Parke and Stephen John Phillips.",
-  "source": "https://dc.fandom.com/wiki/In_the_Shadow_of_Edgar_Allan_Poe"
- },
- {
   "id": "lucifer-nirvana-2002",
   "name": "Lucifer: Nirvana",
   "tier": "minor",
@@ -5627,30 +5788,54 @@
   "source": "https://dc.fandom.com/wiki/Fight_for_Tomorrow_Vol_1"
  },
  {
-  "id": "the-sandman-presents-the-furies-2002",
-  "name": "The Sandman Presents: The Furies",
+  "id": "in-the-shadow-of-edgar-allan-poe-2002",
+  "name": "In the Shadow of Edgar Allan Poe",
   "tier": "minor",
-  "universe": "sandman",
+  "universe": "main",
   "line": "novel",
   "start": "2002-11",
   "end": "2002-11",
-  "startBasis": "list",
-  "endBasis": "list",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "The Sandman Presents: The Furies"
+   "In the Shadow of Edgar Allan Poe"
   ],
   "writers": [
-   "Mike Carey",
-   "Neil Gaiman"
+   "Jonathon Scott Fuqua",
+   "Steven Parke"
   ],
   "artists": [
-   "John Bolton"
+   "Steven Parke",
+   "Stephen John Phillips"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel written by Mike Carey and Neil Gaiman, drawn by John Bolton.",
-  "source": "https://dc.fandom.com/wiki/Sandman_Presents:_The_Furies_Vol_1_1"
+  "summary": "Graphic novel written by Jonathon Scott Fuqua and Steven Parke, drawn by Steven Parke and Stephen John Phillips.",
+  "source": "https://dc.fandom.com/wiki/In_the_Shadow_of_Edgar_Allan_Poe"
+ },
+ {
+  "id": "y-the-last-man-double-feature-edition-2002",
+  "name": "Y: The Last Man Double Feature Edition",
+  "tier": "minor",
+  "universe": "main",
+  "line": "reprint",
+  "start": "2002-12",
+  "end": "2002-12",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "Y: The Last Man Double Feature Edition #1"
+  ],
+  "writers": [
+   "Brian K. Vaughan"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Brian K. Vaughan.",
+  "source": "https://www.comics.org/"
  },
  {
   "id": "vertigo-pop-london-2003",
@@ -5677,6 +5862,32 @@
   "leadsInto": [],
   "summary": "Limited series written by Peter Milligan, drawn by Philip Bond and Warren Pleece.",
   "source": "https://dc.fandom.com/wiki/Vertigo_Pop!:_London_Vol_1"
+ },
+ {
+  "id": "the-sandman-presents-the-furies-2003",
+  "name": "The Sandman Presents: The Furies",
+  "tier": "minor",
+  "universe": "sandman",
+  "line": "novel",
+  "start": "2003-01",
+  "end": "2003-01",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "The Sandman Presents: The Furies"
+  ],
+  "writers": [
+   "Mike Carey",
+   "Neil Gaiman"
+  ],
+  "artists": [
+   "John Bolton"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Mike Carey and Neil Gaiman, drawn by John Bolton.",
+  "source": "https://dc.fandom.com/wiki/Sandman_Presents:_The_Furies_Vol_1_1"
  },
  {
   "id": "war-story-the-reivers-2003",
@@ -5804,31 +6015,6 @@
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
-  "id": "orbiter-2003",
-  "name": "Orbiter",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "2003-04",
-  "end": "2003-04",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "Orbiter"
-  ],
-  "writers": [
-   "Warren Ellis"
-  ],
-  "artists": [
-   "Colleen Doran"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Warren Ellis, drawn by Colleen Doran.",
-  "source": "https://dc.fandom.com/wiki/Orbiter"
- },
- {
   "id": "vertigo-x-anniversary-preview-2003",
   "name": "Vertigo X Anniversary Preview",
   "tier": "minor",
@@ -5842,11 +6028,15 @@
   "core": [
    "Vertigo X Anniversary Preview #1"
   ],
-  "writers": [],
-  "artists": [],
+  "writers": [
+   "Peter Milligan"
+  ],
+  "artists": [
+   "Mike Allred"
+  ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Reprint or sampler.",
+  "summary": "Reprint or sampler written by Peter Milligan, drawn by Mike Allred.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
@@ -5900,32 +6090,6 @@
   "source": "https://dc.fandom.com/wiki/Blood_and_Water_Vol_1"
  },
  {
-  "id": "barnum-in-secret-service-to-the-usa-2003",
-  "name": "Barnum!: In Secret Service to the USA",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "2003-05",
-  "end": "2003-05",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "Barnum!: In Secret Service to the USA"
-  ],
-  "writers": [
-   "Howard Chaykin",
-   "David Tischman"
-  ],
-  "artists": [
-   "Niko Henrichon"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Howard Chaykin and David Tischman, drawn by Niko Henrichon.",
-  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
- },
- {
   "id": "zatanna-everyday-magic-2003",
   "name": "Zatanna: Everyday Magic",
   "tier": "minor",
@@ -5976,30 +6140,29 @@
   "source": "https://dc.fandom.com/wiki/Beware_the_Creeper_Vol_2"
  },
  {
-  "id": "the-cowboy-wally-show-2003",
-  "name": "The Cowboy Wally Show",
+  "id": "orbiter-2003",
+  "name": "Orbiter",
   "tier": "minor",
   "universe": "main",
   "line": "novel",
   "start": "2003-06",
   "end": "2003-06",
-  "startBasis": "list",
-  "endBasis": "list",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "The Cowboy Wally Show"
+   "Orbiter"
   ],
   "writers": [
-   "Kyle Baker"
+   "Warren Ellis"
   ],
   "artists": [
-   "Kyle Baker"
+   "Colleen Doran"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel by Kyle Baker.",
-  "source": "https://dc.fandom.com/wiki/The_Cowboy_Wally_Show",
-  "note": "Published before by someone else. This is its edition from Vertigo."
+  "summary": "Graphic novel written by Warren Ellis, drawn by Colleen Doran.",
+  "source": "https://dc.fandom.com/wiki/Orbiter"
  },
  {
   "id": "vertigo-pop-bangkok-2003",
@@ -6025,6 +6188,32 @@
   "leadsInto": [],
   "summary": "Limited series written by Jonathan Vankin, drawn by Giuseppe Camuncoli.",
   "source": "https://dc.fandom.com/wiki/Vertigo_Pop!:_Bangkok_Vol_1"
+ },
+ {
+  "id": "barnum-in-secret-service-to-the-usa-2003",
+  "name": "Barnum!: In Secret Service to the USA",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2003-07",
+  "end": "2003-07",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Barnum!: In Secret Service to the USA"
+  ],
+  "writers": [
+   "Howard Chaykin",
+   "David Tischman"
+  ],
+  "artists": [
+   "Niko Henrichon"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Howard Chaykin and David Tischman, drawn by Niko Henrichon.",
+  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
   "id": "the-losers-2003",
@@ -6053,6 +6242,32 @@
   "leadsInto": [],
   "summary": "Ongoing series written by Andy Diggle, drawn by Jock, Ben Oliver, Colin Wilson and Nick Dragotta.",
   "source": "https://dc.fandom.com/wiki/Losers_Vol_1"
+ },
+ {
+  "id": "the-cowboy-wally-show-2003",
+  "name": "The Cowboy Wally Show",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2003-08",
+  "end": "2003-08",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "The Cowboy Wally Show"
+  ],
+  "writers": [
+   "Kyle Baker"
+  ],
+  "artists": [
+   "Kyle Baker"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel by Kyle Baker.",
+  "source": "https://dc.fandom.com/wiki/The_Cowboy_Wally_Show",
+  "note": "Published before by someone else. This is its edition from Vertigo."
  },
  {
   "id": "undercover-genie-2003",
@@ -6104,34 +6319,6 @@
   "leadsInto": [],
   "summary": "One-shot by Jill Thompson.",
   "source": "https://dc.fandom.com/wiki/Death:_At_Death%27s_Door_Vol_1"
- },
- {
-  "id": "the-sandman-endless-nights-2003",
-  "name": "The Sandman: Endless Nights",
-  "tier": "minor",
-  "universe": "sandman",
-  "line": "novel",
-  "start": "2003-09",
-  "end": "2003-09",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "The Sandman: Endless Nights"
-  ],
-  "writers": [
-   "Neil Gaiman"
-  ],
-  "artists": [
-   "P. Craig Russell",
-   "Milo Manara",
-   "Miguelanxo Prado",
-   "Barron Storey"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Neil Gaiman, drawn by P. Craig Russell, Milo Manara, Miguelanxo Prado and Barron Storey.",
-  "source": "https://dc.fandom.com/wiki/Sandman:_Endless_Nights"
  },
  {
   "id": "human-target-second-series-2003",
@@ -6187,29 +6374,32 @@
   "source": "https://dc.fandom.com/wiki/Fables:_The_Last_Castle"
  },
  {
-  "id": "sgt-rock-between-hell-a-hard-place-2003",
-  "name": "Sgt. Rock: Between Hell & a Hard Place",
+  "id": "the-sandman-endless-nights-2003",
+  "name": "The Sandman: Endless Nights",
   "tier": "minor",
-  "universe": "heroes",
+  "universe": "sandman",
   "line": "novel",
   "start": "2003-11",
   "end": "2003-11",
-  "startBasis": "list",
-  "endBasis": "list",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "Sgt. Rock: Between Hell & a Hard Place"
+   "The Sandman: Endless Nights"
   ],
   "writers": [
-   "Brian Azzarello"
+   "Neil Gaiman"
   ],
   "artists": [
-   "Joe Kubert"
+   "P. Craig Russell",
+   "Milo Manara",
+   "Miguelanxo Prado",
+   "Barron Storey"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel written by Brian Azzarello, drawn by Joe Kubert.",
-  "source": "https://dc.fandom.com/wiki/Sgt._Rock:_Between_Hell_and_a_Hard_Place"
+  "summary": "Graphic novel written by Neil Gaiman, drawn by P. Craig Russell, Milo Manara, Miguelanxo Prado and Barron Storey.",
+  "source": "https://dc.fandom.com/wiki/Sandman:_Endless_Nights"
  },
  {
   "id": "the-sandman-endless-nights-special-2003",
@@ -6237,30 +6427,29 @@
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
-  "id": "lovecraft-2004",
-  "name": "Lovecraft",
+  "id": "sgt-rock-between-hell-a-hard-place-2004",
+  "name": "Sgt. Rock: Between Hell & a Hard Place",
   "tier": "minor",
-  "universe": "main",
+  "universe": "heroes",
   "line": "novel",
-  "start": "2004-02",
-  "end": "2004-02",
-  "startBasis": "list",
-  "endBasis": "list",
+  "start": "2004-01",
+  "end": "2004-01",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "Lovecraft"
+   "Sgt. Rock: Between Hell & a Hard Place"
   ],
   "writers": [
-   "Hans Rodionoff",
-   "Keith Giffen"
+   "Brian Azzarello"
   ],
   "artists": [
-   "Enrique Breccia"
+   "Joe Kubert"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel written by Hans Rodionoff and Keith Giffen, drawn by Enrique Breccia.",
-  "source": "https://dc.fandom.com/wiki/Lovecraft"
+  "summary": "Graphic novel written by Brian Azzarello, drawn by Joe Kubert.",
+  "source": "https://dc.fandom.com/wiki/Sgt._Rock:_Between_Hell_and_a_Hard_Place"
  },
  {
   "id": "vertical-2004",
@@ -6363,29 +6552,30 @@
   "source": "https://dc.fandom.com/wiki/Thessaly:_Witch_for_Hire_Vol_1"
  },
  {
-  "id": "its-a-bird-2004",
-  "name": "It's a Bird...",
+  "id": "lovecraft-2004",
+  "name": "Lovecraft",
   "tier": "minor",
   "universe": "main",
   "line": "novel",
   "start": "2004-04",
   "end": "2004-04",
-  "startBasis": "list",
-  "endBasis": "list",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "It's a Bird..."
+   "Lovecraft"
   ],
   "writers": [
-   "Steven T. Seagle"
+   "Hans Rodionoff",
+   "Keith Giffen"
   ],
   "artists": [
-   "Teddy Kristiansen"
+   "Enrique Breccia"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel written by Steven T. Seagle, drawn by Teddy Kristiansen.",
-  "source": "https://dc.fandom.com/wiki/It%27s_a_Bird..."
+  "summary": "Graphic novel written by Hans Rodionoff and Keith Giffen, drawn by Enrique Breccia.",
+  "source": "https://dc.fandom.com/wiki/Lovecraft"
  },
  {
   "id": "swamp-thing-2004-2004",
@@ -6418,6 +6608,29 @@
   "source": "https://dc.fandom.com/wiki/Swamp_Thing_Vol_4"
  },
  {
+  "id": "the-originals-special-ashcan-edition-2004",
+  "name": "The Originals Special Ashcan Edition",
+  "tier": "minor",
+  "universe": "main",
+  "line": "reprint",
+  "start": "2004-05",
+  "end": "2004-05",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "The Originals Special Ashcan Edition #1"
+  ],
+  "writers": [
+   "Dave Gibbons"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Dave Gibbons.",
+  "source": "https://www.comics.org/"
+ },
+ {
   "id": "bite-club-2004",
   "name": "Bite Club",
   "tier": "line",
@@ -6442,6 +6655,31 @@
   "leadsInto": [],
   "summary": "Limited series written by David Tischman and Howard Chaykin, drawn by David Hahn.",
   "source": "https://dc.fandom.com/wiki/Bite_Club_Vol_1"
+ },
+ {
+  "id": "its-a-bird-2004",
+  "name": "It's a Bird...",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2004-06",
+  "end": "2004-06",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "It's a Bird..."
+  ],
+  "writers": [
+   "Steven T. Seagle"
+  ],
+  "artists": [
+   "Teddy Kristiansen"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Steven T. Seagle, drawn by Teddy Kristiansen.",
+  "source": "https://dc.fandom.com/wiki/It%27s_a_Bird..."
  },
  {
   "id": "seaguy-2004",
@@ -6554,10 +6792,10 @@
   "tier": "minor",
   "universe": "main",
   "line": "novel",
-  "start": "2004-10",
-  "end": "2004-10",
-  "startBasis": "list",
-  "endBasis": "list",
+  "start": "2004-12",
+  "end": "2004-12",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
    "The Originals"
@@ -6597,31 +6835,6 @@
   "leadsInto": [],
   "summary": "Limited series written by Gary Phillips, drawn by Shawn Martinbrough.",
   "source": "https://dc.fandom.com/wiki/Angeltown_Vol_1"
- },
- {
-  "id": "hellblazer-all-his-engines-2005",
-  "name": "Hellblazer: All His Engines",
-  "tier": "minor",
-  "universe": "hellblazer",
-  "line": "novel",
-  "start": "2005-01",
-  "end": "2005-01",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "Hellblazer: All His Engines"
-  ],
-  "writers": [
-   "Mike Carey"
-  ],
-  "artists": [
-   "Leonardo Manco"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Mike Carey, drawn by Leonardo Manco.",
-  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
   "id": "trigger-2005",
@@ -6673,6 +6886,31 @@
   "leadsInto": [],
   "summary": "One-shot written by Steven T. Seagle, drawn by Ron Randall and Peter Gross.",
   "source": "https://dc.fandom.com/wiki/Constantine:_The_Official_Movie_Adaptation"
+ },
+ {
+  "id": "hellblazer-all-his-engines-2005",
+  "name": "Hellblazer: All His Engines",
+  "tier": "minor",
+  "universe": "hellblazer",
+  "line": "novel",
+  "start": "2005-03",
+  "end": "2005-03",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Hellblazer: All His Engines"
+  ],
+  "writers": [
+   "Mike Carey"
+  ],
+  "artists": [
+   "Leonardo Manco"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Mike Carey, drawn by Leonardo Manco.",
+  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
   "id": "hellblazer-special-papa-midnite-2005",
@@ -6738,11 +6976,20 @@
   "core": [
    "Hellblazer: Special Constantine DVD Issue #1"
   ],
-  "writers": [],
-  "artists": [],
+  "writers": [
+   "Jamie Delano",
+   "Garth Ennis",
+   "Brian Azzarello"
+  ],
+  "artists": [
+   "Mark Pennington",
+   "Dave Taylor",
+   "Will Simpson",
+   "Tim Bradstreet"
+  ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Reprint or sampler.",
+  "summary": "Reprint or sampler written by Jamie Delano, Garth Ennis and Brian Azzarello, drawn by Mark Pennington, Dave Taylor, Will Simpson and Tim Bradstreet.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
@@ -6797,31 +7044,6 @@
   "source": "https://dc.fandom.com/wiki/Mnemovore_Vol_1"
  },
  {
-  "id": "the-dead-boy-detectives-2005",
-  "name": "The Dead Boy Detectives",
-  "tier": "minor",
-  "universe": "sandman",
-  "line": "novel",
-  "start": "2005-07",
-  "end": "2005-07",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "The Dead Boy Detectives"
-  ],
-  "writers": [
-   "Jill Thompson"
-  ],
-  "artists": [
-   "Jill Thompson"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel by Jill Thompson.",
-  "source": "https://dc.fandom.com/wiki/Dead_Boy_Detectives_Vol_1_1"
- },
- {
   "id": "neil-gaimans-neverwhere-2005",
   "name": "Neil Gaiman's Neverwhere",
   "tier": "line",
@@ -6847,54 +7069,29 @@
   "source": "https://dc.fandom.com/wiki/Neverwhere_Vol_1"
  },
  {
-  "id": "the-quitter-2005",
-  "name": "The Quitter",
+  "id": "the-dead-boy-detectives-2005",
+  "name": "The Dead Boy Detectives",
   "tier": "minor",
-  "universe": "main",
+  "universe": "sandman",
   "line": "novel",
-  "start": "2005-10",
-  "end": "2005-10",
-  "startBasis": "list",
-  "endBasis": "list",
+  "start": "2005-09",
+  "end": "2005-09",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "The Quitter"
+   "The Dead Boy Detectives"
   ],
   "writers": [
-   "Harvey Pekar"
+   "Jill Thompson"
   ],
   "artists": [
-   "Dean Haspiel"
+   "Jill Thompson"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel written by Harvey Pekar, drawn by Dean Haspiel.",
-  "source": "https://dc.fandom.com/wiki/The_Quitter"
- },
- {
-  "id": "the-fountain-2005",
-  "name": "The Fountain",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "2005-11",
-  "end": "2005-11",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "The Fountain"
-  ],
-  "writers": [
-   "Darren Aronofsky"
-  ],
-  "artists": [
-   "Kent Williams"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Darren Aronofsky, drawn by Kent Williams.",
-  "source": "https://dc.fandom.com/wiki/The_Fountain"
+  "summary": "Graphic novel by Jill Thompson.",
+  "source": "https://dc.fandom.com/wiki/Dead_Boy_Detectives_Vol_1_1"
  },
  {
   "id": "loveless-2005",
@@ -6924,6 +7121,31 @@
   "source": "https://dc.fandom.com/wiki/Loveless_Vol_1"
  },
  {
+  "id": "the-quitter-2005",
+  "name": "The Quitter",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2005-12",
+  "end": "2005-12",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "The Quitter"
+  ],
+  "writers": [
+   "Harvey Pekar"
+  ],
+  "artists": [
+   "Dean Haspiel"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Harvey Pekar, drawn by Dean Haspiel.",
+  "source": "https://dc.fandom.com/wiki/The_Quitter"
+ },
+ {
   "id": "dmz-2006",
   "name": "DMZ",
   "tier": "company",
@@ -6950,6 +7172,31 @@
   "leadsInto": [],
   "summary": "Ongoing series written by Brian Wood, drawn by Riccardo Burchielli, Brian Wood, Kristian Donaldson and Nathan Fox.",
   "source": "https://dc.fandom.com/wiki/DMZ_Vol_1"
+ },
+ {
+  "id": "the-fountain-2006",
+  "name": "The Fountain",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2006-01",
+  "end": "2006-01",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "The Fountain"
+  ],
+  "writers": [
+   "Darren Aronofsky"
+  ],
+  "artists": [
+   "Kent Williams"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Darren Aronofsky, drawn by Kent Williams.",
+  "source": "https://dc.fandom.com/wiki/The_Fountain"
  },
  {
   "id": "testament-2006",
@@ -7084,31 +7331,6 @@
   "source": "https://dc.fandom.com/wiki/Can%27t_Get_No"
  },
  {
-  "id": "sloth-2006",
-  "name": "Sloth",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "2006-07",
-  "end": "2006-07",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "Sloth"
-  ],
-  "writers": [
-   "Gilbert Hernandez"
-  ],
-  "artists": [
-   "Gilbert Hernandez"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel by Gilbert Hernandez.",
-  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
- },
- {
   "id": "jack-of-fables-2006",
   "name": "Jack of Fables",
   "tier": "company",
@@ -7165,6 +7387,31 @@
   "source": "https://dc.fandom.com/wiki/Pride_of_Baghdad"
  },
  {
+  "id": "sloth-2006",
+  "name": "Sloth",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2006-09",
+  "end": "2006-09",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Sloth"
+  ],
+  "writers": [
+   "Gilbert Hernandez"
+  ],
+  "artists": [
+   "Gilbert Hernandez"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel by Gilbert Hernandez.",
+  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
+ },
+ {
   "id": "deadman-2006",
   "name": "Deadman",
   "tier": "company",
@@ -7189,33 +7436,6 @@
   "leadsInto": [],
   "summary": "Ongoing series written by Bruce Jones, drawn by John Watkiss and Ron Wimberly.",
   "source": "https://dc.fandom.com/wiki/Deadman_Vol_4"
- },
- {
-  "id": "fables-1001-nights-of-snowfall-2006",
-  "name": "Fables: 1001 Nights of Snowfall",
-  "tier": "minor",
-  "universe": "fables",
-  "line": "novel",
-  "start": "2006-10",
-  "end": "2006-10",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "Fables: 1001 Nights of Snowfall"
-  ],
-  "writers": [
-   "Bill Willingham"
-  ],
-  "artists": [
-   "Mike Kaluta",
-   "John Bolton",
-   "Mark Buckingham"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Bill Willingham, drawn by Mike Kaluta, John Bolton and Mark Buckingham.",
-  "source": "https://dc.fandom.com/wiki/Fables:_1001_Nights_of_Snowfall"
  },
  {
   "id": "american-splendor-2006",
@@ -7271,6 +7491,29 @@
   "source": "https://dc.fandom.com/wiki/Other_Side_Vol_1"
  },
  {
+  "id": "absolute-sandman-special-edition-2006",
+  "name": "Absolute Sandman Special Edition",
+  "tier": "minor",
+  "universe": "sandman",
+  "line": "reprint",
+  "start": "2006-12",
+  "end": "2006-12",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "Absolute Sandman Special Edition #1"
+  ],
+  "writers": [
+   "Neil Gaiman"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Neil Gaiman.",
+  "source": "https://www.comics.org/"
+ },
+ {
   "id": "fables-special-edition-2006",
   "name": "Fables Special Edition",
   "tier": "minor",
@@ -7294,6 +7537,33 @@
   "leadsInto": [],
   "summary": "Reprint or sampler written by Bill Willingham, drawn by Lan Medina.",
   "source": "https://dc.fandom.com/wiki/Fables_Special_Edition_Vol_1"
+ },
+ {
+  "id": "fables-1001-nights-of-snowfall-2006",
+  "name": "Fables: 1001 Nights of Snowfall",
+  "tier": "minor",
+  "universe": "fables",
+  "line": "novel",
+  "start": "2006-12",
+  "end": "2006-12",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Fables: 1001 Nights of Snowfall"
+  ],
+  "writers": [
+   "Bill Willingham"
+  ],
+  "artists": [
+   "Mike Kaluta",
+   "John Bolton",
+   "Mark Buckingham"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Bill Willingham, drawn by Mike Kaluta, John Bolton and Mark Buckingham.",
+  "source": "https://dc.fandom.com/wiki/Fables:_1001_Nights_of_Snowfall"
  },
  {
   "id": "crossing-midnight-2007",
@@ -7337,11 +7607,20 @@
   "core": [
    "I Am Legend: Awakening #1"
   ],
-  "writers": [],
-  "artists": [],
+  "writers": [
+   "Mark Protosevich",
+   "Dawn Thomas",
+   "Richard Matheson",
+   "Steve Niles"
+  ],
+  "artists": [
+   "Jason Chan",
+   "David Levy",
+   "Bill Sienkiewicz"
+  ],
   "characters": [],
   "leadsInto": [],
-  "summary": "One-shot.",
+  "summary": "One-shot written by Mark Protosevich, Dawn Thomas, Richard Matheson and Steve Niles, drawn by Jason Chan, David Levy and Bill Sienkiewicz.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
@@ -7448,31 +7727,6 @@
   "source": "https://dc.fandom.com/wiki/Army_@_Love_Vol_1"
  },
  {
-  "id": "silverfish-2007",
-  "name": "Silverfish",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "2007-07",
-  "end": "2007-07",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "Silverfish"
-  ],
-  "writers": [
-   "David Lapham"
-  ],
-  "artists": [
-   "David Lapham"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel by David Lapham.",
-  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
- },
- {
   "id": "faker-2007",
   "name": "Faker",
   "tier": "line",
@@ -7498,28 +7752,28 @@
   "source": "https://dc.fandom.com/wiki/Faker_Vol_1"
  },
  {
-  "id": "sentences-the-life-of-mf-grimm-2007",
-  "name": "Sentences: The Life of MF Grimm",
+  "id": "silverfish-2007",
+  "name": "Silverfish",
   "tier": "minor",
   "universe": "main",
   "line": "novel",
   "start": "2007-09",
   "end": "2007-09",
-  "startBasis": "list",
-  "endBasis": "list",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "Sentences: The Life of MF Grimm"
+   "Silverfish"
   ],
   "writers": [
-   "Percy Carey"
+   "David Lapham"
   ],
   "artists": [
-   "Ronald Wimberly"
+   "David Lapham"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel written by Percy Carey, drawn by Ronald Wimberly.",
+  "summary": "Graphic novel by David Lapham.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
@@ -7548,29 +7802,29 @@
   "source": "https://dc.fandom.com/wiki/Un-Men_Vol_1"
  },
  {
-  "id": "cairo-2007",
-  "name": "Cairo",
+  "id": "sentences-the-life-of-mf-grimm-2007",
+  "name": "Sentences: The Life of MF Grimm",
   "tier": "minor",
   "universe": "main",
   "line": "novel",
   "start": "2007-11",
   "end": "2007-11",
-  "startBasis": "list",
-  "endBasis": "list",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "Cairo"
+   "Sentences: The Life of MF Grimm"
   ],
   "writers": [
-   "G. Willow Wilson"
+   "Percy Carey"
   ],
   "artists": [
-   "M.K. Perker"
+   "Ronald Wimberly"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel written by G. Willow Wilson, drawn by M.K. Perker.",
-  "source": "https://dc.fandom.com/wiki/Cairo"
+  "summary": "Graphic novel written by Percy Carey, drawn by Ronald Wimberly.",
+  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
   "id": "the-vinyl-underground-2007",
@@ -7596,6 +7850,31 @@
   "leadsInto": [],
   "summary": "Ongoing series written by Si Spencer, drawn by Simon Gane.",
   "source": "https://dc.fandom.com/wiki/Vinyl_Underground_Vol_1"
+ },
+ {
+  "id": "cairo-2007",
+  "name": "Cairo",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2007-12",
+  "end": "2007-12",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Cairo"
+  ],
+  "writers": [
+   "G. Willow Wilson"
+  ],
+  "artists": [
+   "M.K. Perker"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by G. Willow Wilson, drawn by M.K. Perker.",
+  "source": "https://dc.fandom.com/wiki/Cairo"
  },
  {
   "id": "northlanders-2008",
@@ -7631,10 +7910,10 @@
   "tier": "minor",
   "universe": "main",
   "line": "novel",
-  "start": "2008-02",
-  "end": "2008-02",
-  "startBasis": "list",
-  "endBasis": "list",
+  "start": "2008-04",
+  "end": "2008-04",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
    "Incognegro"
@@ -7838,31 +8117,6 @@
   "source": "https://dc.fandom.com/wiki/Army_@_Love:_The_Art_of_War_Vol_1"
  },
  {
-  "id": "the-alcoholic-2008",
-  "name": "The Alcoholic",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "2008-10",
-  "end": "2008-10",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "The Alcoholic"
-  ],
-  "writers": [
-   "Jonathan Ames"
-  ],
-  "artists": [
-   "Dean Haspiel"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Jonathan Ames, drawn by Dean Haspiel.",
-  "source": "https://dc.fandom.com/wiki/The_Alcoholic"
- },
- {
   "id": "vertigo-double-shot-2008",
   "name": "Vertigo Double Shot",
   "tier": "minor",
@@ -7876,11 +8130,19 @@
   "core": [
    "Vertigo Double Shot #1"
   ],
-  "writers": [],
-  "artists": [],
+  "writers": [
+   "David Lapham",
+   "Lilah Sturges",
+   "Bill Willingham"
+  ],
+  "artists": [
+   "David Lapham",
+   "Luca Rossi",
+   "Sophie Campbell"
+  ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Reprint or sampler.",
+  "summary": "Reprint or sampler written by David Lapham, Lilah Sturges and Bill Willingham, drawn by David Lapham, Luca Rossi and Sophie Campbell.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
@@ -7936,6 +8198,31 @@
   "source": "https://dc.fandom.com/wiki/Unknown_Soldier_Vol_4"
  },
  {
+  "id": "the-alcoholic-2008",
+  "name": "The Alcoholic",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2008-12",
+  "end": "2008-12",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "The Alcoholic"
+  ],
+  "writers": [
+   "Jonathan Ames"
+  ],
+  "artists": [
+   "Dean Haspiel"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Jonathan Ames, drawn by Dean Haspiel.",
+  "source": "https://dc.fandom.com/wiki/The_Alcoholic"
+ },
+ {
   "id": "the-sandman-the-dream-hunters-2009",
   "name": "The Sandman: The Dream Hunters",
   "tier": "line",
@@ -7960,6 +8247,29 @@
   "leadsInto": [],
   "summary": "Limited series written by Neil Gaiman and P. Craig Russell, drawn by P. Craig Russell.",
   "source": "https://dc.fandom.com/wiki/Sandman:_The_Dream_Hunters_Vol_2"
+ },
+ {
+  "id": "the-saga-of-the-swamp-thing-special-convention-edition-2009",
+  "name": "The Saga of the Swamp Thing Special Convention Edition",
+  "tier": "minor",
+  "universe": "swamp",
+  "line": "reprint",
+  "start": "2009-01",
+  "end": "2009-12",
+  "startBasis": "year",
+  "endBasis": "year",
+  "format": "1 issue",
+  "core": [
+   "The Saga of the Swamp Thing Special Convention Edition #1"
+  ],
+  "writers": [
+   "Alan Moore"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Alan Moore.",
+  "source": "https://www.comics.org/"
  },
  {
   "id": "the-haunted-tank-2009",
@@ -7987,6 +8297,29 @@
   "source": "https://dc.fandom.com/wiki/Haunted_Tank_Vol_1"
  },
  {
+  "id": "the-unwritten-ashcan-edition-2009",
+  "name": "The Unwritten Ashcan Edition",
+  "tier": "minor",
+  "universe": "unwritten",
+  "line": "reprint",
+  "start": "2009-03",
+  "end": "2009-03",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "The Unwritten Ashcan Edition #1"
+  ],
+  "writers": [
+   "Mike Carey"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Mike Carey.",
+  "source": "https://www.comics.org/"
+ },
+ {
   "id": "bang-tango-2009",
   "name": "Bang! Tango",
   "tier": "line",
@@ -8010,6 +8343,52 @@
   "leadsInto": [],
   "summary": "Limited series written by Joe Kelly, drawn by Adrian Sibar.",
   "source": "https://dc.fandom.com/wiki/Bang!_Tango_Vol_1"
+ },
+ {
+  "id": "saga-of-the-swamp-thing-21-special-edition-2009",
+  "name": "Saga of the Swamp Thing #21 Special Edition",
+  "tier": "minor",
+  "universe": "swamp",
+  "line": "reprint",
+  "start": "2009-05",
+  "end": "2009-05",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "Saga of the Swamp Thing #21 Special Edition"
+  ],
+  "writers": [
+   "Alan Moore"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Alan Moore.",
+  "source": "https://www.comics.org/"
+ },
+ {
+  "id": "transmetropolitan-1-special-edition-2009",
+  "name": "Transmetropolitan #1 Special Edition",
+  "tier": "minor",
+  "universe": "transmet",
+  "line": "reprint",
+  "start": "2009-05",
+  "end": "2009-05",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "Transmetropolitan #1 Special Edition"
+  ],
+  "writers": [
+   "Warren Ellis"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Warren Ellis.",
+  "source": "https://www.comics.org/"
  },
  {
   "id": "seaguy-slaves-of-mickey-eye-2009",
@@ -8063,6 +8442,29 @@
   "source": "https://dc.fandom.com/wiki/Literals_Vol_1"
  },
  {
+  "id": "preacher-1-special-edition-2009",
+  "name": "Preacher #1 Special Edition",
+  "tier": "minor",
+  "universe": "preacher",
+  "line": "reprint",
+  "start": "2009-06",
+  "end": "2009-06",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "Preacher #1 Special Edition"
+  ],
+  "writers": [
+   "Garth Ennis"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Garth Ennis.",
+  "source": "https://www.comics.org/"
+ },
+ {
   "id": "the-unwritten-2009",
   "name": "The Unwritten",
   "tier": "company",
@@ -8090,81 +8492,6 @@
   "leadsInto": [],
   "summary": "Ongoing series written by Mike Carey, Bill Willingham and Peter Gross, drawn by Peter Gross, Mark Buckingham and Dean Ormston.",
   "source": "https://dc.fandom.com/wiki/Unwritten_Vol_1"
- },
- {
-  "id": "the-nobody-2009",
-  "name": "The Nobody",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "2009-07",
-  "end": "2009-07",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "The Nobody"
-  ],
-  "writers": [
-   "Jeff Lemire"
-  ],
-  "artists": [
-   "Jeff Lemire"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel by Jeff Lemire.",
-  "source": "https://dc.fandom.com/wiki/Nobody_Vol_1_1"
- },
- {
-  "id": "dark-entries-2009",
-  "name": "Dark Entries",
-  "tier": "minor",
-  "universe": "hellblazer",
-  "line": "novel",
-  "start": "2009-08",
-  "end": "2009-08",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "Dark Entries"
-  ],
-  "writers": [
-   "Ian Rankin"
-  ],
-  "artists": [
-   "Werther Dell'Edera"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Ian Rankin, drawn by Werther Dell'Edera.",
-  "source": "https://dc.fandom.com/wiki/Dark_Entries"
- },
- {
-  "id": "filthy-rich-2009",
-  "name": "Filthy Rich",
-  "tier": "minor",
-  "universe": "crime",
-  "line": "novel",
-  "start": "2009-08",
-  "end": "2009-08",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "Filthy Rich"
-  ],
-  "writers": [
-   "Brian Azzarello"
-  ],
-  "artists": [
-   "Victor Santos"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Brian Azzarello, drawn by Victor Santos.",
-  "source": "https://dc.fandom.com/wiki/Filthy_Rich"
  },
  {
   "id": "greek-street-2009",
@@ -8221,6 +8548,127 @@
   "source": "https://dc.fandom.com/wiki/100_Bullets/Crime_Line_Sampler_Flip-Book_Vol_1"
  },
  {
+  "id": "fables-1-peter-max-preview-2009",
+  "name": "Fables #1 / Peter & Max Preview",
+  "tier": "minor",
+  "universe": "fables",
+  "line": "reprint",
+  "start": "2009-09",
+  "end": "2009-09",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "Fables #1 / Peter & Max Preview"
+  ],
+  "writers": [
+   "Bill Willingham"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Bill Willingham.",
+  "source": "https://www.comics.org/"
+ },
+ {
+  "id": "the-nobody-2009",
+  "name": "The Nobody",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2009-09",
+  "end": "2009-09",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "The Nobody"
+  ],
+  "writers": [
+   "Jeff Lemire"
+  ],
+  "artists": [
+   "Jeff Lemire"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel by Jeff Lemire.",
+  "source": "https://dc.fandom.com/wiki/Nobody_Vol_1_1"
+ },
+ {
+  "id": "y-the-last-man-1-special-edition-2009",
+  "name": "Y: The Last Man #1 Special Edition",
+  "tier": "minor",
+  "universe": "main",
+  "line": "reprint",
+  "start": "2009-09",
+  "end": "2009-09",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "Y: The Last Man #1 Special Edition"
+  ],
+  "writers": [
+   "Brian K. Vaughan"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Brian K. Vaughan.",
+  "source": "https://www.comics.org/"
+ },
+ {
+  "id": "dark-entries-2009",
+  "name": "Dark Entries",
+  "tier": "minor",
+  "universe": "hellblazer",
+  "line": "novel",
+  "start": "2009-10",
+  "end": "2009-10",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Dark Entries"
+  ],
+  "writers": [
+   "Ian Rankin"
+  ],
+  "artists": [
+   "Werther Dell'Edera"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Ian Rankin, drawn by Werther Dell'Edera.",
+  "source": "https://dc.fandom.com/wiki/Dark_Entries"
+ },
+ {
+  "id": "filthy-rich-2009",
+  "name": "Filthy Rich",
+  "tier": "minor",
+  "universe": "crime",
+  "line": "novel",
+  "start": "2009-10",
+  "end": "2009-10",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Filthy Rich"
+  ],
+  "writers": [
+   "Brian Azzarello"
+  ],
+  "artists": [
+   "Victor Santos"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Brian Azzarello, drawn by Victor Santos.",
+  "source": "https://dc.fandom.com/wiki/Filthy_Rich"
+ },
+ {
   "id": "peter-max-a-fables-novel-2009",
   "name": "Peter & Max: A Fables Novel",
   "tier": "minor",
@@ -8272,31 +8720,6 @@
   "leadsInto": [],
   "summary": "Ongoing series written by Jeff Lemire, drawn by Jeff Lemire, Matt Kindt, Emi Lenox and Nathan Powell.",
   "source": "https://dc.fandom.com/wiki/Sweet_Tooth_Vol_1"
- },
- {
-  "id": "luna-park-2009",
-  "name": "Luna Park",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "2009-11",
-  "end": "2009-11",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "Luna Park"
-  ],
-  "writers": [
-   "Kevin Baker"
-  ],
-  "artists": [
-   "Danijel Žeželj"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Kevin Baker, drawn by Danijel Žeželj.",
-  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
   "id": "house-of-mystery-halloween-annual-2009",
@@ -8355,29 +8778,29 @@
   "source": "https://dc.fandom.com/wiki/Cinderella:_From_Fabletown_with_Love_Vol_1"
  },
  {
-  "id": "the-chill-2010",
-  "name": "The Chill",
+  "id": "luna-park-2010",
+  "name": "Luna Park",
   "tier": "minor",
-  "universe": "crime",
+  "universe": "main",
   "line": "novel",
   "start": "2010-01",
   "end": "2010-01",
-  "startBasis": "list",
-  "endBasis": "list",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "The Chill"
+   "Luna Park"
   ],
   "writers": [
-   "Jason Starr"
+   "Kevin Baker"
   ],
   "artists": [
-   "Mick Bertilorenzi"
+   "Danijel Žeželj"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel written by Jason Starr, drawn by Mick Bertilorenzi.",
-  "source": "https://dc.fandom.com/wiki/The_Chill"
+  "summary": "Graphic novel written by Kevin Baker, drawn by Danijel Žeželj.",
+  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
   "id": "daytripper-2010",
@@ -8407,31 +8830,6 @@
   "source": "https://dc.fandom.com/wiki/Daytripper_Vol_1"
  },
  {
-  "id": "hellblazer-pandemonium-2010",
-  "name": "Hellblazer: Pandemonium",
-  "tier": "minor",
-  "universe": "hellblazer",
-  "line": "novel",
-  "start": "2010-02",
-  "end": "2010-02",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "Hellblazer: Pandemonium"
-  ],
-  "writers": [
-   "Jamie Delano"
-  ],
-  "artists": [
-   "Jock"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Jamie Delano, drawn by Jock.",
-  "source": "https://dc.fandom.com/wiki/Hellblazer:_Pandemonium"
- },
- {
   "id": "joe-the-barbarian-2010",
   "name": "Joe the Barbarian",
   "tier": "line",
@@ -8457,29 +8855,29 @@
   "source": "https://dc.fandom.com/wiki/Joe_the_Barbarian_Vol_1"
  },
  {
-  "id": "the-bronx-kill-2010",
-  "name": "The Bronx Kill",
+  "id": "the-chill-2010",
+  "name": "The Chill",
   "tier": "minor",
   "universe": "crime",
   "line": "novel",
   "start": "2010-03",
   "end": "2010-03",
-  "startBasis": "list",
-  "endBasis": "list",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "The Bronx Kill"
+   "The Chill"
   ],
   "writers": [
-   "Peter Milligan"
+   "Jason Starr"
   ],
   "artists": [
-   "James Romberger"
+   "Mick Bertilorenzi"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel written by Peter Milligan, drawn by James Romberger.",
-  "source": "https://dc.fandom.com/wiki/The_Bronx_Kill"
+  "summary": "Graphic novel written by Jason Starr, drawn by Mick Bertilorenzi.",
+  "source": "https://dc.fandom.com/wiki/The_Chill"
  },
  {
   "id": "demo-2010",
@@ -8507,54 +8905,29 @@
   "source": "https://dc.fandom.com/wiki/Demo_Vol_1"
  },
  {
-  "id": "area-10-2010",
-  "name": "Area 10",
+  "id": "hellblazer-pandemonium-2010",
+  "name": "Hellblazer: Pandemonium",
   "tier": "minor",
-  "universe": "crime",
+  "universe": "hellblazer",
   "line": "novel",
   "start": "2010-04",
   "end": "2010-04",
-  "startBasis": "list",
-  "endBasis": "list",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "Area 10"
+   "Hellblazer: Pandemonium"
   ],
   "writers": [
-   "Christos N. Gage"
+   "Jamie Delano"
   ],
   "artists": [
-   "Chris Samnee"
+   "Jock"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel written by Christos N. Gage, drawn by Chris Samnee.",
-  "source": "https://dc.fandom.com/wiki/Area_10"
- },
- {
-  "id": "other-lives-2010",
-  "name": "Other Lives",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "2010-04",
-  "end": "2010-04",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "Other Lives"
-  ],
-  "writers": [
-   "Peter Bagge"
-  ],
-  "artists": [
-   "Peter Bagge"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel by Peter Bagge.",
-  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
+  "summary": "Graphic novel written by Jamie Delano, drawn by Jock.",
+  "source": "https://dc.fandom.com/wiki/Hellblazer:_Pandemonium"
  },
  {
   "id": "american-vampire-2010",
@@ -8586,80 +8959,125 @@
   "source": "https://dc.fandom.com/wiki/American_Vampire_Vol_1"
  },
  {
-  "id": "the-executor-2010",
-  "name": "The Executor",
+  "id": "the-bronx-kill-2010",
+  "name": "The Bronx Kill",
   "tier": "minor",
   "universe": "crime",
   "line": "novel",
   "start": "2010-05",
   "end": "2010-05",
-  "startBasis": "list",
-  "endBasis": "list",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "The Executor"
+   "The Bronx Kill"
   ],
   "writers": [
-   "Jon Evans"
+   "Peter Milligan"
   ],
   "artists": [
-   "Andrea Mutti"
+   "James Romberger"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel written by Jon Evans, drawn by Andrea Mutti.",
-  "source": "https://dc.fandom.com/wiki/The_Executor"
+  "summary": "Graphic novel written by Peter Milligan, drawn by James Romberger.",
+  "source": "https://dc.fandom.com/wiki/The_Bronx_Kill"
  },
  {
-  "id": "neil-youngs-greendale-2010",
-  "name": "Neil Young's Greendale",
+  "id": "area-10-2010",
+  "name": "Area 10",
+  "tier": "minor",
+  "universe": "crime",
+  "line": "novel",
+  "start": "2010-06",
+  "end": "2010-06",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Area 10"
+  ],
+  "writers": [
+   "Christos N. Gage"
+  ],
+  "artists": [
+   "Chris Samnee"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Christos N. Gage, drawn by Chris Samnee.",
+  "source": "https://dc.fandom.com/wiki/Area_10"
+ },
+ {
+  "id": "human-target-1-special-edition-2010",
+  "name": "Human Target #1 Special Edition",
+  "tier": "minor",
+  "universe": "heroes",
+  "line": "reprint",
+  "start": "2010-06",
+  "end": "2010-06",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "Human Target #1 Special Edition"
+  ],
+  "writers": [
+   "Peter Milligan"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Peter Milligan.",
+  "source": "https://www.comics.org/"
+ },
+ {
+  "id": "other-lives-2010",
+  "name": "Other Lives",
   "tier": "minor",
   "universe": "main",
   "line": "novel",
   "start": "2010-06",
   "end": "2010-06",
-  "startBasis": "list",
-  "endBasis": "list",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "Neil Young's Greendale"
+   "Other Lives"
   ],
   "writers": [
-   "Joshua Dysart"
+   "Peter Bagge"
   ],
   "artists": [
-   "Cliff Chiang"
+   "Peter Bagge"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel written by Joshua Dysart, drawn by Cliff Chiang.",
-  "source": "https://dc.fandom.com/wiki/Neil_Young%27s_Greendale"
+  "summary": "Graphic novel by Peter Bagge.",
+  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
-  "id": "stuck-rubber-baby-2010",
-  "name": "Stuck Rubber Baby",
+  "id": "the-losers-1-special-edition-2010",
+  "name": "The Losers #1 Special Edition",
   "tier": "minor",
-  "universe": "main",
-  "line": "novel",
+  "universe": "heroes",
+  "line": "reprint",
   "start": "2010-06",
   "end": "2010-06",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
   "core": [
-   "Stuck Rubber Baby"
+   "The Losers #1 Special Edition"
   ],
   "writers": [
-   "Howard Cruse"
+   "Andy Diggle"
   ],
-  "artists": [
-   "Howard Cruse"
-  ],
+  "artists": [],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel by Howard Cruse.",
-  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications",
-  "note": "Published before by someone else. This is its edition from Vertigo."
+  "summary": "Reprint or sampler written by Andy Diggle.",
+  "source": "https://www.comics.org/"
  },
  {
   "id": "izombie-2010",
@@ -8690,15 +9108,184 @@
   "source": "https://dc.fandom.com/wiki/IZombie_Vol_1"
  },
  {
+  "id": "hellblazer-1-special-edition-2010",
+  "name": "Hellblazer #1 Special Edition",
+  "tier": "minor",
+  "universe": "hellblazer",
+  "line": "reprint",
+  "start": "2010-07",
+  "end": "2010-07",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "Hellblazer #1 Special Edition"
+  ],
+  "writers": [
+   "Jamie Delano"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Jamie Delano.",
+  "source": "https://www.comics.org/"
+ },
+ {
+  "id": "scalped-1-special-edition-2010",
+  "name": "Scalped #1 Special Edition",
+  "tier": "minor",
+  "universe": "main",
+  "line": "reprint",
+  "start": "2010-07",
+  "end": "2010-07",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "Scalped #1 Special Edition"
+  ],
+  "writers": [
+   "Jason Aaron"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Jason Aaron.",
+  "source": "https://www.comics.org/"
+ },
+ {
+  "id": "the-executor-2010",
+  "name": "The Executor",
+  "tier": "minor",
+  "universe": "crime",
+  "line": "novel",
+  "start": "2010-07",
+  "end": "2010-07",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "The Executor"
+  ],
+  "writers": [
+   "Jon Evans"
+  ],
+  "artists": [
+   "Andrea Mutti"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Jon Evans, drawn by Andrea Mutti.",
+  "source": "https://dc.fandom.com/wiki/The_Executor"
+ },
+ {
+  "id": "fables-6-special-edition-2010",
+  "name": "Fables #6 Special Edition",
+  "tier": "minor",
+  "universe": "fables",
+  "line": "reprint",
+  "start": "2010-08",
+  "end": "2010-08",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "Fables #6 Special Edition"
+  ],
+  "writers": [
+   "Bill Willingham"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Bill Willingham.",
+  "source": "https://www.comics.org/"
+ },
+ {
+  "id": "jack-of-fables-1-special-edition-2010",
+  "name": "Jack of Fables #1 Special Edition",
+  "tier": "minor",
+  "universe": "fables",
+  "line": "reprint",
+  "start": "2010-08",
+  "end": "2010-08",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "Jack of Fables #1 Special Edition"
+  ],
+  "writers": [
+   "Lilah Sturges",
+   "Bill Willingham"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Lilah Sturges and Bill Willingham.",
+  "source": "https://www.comics.org/"
+ },
+ {
+  "id": "neil-youngs-greendale-2010",
+  "name": "Neil Young's Greendale",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2010-08",
+  "end": "2010-08",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Neil Young's Greendale"
+  ],
+  "writers": [
+   "Joshua Dysart"
+  ],
+  "artists": [
+   "Cliff Chiang"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Joshua Dysart, drawn by Cliff Chiang.",
+  "source": "https://dc.fandom.com/wiki/Neil_Young%27s_Greendale"
+ },
+ {
+  "id": "stuck-rubber-baby-2010",
+  "name": "Stuck Rubber Baby",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2010-08",
+  "end": "2010-08",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Stuck Rubber Baby"
+  ],
+  "writers": [
+   "Howard Cruse"
+  ],
+  "artists": [
+   "Howard Cruse"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel by Howard Cruse.",
+  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications",
+  "note": "Published before by someone else. This is its edition from Vertigo."
+ },
+ {
   "id": "revolver-2010",
   "name": "Revolver",
   "tier": "minor",
   "universe": "main",
   "line": "novel",
-  "start": "2010-07",
-  "end": "2010-07",
-  "startBasis": "list",
-  "endBasis": "list",
+  "start": "2010-09",
+  "end": "2010-09",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
    "Revolver"
@@ -8720,10 +9307,10 @@
   "tier": "minor",
   "universe": "main",
   "line": "novel",
-  "start": "2010-08",
-  "end": "2010-08",
-  "startBasis": "list",
-  "endBasis": "list",
+  "start": "2010-10",
+  "end": "2010-10",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
    "Dark Rain: A New Orleans Story"
@@ -8745,10 +9332,10 @@
   "tier": "minor",
   "universe": "crime",
   "line": "novel",
-  "start": "2010-08",
-  "end": "2010-08",
-  "startBasis": "list",
-  "endBasis": "list",
+  "start": "2010-10",
+  "end": "2010-10",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
    "Fogtown"
@@ -8765,90 +9352,15 @@
   "source": "https://dc.fandom.com/wiki/Fogtown"
  },
  {
-  "id": "cuba-my-revolution-2010",
-  "name": "Cuba: My Revolution",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "2010-09",
-  "end": "2010-09",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "Cuba: My Revolution"
-  ],
-  "writers": [
-   "Inverna Lockpez"
-  ],
-  "artists": [
-   "Dean Haspiel"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Inverna Lockpez, drawn by Dean Haspiel.",
-  "source": "https://dc.fandom.com/wiki/Cuba:_My_Revolution"
- },
- {
-  "id": "a-sickness-in-the-family-2010",
-  "name": "A Sickness in the Family",
-  "tier": "minor",
-  "universe": "crime",
-  "line": "novel",
-  "start": "2010-10",
-  "end": "2010-10",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "A Sickness in the Family"
-  ],
-  "writers": [
-   "Denise Mina"
-  ],
-  "artists": [
-   "Antonio Fuso"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Denise Mina, drawn by Antonio Fuso.",
-  "source": "https://dc.fandom.com/wiki/A_Sickness_in_the_Family"
- },
- {
-  "id": "the-green-woman-2010",
-  "name": "The Green Woman",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "2010-10",
-  "end": "2010-10",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "The Green Woman"
-  ],
-  "writers": [
-   "Peter Straub"
-  ],
-  "artists": [
-   "Michael Easton"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Peter Straub, drawn by Michael Easton.",
-  "source": "https://dc.fandom.com/wiki/The_Green_Woman"
- },
- {
   "id": "how-to-understand-israel-in-60-days-or-less-2010",
   "name": "How to Understand Israel in 60 Days or Less",
   "tier": "minor",
   "universe": "main",
   "line": "novel",
-  "start": "2010-11",
-  "end": "2010-11",
-  "startBasis": "list",
-  "endBasis": "list",
+  "start": "2010-10",
+  "end": "2010-10",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
    "How to Understand Israel in 60 Days or Less"
@@ -8863,6 +9375,31 @@
   "leadsInto": [],
   "summary": "Graphic novel by Sarah Glidden.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
+ },
+ {
+  "id": "cuba-my-revolution-2010",
+  "name": "Cuba: My Revolution",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2010-11",
+  "end": "2010-11",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Cuba: My Revolution"
+  ],
+  "writers": [
+   "Inverna Lockpez"
+  ],
+  "artists": [
+   "Dean Haspiel"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Inverna Lockpez, drawn by Dean Haspiel.",
+  "source": "https://dc.fandom.com/wiki/Cuba:_My_Revolution"
  },
  {
   "id": "hellblazer-city-of-demons-2010",
@@ -8888,6 +9425,56 @@
   "leadsInto": [],
   "summary": "Limited series written by Si Spencer, drawn by Sean Murphy.",
   "source": "https://dc.fandom.com/wiki/Hellblazer:_City_of_Demons_Vol_1"
+ },
+ {
+  "id": "a-sickness-in-the-family-2010",
+  "name": "A Sickness in the Family",
+  "tier": "minor",
+  "universe": "crime",
+  "line": "novel",
+  "start": "2010-12",
+  "end": "2010-12",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "A Sickness in the Family"
+  ],
+  "writers": [
+   "Denise Mina"
+  ],
+  "artists": [
+   "Antonio Fuso"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Denise Mina, drawn by Antonio Fuso.",
+  "source": "https://dc.fandom.com/wiki/A_Sickness_in_the_Family"
+ },
+ {
+  "id": "the-green-woman-2010",
+  "name": "The Green Woman",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2010-12",
+  "end": "2010-12",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "The Green Woman"
+  ],
+  "writers": [
+   "Peter Straub"
+  ],
+  "artists": [
+   "Michael Easton"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Peter Straub, drawn by Michael Easton.",
+  "source": "https://dc.fandom.com/wiki/The_Green_Woman"
  },
  {
   "id": "vertigo-resurrected-2010",
@@ -8946,32 +9533,6 @@
   "source": "https://dc.fandom.com/wiki/Delirium%27s_Party:_A_Little_Endless_Storybook"
  },
  {
-  "id": "jew-gangster-2011",
-  "name": "Jew Gangster",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "2011-01",
-  "end": "2011-12",
-  "startBasis": "year",
-  "endBasis": "year",
-  "format": "Book",
-  "core": [
-   "Jew Gangster"
-  ],
-  "writers": [
-   "Joe Kubert"
-  ],
-  "artists": [
-   "Joe Kubert"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel by Joe Kubert.",
-  "source": "https://dc.fandom.com/wiki/Jew_Gangster",
-  "note": "Published before by someone else. This is its edition from Vertigo."
- },
- {
   "id": "rat-catcher-2011",
   "name": "Rat Catcher",
   "tier": "minor",
@@ -9022,31 +9583,6 @@
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
-  "id": "noche-roja-2011",
-  "name": "Noche Roja",
-  "tier": "minor",
-  "universe": "crime",
-  "line": "novel",
-  "start": "2011-02",
-  "end": "2011-02",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "Noche Roja"
-  ],
-  "writers": [
-   "Simon Oliver"
-  ],
-  "artists": [
-   "Jason Latour"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Simon Oliver, drawn by Jason Latour.",
-  "source": "https://dc.fandom.com/wiki/Noche_Roja"
- },
- {
   "id": "vertigo-resurrected-hellblazer-2011",
   "name": "Vertigo Resurrected: Hellblazer",
   "tier": "minor",
@@ -9060,11 +9596,17 @@
   "core": [
    "Vertigo Resurrected: Hellblazer #1"
   ],
-  "writers": [],
-  "artists": [],
+  "writers": [
+   "Garth Ennis",
+   "Jason Aaron"
+  ],
+  "artists": [
+   "Sean Murphy",
+   "Steve Dillon"
+  ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Reprint or sampler.",
+  "summary": "Reprint or sampler written by Garth Ennis and Jason Aaron, drawn by Sean Murphy and Steve Dillon.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
@@ -9139,29 +9681,29 @@
   "source": "https://dc.fandom.com/wiki/Cinderella:_Fables_are_Forever_Vol_1"
  },
  {
-  "id": "aaron-and-ahmed-2011",
-  "name": "Aaron and Ahmed",
+  "id": "noche-roja-2011",
+  "name": "Noche Roja",
   "tier": "minor",
-  "universe": "main",
+  "universe": "crime",
   "line": "novel",
   "start": "2011-04",
   "end": "2011-04",
-  "startBasis": "list",
-  "endBasis": "list",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "Aaron and Ahmed"
+   "Noche Roja"
   ],
   "writers": [
-   "Jay Cantor"
+   "Simon Oliver"
   ],
   "artists": [
-   "James Romberger"
+   "Jason Latour"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel written by Jay Cantor, drawn by James Romberger.",
-  "source": "https://dc.fandom.com/wiki/Aaron_and_Ahmed"
+  "summary": "Graphic novel written by Simon Oliver, drawn by Jason Latour.",
+  "source": "https://dc.fandom.com/wiki/Noche_Roja"
  },
  {
   "id": "vertigo-resurrected-finals-2011",
@@ -9189,6 +9731,31 @@
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
+  "id": "aaron-and-ahmed-2011",
+  "name": "Aaron and Ahmed",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2011-06",
+  "end": "2011-06",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Aaron and Ahmed"
+  ],
+  "writers": [
+   "Jay Cantor"
+  ],
+  "artists": [
+   "James Romberger"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Jay Cantor, drawn by James Romberger.",
+  "source": "https://dc.fandom.com/wiki/Aaron_and_Ahmed"
+ },
+ {
   "id": "vertigo-resurrected-hellblazer-bad-blood-2011",
   "name": "Vertigo Resurrected: Hellblazer: Bad Blood",
   "tier": "minor",
@@ -9212,29 +9779,30 @@
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
-  "id": "cowboys-2011",
-  "name": "Cowboys",
+  "id": "jew-gangster-2011",
+  "name": "Jew Gangster",
   "tier": "minor",
-  "universe": "crime",
+  "universe": "main",
   "line": "novel",
   "start": "2011-07",
   "end": "2011-07",
-  "startBasis": "list",
-  "endBasis": "list",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "Cowboys"
+   "Jew Gangster"
   ],
   "writers": [
-   "Gary Phillips"
+   "Joe Kubert"
   ],
   "artists": [
-   "Brian Hurtt"
+   "Joe Kubert"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel written by Gary Phillips, drawn by Brian Hurtt.",
-  "source": "https://dc.fandom.com/wiki/Cowboys"
+  "summary": "Graphic novel by Joe Kubert.",
+  "source": "https://dc.fandom.com/wiki/Jew_Gangster",
+  "note": "Published before by someone else. This is its edition from Vertigo."
  },
  {
   "id": "strange-adventures-2011-2011",
@@ -9293,57 +9861,6 @@
   "source": "https://dc.fandom.com/wiki/American_Vampire:_Survival_of_the_Fittest_Vol_1"
  },
  {
-  "id": "99-days-2011",
-  "name": "99 Days",
-  "tier": "minor",
-  "universe": "crime",
-  "line": "novel",
-  "start": "2011-08",
-  "end": "2011-08",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "99 Days"
-  ],
-  "writers": [
-   "Matteo Casali"
-  ],
-  "artists": [
-   "Kristian Donaldson"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Matteo Casali, drawn by Kristian Donaldson.",
-  "source": "https://dc.fandom.com/wiki/99_Days"
- },
- {
-  "id": "a-history-of-violence-2011",
-  "name": "A History of Violence",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "2011-08",
-  "end": "2011-08",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "A History of Violence"
-  ],
-  "writers": [
-   "John Wagner"
-  ],
-  "artists": [
-   "Vince Locke"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by John Wagner, drawn by Vince Locke.",
-  "source": "https://dc.fandom.com/wiki/A_History_of_Violence",
-  "note": "Published before by someone else. This is its edition from Vertigo."
- },
- {
   "id": "vertigo-resurrected-the-sandman-presents-petrefax-2011",
   "name": "Vertigo Resurrected: The Sandman Presents: Petrefax",
   "tier": "minor",
@@ -9367,6 +9884,82 @@
   "leadsInto": [],
   "summary": "Reprint or sampler written by Mike Carey, drawn by Steve Leialoha.",
   "source": "https://dc.fandom.com/wiki/Vertigo_Resurrected:_The_Sandman_Presents:_Petrefax_Vol_1"
+ },
+ {
+  "id": "cowboys-2011",
+  "name": "Cowboys",
+  "tier": "minor",
+  "universe": "crime",
+  "line": "novel",
+  "start": "2011-09",
+  "end": "2011-09",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Cowboys"
+  ],
+  "writers": [
+   "Gary Phillips"
+  ],
+  "artists": [
+   "Brian Hurtt"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Gary Phillips, drawn by Brian Hurtt.",
+  "source": "https://dc.fandom.com/wiki/Cowboys"
+ },
+ {
+  "id": "99-days-2011",
+  "name": "99 Days",
+  "tier": "minor",
+  "universe": "crime",
+  "line": "novel",
+  "start": "2011-10",
+  "end": "2011-10",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "99 Days"
+  ],
+  "writers": [
+   "Matteo Casali"
+  ],
+  "artists": [
+   "Kristian Donaldson"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Matteo Casali, drawn by Kristian Donaldson.",
+  "source": "https://dc.fandom.com/wiki/99_Days"
+ },
+ {
+  "id": "a-history-of-violence-2011",
+  "name": "A History of Violence",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2011-10",
+  "end": "2011-10",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "A History of Violence"
+  ],
+  "writers": [
+   "John Wagner"
+  ],
+  "artists": [
+   "Vince Locke"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by John Wagner, drawn by Vince Locke.",
+  "source": "https://dc.fandom.com/wiki/A_History_of_Violence",
+  "note": "Published before by someone else. This is its edition from Vertigo."
  },
  {
   "id": "marzi-a-memoir-2011",
@@ -9417,58 +10010,6 @@
   "leadsInto": [],
   "summary": "Reprint or sampler written by Brian Azzarello, drawn by Eduardo Risso.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
- },
- {
-  "id": "a-flight-of-angels-2011",
-  "name": "A Flight of Angels",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "2011-11",
-  "end": "2011-11",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "A Flight of Angels"
-  ],
-  "writers": [
-   "Holly Black",
-   "Louise Hawes",
-   "Bill Willingham"
-  ],
-  "artists": [
-   "Rebecca Guay"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Holly Black, Louise Hawes and Bill Willingham, drawn by Rebecca Guay.",
-  "source": "https://dc.fandom.com/wiki/A_Flight_of_Angels"
- },
- {
-  "id": "return-to-perdition-2011",
-  "name": "Return to Perdition",
-  "tier": "minor",
-  "universe": "crime",
-  "line": "novel",
-  "start": "2011-11",
-  "end": "2011-11",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "Return to Perdition"
-  ],
-  "writers": [
-   "Max Allan Collins"
-  ],
-  "artists": [
-   "Terry Beatty"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Max Allan Collins, drawn by Terry Beatty.",
-  "source": "https://dc.fandom.com/wiki/Return_to_Perdition"
  },
  {
   "id": "spaceman-2011",
@@ -9540,37 +10081,95 @@
   "core": [
    "Vertigo Resurrected: The Eaters #1"
   ],
-  "writers": [],
-  "artists": [],
+  "writers": [
+   "Peter Milligan"
+  ],
+  "artists": [
+   "Eduardo Risso",
+   "Duncan Fegredo",
+   "Dean Ormston",
+   "Sylvain Savoia"
+  ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Reprint or sampler.",
+  "summary": "Reprint or sampler written by Peter Milligan, drawn by Eduardo Risso, Duncan Fegredo, Dean Ormston and Sylvain Savoia.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
-  "id": "a-d-d-adolescent-demo-division-2012",
-  "name": "A.D.D.: Adolescent Demo Division",
+  "id": "a-flight-of-angels-2012",
+  "name": "A Flight of Angels",
   "tier": "minor",
   "universe": "main",
   "line": "novel",
   "start": "2012-01",
   "end": "2012-01",
-  "startBasis": "list",
-  "endBasis": "list",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "A.D.D.: Adolescent Demo Division"
+   "A Flight of Angels"
   ],
   "writers": [
-   "Douglas Rushkoff"
+   "Holly Black",
+   "Louise Hawes",
+   "Bill Willingham"
   ],
   "artists": [
-   "Goran Sudžuka"
+   "Rebecca Guay"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel written by Douglas Rushkoff, drawn by Goran Sudžuka.",
-  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
+  "summary": "Graphic novel written by Holly Black, Louise Hawes and Bill Willingham, drawn by Rebecca Guay.",
+  "source": "https://dc.fandom.com/wiki/A_Flight_of_Angels"
+ },
+ {
+  "id": "return-to-perdition-2012",
+  "name": "Return to Perdition",
+  "tier": "minor",
+  "universe": "crime",
+  "line": "novel",
+  "start": "2012-01",
+  "end": "2012-01",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Return to Perdition"
+  ],
+  "writers": [
+   "Max Allan Collins"
+  ],
+  "artists": [
+   "Terry Beatty"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Max Allan Collins, drawn by Terry Beatty.",
+  "source": "https://dc.fandom.com/wiki/Return_to_Perdition"
+ },
+ {
+  "id": "road-to-perdition-2012",
+  "name": "Road to Perdition",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2012-01",
+  "end": "2012-01",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Road to Perdition"
+  ],
+  "writers": [
+   "Max Allan Collins"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Max Allan Collins.",
+  "source": "https://www.comics.org/",
+  "note": "Published before by someone else. This is its edition from Vertigo."
  },
  {
   "id": "vertigo-resurrected-my-faith-in-frankie-2012",
@@ -9680,55 +10279,50 @@
   "source": "https://dc.fandom.com/wiki/Vertigo:_First_Blood_Vol_1"
  },
  {
-  "id": "gone-to-amerikay-2012",
-  "name": "Gone to Amerikay",
+  "id": "a-d-d-adolescent-demo-division-2012",
+  "name": "A.D.D.: Adolescent Demo Division",
   "tier": "minor",
   "universe": "main",
   "line": "novel",
   "start": "2012-03",
   "end": "2012-03",
-  "startBasis": "list",
-  "endBasis": "list",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "Gone to Amerikay"
+   "A.D.D.: Adolescent Demo Division"
   ],
   "writers": [
-   "Derek McCulloch"
+   "Douglas Rushkoff"
   ],
   "artists": [
-   "Colleen Doran"
+   "Goran Sudžuka"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel written by Derek McCulloch, drawn by Colleen Doran.",
-  "source": "https://dc.fandom.com/wiki/Gone_to_Amerikay"
+  "summary": "Graphic novel written by Douglas Rushkoff, drawn by Goran Sudžuka.",
+  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
-  "id": "shooters-2012",
-  "name": "Shooters",
+  "id": "vertigo-preview-sampler-2012",
+  "name": "Vertigo Preview Sampler",
   "tier": "minor",
-  "universe": "main",
-  "line": "novel",
+  "universe": "vertigo-books",
+  "line": "reprint",
   "start": "2012-04",
   "end": "2012-04",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
   "core": [
-   "Shooters"
+   "Vertigo Preview Sampler #1"
   ],
-  "writers": [
-   "Eric Trautmann",
-   "Brandon Jerwa"
-  ],
-  "artists": [
-   "Steve Lieber"
-  ],
+  "writers": [],
+  "artists": [],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel written by Eric Trautmann and Brandon Jerwa, drawn by Steve Lieber.",
-  "source": "https://dc.fandom.com/wiki/Shooters"
+  "summary": "Reprint or sampler.",
+  "source": "https://www.comics.org/"
  },
  {
   "id": "dominique-laveau-voodoo-child-2012",
@@ -9840,30 +10434,76 @@
   "source": "https://dc.fandom.com/wiki/New_Deadwardians_Vol_1"
  },
  {
-  "id": "get-jiro-2012",
-  "name": "Get Jiro!",
+  "id": "gone-to-amerikay-2012",
+  "name": "Gone to Amerikay",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2012-05",
+  "end": "2012-05",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Gone to Amerikay"
+  ],
+  "writers": [
+   "Derek McCulloch"
+  ],
+  "artists": [
+   "Colleen Doran"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Derek McCulloch, drawn by Colleen Doran.",
+  "source": "https://dc.fandom.com/wiki/Gone_to_Amerikay"
+ },
+ {
+  "id": "shooters-2012",
+  "name": "Shooters",
   "tier": "minor",
   "universe": "main",
   "line": "novel",
   "start": "2012-06",
   "end": "2012-06",
-  "startBasis": "list",
-  "endBasis": "list",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "Get Jiro!"
+   "Shooters"
   ],
   "writers": [
-   "Joel Rose",
-   "Anthony Bourdain"
+   "Eric Trautmann",
+   "Brandon Jerwa"
   ],
   "artists": [
-   "Langdon Foss"
+   "Steve Lieber"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel written by Joel Rose and Anthony Bourdain, drawn by Langdon Foss.",
-  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
+  "summary": "Graphic novel written by Eric Trautmann and Brandon Jerwa, drawn by Steve Lieber.",
+  "source": "https://dc.fandom.com/wiki/Shooters"
+ },
+ {
+  "id": "the-girl-with-the-dragon-tattoo-special-edition-2012",
+  "name": "The Girl with the Dragon Tattoo Special Edition",
+  "tier": "minor",
+  "universe": "main",
+  "line": "reprint",
+  "start": "2012-06",
+  "end": "2012-06",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "The Girl with the Dragon Tattoo Special Edition #1"
+  ],
+  "writers": [],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler.",
+  "source": "https://www.comics.org/"
  },
  {
   "id": "mystery-in-space-2012",
@@ -9922,29 +10562,30 @@
   "source": "https://dc.fandom.com/wiki/American_Vampire:_Lord_of_Nightmares_Vol_1"
  },
  {
-  "id": "right-state-2012",
-  "name": "Right State",
+  "id": "get-jiro-2012",
+  "name": "Get Jiro!",
   "tier": "minor",
   "universe": "main",
   "line": "novel",
   "start": "2012-08",
   "end": "2012-08",
-  "startBasis": "list",
-  "endBasis": "list",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "Right State"
+   "Get Jiro!"
   ],
   "writers": [
-   "Mat Johnson"
+   "Joel Rose",
+   "Anthony Bourdain"
   ],
   "artists": [
-   "Andrea Mutti"
+   "Langdon Foss"
   ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel written by Mat Johnson, drawn by Andrea Mutti.",
-  "source": "https://dc.fandom.com/wiki/Right_State"
+  "summary": "Graphic novel written by Joel Rose and Anthony Bourdain, drawn by Langdon Foss.",
+  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
   "id": "punk-rock-jesus-2012",
@@ -9972,15 +10613,40 @@
   "source": "https://dc.fandom.com/wiki/Punk_Rock_Jesus_Vol_1"
  },
  {
+  "id": "right-state-2012",
+  "name": "Right State",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2012-10",
+  "end": "2012-10",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Right State"
+  ],
+  "writers": [
+   "Mat Johnson"
+  ],
+  "artists": [
+   "Andrea Mutti"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Mat Johnson, drawn by Andrea Mutti.",
+  "source": "https://dc.fandom.com/wiki/Right_State"
+ },
+ {
   "id": "prince-of-cats-2012",
   "name": "Prince of Cats",
   "tier": "minor",
   "universe": "main",
   "line": "novel",
-  "start": "2012-09",
-  "end": "2012-09",
-  "startBasis": "list",
-  "endBasis": "list",
+  "start": "2012-11",
+  "end": "2012-11",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
    "Prince of Cats"
@@ -9995,58 +10661,6 @@
   "leadsInto": [],
   "summary": "Graphic novel by Ronald Wimberly.",
   "source": "https://dc.fandom.com/wiki/Prince_of_Cats"
- },
- {
-  "id": "fables-werewolves-of-the-heartland-2012",
-  "name": "Fables: Werewolves of the Heartland",
-  "tier": "minor",
-  "universe": "fables",
-  "line": "novel",
-  "start": "2012-11",
-  "end": "2012-11",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "Fables: Werewolves of the Heartland"
-  ],
-  "writers": [
-   "Bill Willingham"
-  ],
-  "artists": [
-   "Jim Fern",
-   "Craig Hamilton"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Bill Willingham, drawn by Jim Fern and Craig Hamilton.",
-  "source": "https://dc.fandom.com/wiki/Fables:_Werewolves_of_the_Heartland"
- },
- {
-  "id": "the-girl-with-the-dragon-tattoo-book-1-2012",
-  "name": "The Girl with the Dragon Tattoo, Book 1",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "2012-11",
-  "end": "2012-11",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "The Girl with the Dragon Tattoo, Book 1"
-  ],
-  "writers": [
-   "Denise Mina"
-  ],
-  "artists": [
-   "Leonardo Manco",
-   "Andrea Mutti"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Denise Mina, drawn by Leonardo Manco and Andrea Mutti.",
-  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
   "id": "ghosts-2012",
@@ -10080,6 +10694,58 @@
   "source": "https://dc.fandom.com/wiki/Ghosts_Vol_2"
  },
  {
+  "id": "fables-werewolves-of-the-heartland-2013",
+  "name": "Fables: Werewolves of the Heartland",
+  "tier": "minor",
+  "universe": "fables",
+  "line": "novel",
+  "start": "2013-01",
+  "end": "2013-01",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Fables: Werewolves of the Heartland"
+  ],
+  "writers": [
+   "Bill Willingham"
+  ],
+  "artists": [
+   "Jim Fern",
+   "Craig Hamilton"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Bill Willingham, drawn by Jim Fern and Craig Hamilton.",
+  "source": "https://dc.fandom.com/wiki/Fables:_Werewolves_of_the_Heartland"
+ },
+ {
+  "id": "the-girl-with-the-dragon-tattoo-book-1-2013",
+  "name": "The Girl with the Dragon Tattoo, Book 1",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2013-01",
+  "end": "2013-01",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "The Girl with the Dragon Tattoo, Book 1"
+  ],
+  "writers": [
+   "Denise Mina"
+  ],
+  "artists": [
+   "Leonardo Manco",
+   "Andrea Mutti"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Denise Mina, drawn by Leonardo Manco and Andrea Mutti.",
+  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
+ },
+ {
   "id": "django-unchained-2013",
   "name": "Django Unchained",
   "tier": "line",
@@ -10106,32 +10772,6 @@
   "leadsInto": [],
   "summary": "Limited series written by Quentin Tarantino and Reginald Hudlin, drawn by R.M. Guera, Denys Cowan and Jason Latour.",
   "source": "https://dc.fandom.com/wiki/Django_Unchained_Vol_1"
- },
- {
-  "id": "the-girl-with-the-dragon-tattoo-book-2-2013",
-  "name": "The Girl with the Dragon Tattoo, Book 2",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "2013-05",
-  "end": "2013-05",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "The Girl with the Dragon Tattoo, Book 2"
-  ],
-  "writers": [
-   "Denise Mina"
-  ],
-  "artists": [
-   "Leonardo Manco",
-   "Andrea Mutti"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Denise Mina, drawn by Leonardo Manco and Andrea Mutti.",
-  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
   "id": "time-warp-2013",
@@ -10188,6 +10828,32 @@
   "leadsInto": [],
   "summary": "Limited series written by Scott Snyder, drawn by Sean Murphy.",
   "source": "https://dc.fandom.com/wiki/The_Wake_Vol_1"
+ },
+ {
+  "id": "the-girl-with-the-dragon-tattoo-book-2-2013",
+  "name": "The Girl with the Dragon Tattoo, Book 2",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2013-07",
+  "end": "2013-07",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "The Girl with the Dragon Tattoo, Book 2"
+  ],
+  "writers": [
+   "Denise Mina"
+  ],
+  "artists": [
+   "Leonardo Manco",
+   "Andrea Mutti"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Denise Mina, drawn by Leonardo Manco and Andrea Mutti.",
+  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
   "id": "astro-city-2013",
@@ -10346,31 +11012,6 @@
   "source": "https://dc.fandom.com/wiki/Tom_Strong_and_the_Planet_of_Peril_Vol_1"
  },
  {
-  "id": "the-unwritten-tommy-taylor-and-the-ship-that-sank-twice-2013",
-  "name": "The Unwritten: Tommy Taylor and the Ship That Sank Twice",
-  "tier": "minor",
-  "universe": "unwritten",
-  "line": "novel",
-  "start": "2013-09",
-  "end": "2013-09",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "The Unwritten: Tommy Taylor and the Ship That Sank Twice"
-  ],
-  "writers": [
-   "Mike Carey"
-  ],
-  "artists": [
-   "Peter Gross"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Mike Carey, drawn by Peter Gross.",
-  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
- },
- {
   "id": "trillium-2013",
   "name": "Trillium",
   "tier": "line",
@@ -10440,32 +11081,40 @@
   "core": [
    "The Wake: Director's Cut #1"
   ],
-  "writers": [],
-  "artists": [],
+  "writers": [
+   "Scott Snyder"
+  ],
+  "artists": [
+   "Sean Murphy"
+  ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Reprint or sampler.",
+  "summary": "Reprint or sampler written by Scott Snyder, drawn by Sean Murphy.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
-  "id": "fairest-in-all-the-land-2013",
-  "name": "Fairest: In All the Land",
+  "id": "the-unwritten-tommy-taylor-and-the-ship-that-sank-twice-2013",
+  "name": "The Unwritten: Tommy Taylor and the Ship That Sank Twice",
   "tier": "minor",
-  "universe": "fables",
+  "universe": "unwritten",
   "line": "novel",
   "start": "2013-11",
   "end": "2013-11",
-  "startBasis": "list",
-  "endBasis": "list",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "Fairest: In All the Land"
+   "The Unwritten: Tommy Taylor and the Ship That Sank Twice"
   ],
-  "writers": [],
-  "artists": [],
+  "writers": [
+   "Mike Carey"
+  ],
+  "artists": [
+   "Peter Gross"
+  ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel.",
+  "summary": "Graphic novel written by Mike Carey, drawn by Peter Gross.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
@@ -10653,6 +11302,34 @@
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
+  "id": "fairest-in-all-the-land-2014",
+  "name": "Fairest: In All the Land",
+  "tier": "minor",
+  "universe": "fables",
+  "line": "novel",
+  "start": "2014-01",
+  "end": "2014-01",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Fairest: In All the Land"
+  ],
+  "writers": [
+   "Bill Willingham"
+  ],
+  "artists": [
+   "Mark Buckingham",
+   "Kevin Maguire",
+   "Karl Story",
+   "Karl Kerschl"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Bill Willingham, drawn by Mark Buckingham, Kevin Maguire, Karl Story and Karl Kerschl.",
+  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
+ },
+ {
   "id": "the-sandman-overture-special-edition-2014",
   "name": "The Sandman: Overture (Special Edition)",
   "tier": "minor",
@@ -10666,11 +11343,15 @@
   "core": [
    "The Sandman: Overture (Special Edition) #1-6"
   ],
-  "writers": [],
-  "artists": [],
+  "writers": [
+   "Neil Gaiman"
+  ],
+  "artists": [
+   "J. H. Williams III"
+  ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Reprint or sampler.",
+  "summary": "Reprint or sampler written by Neil Gaiman, drawn by J. H. Williams III.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
@@ -10879,15 +11560,46 @@
   "source": "https://dc.fandom.com/wiki/American_Vampire:_Second_Cycle_Vol_1"
  },
  {
+  "id": "vertigo-quarterly-cmyk-2014",
+  "name": "Vertigo Quarterly: CMYK",
+  "tier": "line",
+  "universe": "vertigo-books",
+  "line": "limited",
+  "start": "2014-06",
+  "end": "2015-03",
+  "startBasis": "list",
+  "endBasis": "list",
+  "format": "4 issues",
+  "core": [
+   "Vertigo Quarterly: CMYK #1-4"
+  ],
+  "writers": [
+   "Fábio Moon",
+   "Benjamin Read",
+   "Toril Orlesky",
+   "João M.P. Lemos"
+  ],
+  "artists": [
+   "Fábio Moon",
+   "John Paul Leon",
+   "Toril Orlesky",
+   "Emilio Utrera"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Limited series written by Fábio Moon, Benjamin Read, Toril Orlesky and João M.P. Lemos, drawn by Fábio Moon, John Paul Leon, Toril Orlesky and Emilio Utrera.",
+  "source": "https://dc.fandom.com/wiki/Vertigo_Quarterly:_CMYK_Vol_1"
+ },
+ {
   "id": "the-girl-who-played-with-fire-2014",
   "name": "The Girl Who Played with Fire",
   "tier": "minor",
   "universe": "main",
   "line": "novel",
-  "start": "2014-05",
-  "end": "2014-05",
-  "startBasis": "list",
-  "endBasis": "list",
+  "start": "2014-07",
+  "end": "2014-07",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
    "The Girl Who Played with Fire"
@@ -10904,27 +11616,6 @@
   "leadsInto": [],
   "summary": "Graphic novel written by Denise Mina, drawn by Andrea Mutti, Antonio Fuso and Leonardo Manco.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
- },
- {
-  "id": "vertigo-quarterly-cmyk-2014",
-  "name": "Vertigo Quarterly: CMYK",
-  "tier": "line",
-  "universe": "vertigo-books",
-  "line": "limited",
-  "start": "2014-06",
-  "end": "2015-03",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "4 issues",
-  "core": [
-   "Vertigo Quarterly: CMYK #1-4"
-  ],
-  "writers": [],
-  "artists": [],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Limited series.",
-  "source": "https://dc.fandom.com/wiki/Vertigo_Quarterly:_CMYK_Vol_1"
  },
  {
   "id": "bodies-2014",
@@ -11168,6 +11859,27 @@
   "source": "https://dc.fandom.com/wiki/Strange_Sports_Stories_Vol_2"
  },
  {
+  "id": "izombie-special-edition-2015",
+  "name": "iZombie Special Edition",
+  "tier": "minor",
+  "universe": "main",
+  "line": "reprint",
+  "start": "2015-05",
+  "end": "2015-05",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "iZombie Special Edition #1"
+  ],
+  "writers": [],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler.",
+  "source": "https://www.comics.org/"
+ },
+ {
   "id": "vertigo-quarterly-sfx-2015",
   "name": "Vertigo Quarterly: SFX",
   "tier": "line",
@@ -11229,32 +11941,6 @@
   "source": "https://dc.fandom.com/wiki/Mad_Max:_Fury_Road:_Nux_%26_Immortan_Joe_Vol_1"
  },
  {
-  "id": "the-girl-who-kicked-the-hornets-nest-2015",
-  "name": "The Girl Who Kicked the Hornet's Nest",
-  "tier": "minor",
-  "universe": "main",
-  "line": "novel",
-  "start": "2015-07",
-  "end": "2015-07",
-  "startBasis": "list",
-  "endBasis": "list",
-  "format": "Book",
-  "core": [
-   "The Girl Who Kicked the Hornet's Nest"
-  ],
-  "writers": [
-   "Denise Mina"
-  ],
-  "artists": [
-   "Andrea Mutti",
-   "Antonio Fuso"
-  ],
-  "characters": [],
-  "leadsInto": [],
-  "summary": "Graphic novel written by Denise Mina, drawn by Andrea Mutti and Antonio Fuso.",
-  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
- },
- {
   "id": "mad-max-fury-road-furiosa-2015",
   "name": "Mad Max: Fury Road: Furiosa",
   "tier": "minor",
@@ -11311,24 +11997,29 @@
   "source": "https://dc.fandom.com/wiki/Mad_Max:_Fury_Road_-_Mad_Max_Vol_1"
  },
  {
-  "id": "get-jiro-blood-and-sushi-2015",
-  "name": "Get Jiro!: Blood and Sushi",
+  "id": "the-girl-who-kicked-the-hornets-nest-2015",
+  "name": "The Girl Who Kicked the Hornet's Nest",
   "tier": "minor",
   "universe": "main",
   "line": "novel",
-  "start": "2015-10",
-  "end": "2015-10",
-  "startBasis": "list",
-  "endBasis": "list",
+  "start": "2015-09",
+  "end": "2015-09",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
-   "Get Jiro!: Blood and Sushi"
+   "The Girl Who Kicked the Hornet's Nest"
   ],
-  "writers": [],
-  "artists": [],
+  "writers": [
+   "Denise Mina"
+  ],
+  "artists": [
+   "Andrea Mutti",
+   "Antonio Fuso"
+  ],
   "characters": [],
   "leadsInto": [],
-  "summary": "Graphic novel.",
+  "summary": "Graphic novel written by Denise Mina, drawn by Andrea Mutti and Antonio Fuso.",
   "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
@@ -11459,6 +12150,33 @@
   "leadsInto": [],
   "summary": "Limited series written by Gilbert Hernandez, drawn by Darwyn Cooke.",
   "source": "https://dc.fandom.com/wiki/The_Twilight_Children_Vol_1"
+ },
+ {
+  "id": "get-jiro-blood-and-sushi-2015",
+  "name": "Get Jiro!: Blood and Sushi",
+  "tier": "minor",
+  "universe": "main",
+  "line": "novel",
+  "start": "2015-12",
+  "end": "2015-12",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "Book",
+  "core": [
+   "Get Jiro!: Blood and Sushi"
+  ],
+  "writers": [
+   "Joel Rose",
+   "Anthony Bourdain"
+  ],
+  "artists": [
+   "Dan Green",
+   "Alé Garza"
+  ],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Graphic novel written by Joel Rose and Anthony Bourdain, drawn by Dan Green and Alé Garza.",
+  "source": "https://en.wikipedia.org/wiki/List_of_Vertigo_Comics_publications"
  },
  {
   "id": "red-thorn-2016",
@@ -11671,6 +12389,48 @@
   "source": "https://dc.fandom.com/wiki/The_Sheriff_of_Babylon_Vol_1"
  },
  {
+  "id": "lucifer-special-edition-2016",
+  "name": "Lucifer Special Edition",
+  "tier": "minor",
+  "universe": "sandman",
+  "line": "reprint",
+  "start": "2016-03",
+  "end": "2016-03",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "Lucifer Special Edition #1"
+  ],
+  "writers": [],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler.",
+  "source": "https://www.comics.org/"
+ },
+ {
+  "id": "unfollow-1-and-2-special-edition-2016",
+  "name": "Unfollow #1 and 2 Special Edition",
+  "tier": "minor",
+  "universe": "main",
+  "line": "reprint",
+  "start": "2016-03",
+  "end": "2016-03",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "Unfollow #1 and 2 Special Edition"
+  ],
+  "writers": [],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler.",
+  "source": "https://www.comics.org/"
+ },
+ {
   "id": "the-dark-bloody-2016",
   "name": "The Dark & Bloody",
   "tier": "line",
@@ -11723,15 +12483,38 @@
   "source": "https://dc.fandom.com/wiki/Suiciders:_Kings_of_HELL.A._Vol_1"
  },
  {
+  "id": "preacher-1-amc-edition-2016",
+  "name": "Preacher 1 AMC Edition",
+  "tier": "minor",
+  "universe": "preacher",
+  "line": "reprint",
+  "start": "2016-07",
+  "end": "2016-07",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "Preacher 1 AMC Edition #1"
+  ],
+  "writers": [
+   "Garth Ennis"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Garth Ennis.",
+  "source": "https://www.comics.org/"
+ },
+ {
   "id": "dark-night-a-true-batman-story-2016",
   "name": "Dark Night: A True Batman Story",
   "tier": "minor",
   "universe": "heroes",
   "line": "novel",
-  "start": "2016-06",
-  "end": "2016-06",
-  "startBasis": "list",
-  "endBasis": "list",
+  "start": "2016-08",
+  "end": "2016-08",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
    "Dark Night: A True Batman Story"
@@ -12092,6 +12875,29 @@
   "source": "https://dc.fandom.com/wiki/Border_Town_Vol_1"
  },
  {
+  "id": "john-constantine-the-hellblazer-2018-halloween-comicfest-edition-2018",
+  "name": "John Constantine, the Hellblazer 2018 (Halloween Comicfest Edition)",
+  "tier": "minor",
+  "universe": "hellblazer",
+  "line": "reprint",
+  "start": "2018-11",
+  "end": "2018-11",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "John Constantine, the Hellblazer 2018 (Halloween Comicfest Edition) #1"
+  ],
+  "writers": [
+   "Neil Gaiman"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Neil Gaiman.",
+  "source": "https://www.comics.org/"
+ },
+ {
   "id": "books-of-magic-second-series-2018",
   "name": "Books of Magic (second series)",
   "tier": "company",
@@ -12248,15 +13054,38 @@
   "source": "https://dc.fandom.com/wiki/High_Level_Vol_1"
  },
  {
+  "id": "sandman-1-30th-anniversary-special-edition-2019",
+  "name": "Sandman 1 (30th Anniversary Special Edition)",
+  "tier": "minor",
+  "universe": "sandman",
+  "line": "reprint",
+  "start": "2019-05",
+  "end": "2019-05",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "Sandman 1 (30th Anniversary Special Edition) #1"
+  ],
+  "writers": [
+   "Neil Gaiman"
+  ],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler written by Neil Gaiman.",
+  "source": "https://www.comics.org/"
+ },
+ {
   "id": "six-days-the-incredible-story-of-d-days-lost-chapter-2019",
   "name": "Six Days: The Incredible Story of D-Day's Lost Chapter",
   "tier": "minor",
   "universe": "war",
   "line": "novel",
-  "start": "2019-05",
-  "end": "2019-05",
-  "startBasis": "list",
-  "endBasis": "list",
+  "start": "2019-07",
+  "end": "2019-07",
+  "startBasis": "listed",
+  "endBasis": "listed",
   "format": "Book",
   "core": [
    "Six Days: The Incredible Story of D-Day's Lost Chapter"
@@ -12299,6 +13128,48 @@
   "summary": "Limited series written by James Tynion IV, drawn by Álvaro Martínez Bueno.",
   "source": "https://dc.fandom.com/wiki/The_Nice_House_by_the_Sea_Vol_1",
   "note": "Began under DC Black Label, which published #1-3."
+ },
+ {
+  "id": "dc-w-i-p-american-vampire-1-2025",
+  "name": "DC W.I.P. American Vampire 1",
+  "tier": "minor",
+  "universe": "vampire",
+  "line": "reprint",
+  "start": "2025-12",
+  "end": "2025-12",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "DC W.I.P. American Vampire 1 #1"
+  ],
+  "writers": [],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler.",
+  "source": "https://www.comics.org/"
+ },
+ {
+  "id": "vertigo-2026-preview-special-edition-2026",
+  "name": "Vertigo 2026 Preview Special Edition",
+  "tier": "minor",
+  "universe": "relaunch",
+  "line": "reprint",
+  "start": "2026-03",
+  "end": "2026-03",
+  "startBasis": "listed",
+  "endBasis": "listed",
+  "format": "1 issue",
+  "core": [
+   "Vertigo 2026 Preview Special Edition #1"
+  ],
+  "writers": [],
+  "artists": [],
+  "characters": [],
+  "leadsInto": [],
+  "summary": "Reprint or sampler.",
+  "source": "https://www.comics.org/"
  },
  {
   "id": "bleeding-hearts-2026",
