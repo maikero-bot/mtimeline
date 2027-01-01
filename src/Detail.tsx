@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import rawCovers from './covers.json'
 import { Dial } from './Dial'
 import { hasReader, openInReader, wanted } from './reader'
-import { byId, dateLabel, dateNote, events as all, LANES, laneOf, TIER_ONE, UNIVERSES } from './timeline'
+import { byId, dateLabel, dateNote, events as all, LANES, laneOf, STATUS, statusNote, statusOf, TIER_ONE, UNIVERSES } from './timeline'
 import type { MarvelEvent } from './types'
 
 /** Found by scripts/covers.mjs. Comic Vine asks for a link back wherever its data is used. */
@@ -26,9 +26,10 @@ export function Detail({ event: e, events, onSelect, onClose }: Props) {
   const next = i >= 0 ? events[i + 1] : undefined
   const from = all.filter((o) => o.leadsInto.includes(e.id))
   const note = dateNote(e)
+  const status = statusOf(e)
   const cover = covers[e.id]
   const facts = ([['Writers', e.writers], ['Artists', e.artists]] as [string, string[]][]).filter(([, v]) => v.length)
-  const place = e.universe !== 'main' ? UNIVERSES[e.universe] : e.tier === 'company' ? '' : LANES[laneOf(e)]
+  const place = e.universe !== 'main' ? UNIVERSES[e.universe] : laneOf(e) === 'company' ? '' : LANES[laneOf(e)]
 
   return (
     <aside ref={panel} className="detail" aria-label={`About ${e.name}`}>
@@ -38,6 +39,7 @@ export function Detail({ event: e, events, onSelect, onClose }: Props) {
         </button>
         <h2>{hasReader() ? <button type="button" className="open" onClick={() => openInReader(wanted(e))}>{e.name}</button> : e.name}</h2>
         <p>{dateLabel(e)}</p>
+        {status && <p className="status"><b className="tag">{STATUS[status]}</b> {statusNote(e)}</p>}
         <Dial event={e} />
         <p className="key">The red arc is when it ran, with January at the top.</p>
       </div>
@@ -62,7 +64,7 @@ export function Detail({ event: e, events, onSelect, onClose }: Props) {
         </div>
       )}
       {note && <p className="note">{note}</p>}
-      <p className="mt-3"><a href={e.source}>Source on Wikipedia</a></p>
+      <p className="mt-3"><a href={e.source}>Source{/wikipedia\.org/.test(e.source) ? ' on Wikipedia' : ` on ${new URL(e.source).hostname.replace(/^www\./, '')}`}</a></p>
       <nav className="mt-4 flex gap-2" aria-label="Other events">
         <button type="button" className="btn flex-1" disabled={!prev} onClick={() => prev && onSelect(prev.id)}>Previous</button>
         <button type="button" className="btn flex-1" disabled={!next} onClick={() => next && onSelect(next.id)}>Next</button>

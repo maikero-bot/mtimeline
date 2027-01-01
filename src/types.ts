@@ -21,6 +21,8 @@ export interface MarvelEvent {
   end: string
   startBasis: DateBasis
   endBasis: DateBasis
+  /** Days the first and the last main issue go on sale, once known. They decide if an event is announced or in progress. */
+  onSale?: [first: string, last?: string]
   format: string
   core: string[]
   writers: string[]

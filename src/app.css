@@ -112,6 +112,12 @@ option, optgroup { background: var(--paper); color: var(--ink); }
 .event[aria-pressed='true'] { z-index: 1; color: var(--red); }
 .event[aria-pressed='true'] span { background: var(--red); color: var(--paper); }
 .event.dim { opacity: 0.18; }
+/* Events that are announced or still running. Keep the font in step with TAG_FONT in Across.tsx. */
+.tag { flex: none; display: inline-block; padding: 0 5px; font: 600 11px/15px Jost, Futura, sans-serif; letter-spacing: 0; text-transform: none; white-space: nowrap; color: var(--red); background: var(--paper); border: 1px solid currentColor; }
+.event .tag { position: relative; }
+.plate .tag { background: none; font-size: 14px; line-height: 20px; }
+.stop .tag { margin-right: 10px; font-size: 13px; line-height: 18px; vertical-align: 1px; }
+.plate .status { font-size: 15px; }
 .plus { position: absolute; display: grid; place-items: center; width: 24px; height: 24px; margin-top: -1px; color: var(--soft); cursor: pointer; }
 .plus:hover, .plus[aria-expanded='true'] { color: var(--red); }
 .plus.dim { opacity: 0.18; }

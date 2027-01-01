@@ -2,7 +2,7 @@ import { Fragment, type KeyboardEvent, type PointerEvent, useEffect, useImperati
 import { flushSync } from 'react-dom'
 import { Issues } from './Issues'
 import { Mark } from './Mark'
-import { byId, dateLabel, endOf, LANES, laneIds, laneOf, monthName, moveLane, pack, share, startOf, tile, type Lane } from './timeline'
+import { byId, dateLabel, events as all, endOf, LANES, laneIds, laneOf, monthName, moveLane, pack, share, startOf, STATUS, statusOf, tile, type Lane } from './timeline'
 import type { MarvelEvent } from './types'
 
 export interface TimelineHandle {
@@ -15,7 +15,8 @@ export interface TimelineHandle {
 const now = new Date()
 const today = now.getFullYear() * 12 + now.getMonth() + now.getDate() / 31
 const FIRST = 1982 * 12
-const LAST = Math.ceil(today) + 8
+/** Leaves room after the newest events for their names. */
+const LAST = Math.max(Math.ceil(today) + 8, ...all.map((e) => Math.max(endOf(e) + 2, startOf(e) + 14)))
 const SPAN = LAST - FIRST
 const MIN = 7
 const MAX = 60
@@ -35,6 +36,7 @@ const PLUS = 24
 const TRAY = 940
 /** Same as .event in app.css, to measure labels before they are drawn. */
 const FONTS = { company: '600 15px Jost, Futura, sans-serif', line: '500 15px Jost, Futura, sans-serif', minor: '400 15px Jost, Futura, sans-serif' }
+const TAG_FONT = '600 11px Jost, Futura, sans-serif'
 /** Half the circle that marks an event's first month. */
 const R = 8
 const smooth = (): ScrollBehavior => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')
@@ -246,7 +248,11 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
     return new Map(events.map((e) => {
       ctx.font = FONTS[e.tier]
       const big = e.tier === 'company'
-      return [e.id, Math.ceil(ctx.measureText(big ? e.name.toUpperCase() : e.name).width + (big ? e.name.length * 1.2 : 0)) + 2 * R + 14 + PLUS]
+      const name = ctx.measureText(big ? e.name.toUpperCase() : e.name).width + (big ? e.name.length * 1.2 : 0)
+      const status = statusOf(e)
+      ctx.font = TAG_FONT
+      const tag = status ? ctx.measureText(STATUS[status]).width + 18 : 0
+      return [e.id, Math.ceil(name + tag) + 2 * R + 14 + PLUS]
     }))
   }, [events, fontTick])
 
@@ -452,14 +458,15 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
                     data-id={e.id}
                     className={`event ${e.tier}${hits.has(e.id) ? '' : ' dim'}`}
                     aria-pressed={selected === e.id}
-                    title={`${e.name}, ${dateLabel(e)}`}
-                    aria-label={`${e.name}, ${dateLabel(e)}`}
+                    title={`${e.name}, ${dateLabel(e)}${statusOf(e) ? `, ${STATUS[statusOf(e)!].toLowerCase()}` : ''}`}
+                    aria-label={`${e.name}, ${dateLabel(e)}${statusOf(e) ? `, ${STATUS[statusOf(e)!].toLowerCase()}` : ''}`}
                     style={{ left: x + shift - R, top: topIn(l, e.id), width: w - PLUS }}
                     onClick={() => onSelect(e.id)}
                   >
-                    <i className={e.startBasis === 'year' ? 'loose' : ''} style={{ left: R - 1 - shift, width: bar }} />
+                    <i className={e.startBasis === 'year' || statusOf(e) === 'announced' ? 'loose' : ''} style={{ left: R - 1 - shift, width: bar }} />
                     <b />
                     <span>{e.name}</span>
+                    {statusOf(e) && <em className="tag">{STATUS[statusOf(e)!]}</em>}
                   </button>
                   <button
                     type="button"

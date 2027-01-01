@@ -48,6 +48,25 @@ export const startOf = (e: MarvelEvent) => toMonth(e.start)
 export const endOf = (e: MarvelEvent) => toMonth(e.end) + 1
 export const yearOf = (e: MarvelEvent) => Number(e.start.slice(0, 4))
 
+export type Status = 'announced' | 'running'
+export const STATUS: Record<Status, string> = { announced: 'Announced', running: 'In progress' }
+const isoDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+/** The month, two before the cover month, in which an issue usually goes on sale. */
+const saleMonth = (ym: string) => `${Math.floor((toMonth(ym) - 2) / 12)}-${String(((toMonth(ym) - 2) % 12) + 1).padStart(2, '0')}`
+/** Whether an event is still to come or still running on a day. Nothing for one that is over. */
+export function statusOf(e: MarvelEvent, day = isoDay(new Date())): Status | undefined {
+  const first = e.onSale?.[0] ?? `${saleMonth(e.start)}-01`
+  const last = e.onSale?.[1] ?? `${saleMonth(e.end)}-31`
+  return day < first ? 'announced' : day <= last ? 'running' : undefined
+}
+export function statusNote(e: MarvelEvent, day?: string): string {
+  const status = statusOf(e, day)
+  if (!status) return ''
+  const full = (d: string) => `${monthName(+d.slice(5, 7) - 1)} ${+d.slice(8)}, ${d.slice(0, 4)}`
+  const when = status === 'announced' ? e.onSale && `The first issue goes on sale ${full(e.onSale[0])}.` : e.onSale?.[1] && `The last main issue goes on sale ${full(e.onSale[1])}.`
+  return [when, 'Dates and issues may still change.'].filter(Boolean).join(' ')
+}
+
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 export const monthName = (m: number) => MONTHS[((m % 12) + 12) % 12]
 
@@ -70,6 +89,7 @@ export function dateNote(e: MarvelEvent): string {
   }
   if (e.startBasis === 'list') parts.push("These months are as Wikipedia's list gives them. It doesn't say whether they are cover dates, so they may be about two months off.")
   if (e.startBasis === 'estimate') parts.push('These months are an estimate. The source gives only part of the dates.')
+  else if (e.endBasis === 'estimate') parts.push('The last month is an estimate, because no end date has been given.')
   return parts.filter(Boolean).join(' ')
 }
 

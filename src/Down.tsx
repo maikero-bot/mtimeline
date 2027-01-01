@@ -2,7 +2,7 @@ import { useImperativeHandle, useRef, useState, type Ref } from 'react'
 import type { TimelineHandle } from './Across'
 import { Issues } from './Issues'
 import { Mark } from './Mark'
-import { dateLabel, LANES, laneOf, UNIVERSES, yearOf } from './timeline'
+import { dateLabel, LANES, laneOf, STATUS, statusOf, UNIVERSES, yearOf } from './timeline'
 import type { MarvelEvent } from './types'
 
 interface Props {
@@ -36,6 +36,7 @@ export function Down({ ref, events, selected, onSelect }: Props) {
                 <button type="button" data-id={e.id} className={`stop ${e.tier}`} aria-pressed={selected === e.id} onClick={() => onSelect(e.id)}>
                   <Mark lane={laneOf(e)} size={e.tier === 'company' ? 38 : 28} />
                   <strong>{e.name}</strong>
+                  {statusOf(e) && <b className="tag">{STATUS[statusOf(e)!]}</b>}
                   <span>{dateLabel(e)}</span>
                   <span>{e.universe === 'main' ? LANES[laneOf(e)] : UNIVERSES[e.universe]}</span>
                 </button>
