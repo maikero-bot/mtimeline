@@ -130,6 +130,32 @@ export function moveLane(order: Lane[], id: Lane, shown: Lane[], to: number): La
   return [...rest.slice(0, at), id, ...rest.slice(at)]
 }
 
+export interface Tile { id: Lane; top: number; height: number }
+
+/**
+ * Stacks lanes from the top. While one is dragged to `y`, the lane above stretches or shrinks to meet
+ * its top edge and the lane below meets its bottom edge, so no gap ever opens between them.
+ * `to` is the dragged lane's place among the others. It passes a lane once it covers half of it.
+ */
+export function tile(lanes: { id: Lane; height: number }[], dragged?: { id: Lane; y: number }): { tiles: Tile[]; total: number; to: number } {
+  const total = lanes.reduce((n, l) => n + l.height, 0)
+  const own = dragged && lanes.find((l) => l.id === dragged.id)
+  let top = 0
+  const tiles = lanes.filter((l) => l !== own).map((l) => ({ ...l, top: (top += l.height) - l.height }))
+  if (!own || !dragged) return { tiles, total, to: -1 }
+  const y = Math.min(total - own.height, Math.max(0, dragged.y))
+  const to = tiles.filter((t) => y > t.top + t.height / 2).length
+  const off = y - (tiles[to]?.top ?? total - own.height)
+  for (const t of tiles.slice(to)) t.top += own.height
+  if (to > 0) tiles[to - 1].height += off
+  if (to < tiles.length) {
+    tiles[to].top += off
+    tiles[to].height -= off
+  }
+  tiles.splice(to, 0, { id: own.id, height: own.height, top: y })
+  return { tiles, total, to }
+}
+
 export interface Box { id: string; x0: number; x1: number }
 
 /** Puts each box in the first row with room for it. Boxes must come sorted by x0. */

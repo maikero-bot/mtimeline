@@ -1,7 +1,8 @@
 import { Fragment, type KeyboardEvent, type PointerEvent, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref } from 'react'
+import { flushSync } from 'react-dom'
 import { Issues } from './Issues'
 import { Mark } from './Mark'
-import { dateLabel, endOf, LANES, laneIds, laneOf, monthName, moveLane, pack, share, startOf, type Lane } from './timeline'
+import { byId, dateLabel, endOf, LANES, laneIds, laneOf, monthName, moveLane, pack, share, startOf, tile, type Lane } from './timeline'
 import type { MarvelEvent } from './types'
 
 export interface TimelineHandle {
@@ -27,6 +28,8 @@ const titleH = (id: Lane, slim: boolean) => (!slim && LANES[id].length > 18 ? 42
 /** Least height of an event's row, and the margins and rule around a lane's rows. */
 const ROW = 29
 const PAD = 13
+/** How long lanes take to glide into place. Same as in app.css. */
+const GLIDE = 600
 /** Room after each name for the button that shows its issues. */
 const PLUS = 24
 const TRAY = 940
@@ -37,14 +40,20 @@ const R = 8
 const smooth = (): ScrollBehavior => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')
 
 const KEY = 'timeline-lanes'
-interface Saved { order: Lane[]; folded: Lane[]; slim: boolean }
+interface Saved {
+  order: Lane[]
+  folded: Lane[]
+  slim: boolean
+  /** Where each collapsed lane was, so that it can go back there. */
+  home: Partial<Record<Lane, number>>
+}
 function load(): Saved {
   try {
     const s = JSON.parse(localStorage.getItem(KEY) ?? '{}')
     const known: Lane[] = Array.isArray(s.order) ? laneIds.filter((l) => s.order.includes(l)).sort((a, b) => s.order.indexOf(a) - s.order.indexOf(b)) : []
-    return { order: [...known, ...laneIds.filter((l) => !known.includes(l))], folded: laneIds.filter((l) => s.folded?.includes(l)), slim: s.slim === true }
+    return { order: [...known, ...laneIds.filter((l) => !known.includes(l))], folded: laneIds.filter((l) => s.folded?.includes(l)), slim: s.slim === true, home: typeof s.home === 'object' && s.home ? s.home : {} }
   } catch {
-    return { order: laneIds, folded: [], slim: false }
+    return { order: laneIds, folded: [], slim: false, home: {} }
   }
 }
 
@@ -71,7 +80,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
   const tray = useRef<HTMLDivElement>(null)
   // The month to hold still, and where on screen, while the zoom changes.
   const anchor = useRef<{ month: number; at: number } | null>(null)
-  const [{ order, folded, slim }, setSide] = useState(load)
+  const [{ order, folded, slim, home }, setSide] = useState(load)
   const SIDE = slim ? SLIM : WIDE
   const sideRef = useRef(SIDE)
   sideRef.current = SIDE
@@ -106,7 +115,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
 
   useEffect(() => {
     try {
-      localStorage.setItem(KEY, JSON.stringify({ order, folded, slim }))
+      localStorage.setItem(KEY, JSON.stringify({ order, folded, slim, home }))
     } catch {
       // Storage can be turned off. The lanes still fold, they just aren't remembered.
     }
@@ -122,19 +131,56 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
     const lane = laneOf(e)
     if (foldedRef.current.includes(lane)) {
       waiting.current = e
-      setSide((s) => ({ ...s, folded: s.folded.filter((l) => l !== lane) }))
+      fold(lane)
       return
     }
     const node = el.querySelector<HTMLElement>(`[data-id="${e.id}"]`)
-    if (!node) return
+    const y = spot.current(e)
+    if (!node || y === undefined) return
     const v = el.getBoundingClientRect()
     const r = node.getBoundingClientRect()
     const go: ScrollToOptions = { behavior: smooth() }
     if (r.left < v.left + sideRef.current + 10 || r.right > v.right - 30) go.left = el.scrollLeft + r.left - v.left - v.width / 3
-    if (r.top < v.top + AXIS + 4 || r.bottom > v.bottom - 20) go.top = el.scrollTop + r.top - v.top - v.height / 2
+    if (y < el.scrollTop + AXIS + 4 || y + ROW > el.scrollTop + v.height - 20) go.top = y - v.height / 2
     if (go.left !== undefined || go.top !== undefined) el.scrollTo(go)
   }
-  const fold = (id: Lane) => setSide((s) => ({ ...s, folded: s.folded.includes(id) ? s.folded.filter((l) => l !== id) : [...s.folded, id] }))
+  /** A collapsed lane goes to the end of the list. An opened one goes back to where it was. */
+  const fold = (id: Lane) => {
+    lift(id)
+    setSide((s) => {
+      const rest = s.order.filter((l) => l !== id)
+      if (!s.folded.includes(id)) return { ...s, order: [...rest, id], folded: [...s.folded, id], home: { ...s.home, [id]: s.order.indexOf(id) } }
+      const folded = s.folded.filter((l) => l !== id)
+      const open = rest.filter((l) => !folded.includes(l)).length
+      const at = Math.min(s.home[id] ?? open, open)
+      return { ...s, order: [...rest.slice(0, at), id, ...rest.slice(at)], folded }
+    })
+  }
+  // The lane that is gliding passes over the others.
+  const [lifted, setLifted] = useState<Lane | null>(null)
+  const lift = (id: Lane) => setLifted(id)
+  useEffect(() => {
+    if (!lifted) return
+    const t = setTimeout(() => setLifted(null), GLIDE)
+    return () => clearTimeout(t)
+  }, [lifted, order])
+  // Lanes are placed by their top edge, and their order in the page follows once they have arrived.
+  // Moving them in the page at once would cut the glide short.
+  const [settled, setSettled] = useState(order)
+  useEffect(() => {
+    const t = setTimeout(() => {
+      const had = document.activeElement as HTMLElement | null
+      flushSync(() => setSettled(order))
+      if (had?.isConnected && had !== document.activeElement) had.focus({ preventScroll: true })
+    }, GLIDE + 40)
+    return () => clearTimeout(t)
+  }, [order])
+  // No gliding while the page first takes its size.
+  const [live, setLive] = useState(false)
+  useEffect(() => {
+    const t = setTimeout(() => setLive(true), 300)
+    return () => clearTimeout(t)
+  }, [])
 
   useEffect(() => {
     const el = box.current!
@@ -175,10 +221,15 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
     const el = box.current!
     const v = el.getBoundingClientRect()
     const r = t.getBoundingClientRect()
+    const e = byId.get(opened!)
+    const y = e && spot.current(e)
+    if (y === undefined) return
     const left = v.left + sideRef.current + 16
     const go: ScrollToOptions = { behavior: smooth() }
     if (r.left < left || r.right > v.right - 16) go.left = el.scrollLeft + r.left - left
-    if (r.bottom > v.bottom - 20 || r.top < v.top + AXIS + 40) go.top = el.scrollTop + Math.min(r.bottom - v.bottom + 30, r.top - v.top - AXIS - 50)
+    const above = y - AXIS - 8
+    const below = y + ROW + t.offsetHeight + 30 - v.height
+    if (el.scrollTop > above || el.scrollTop < below) go.top = Math.min(above, below)
     if (go.left !== undefined || go.top !== undefined) el.scrollTo(go)
   }, [opened, trayH])
 
@@ -238,20 +289,40 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
   }, [events, hits])
   const most = Math.max(1, ...busy)
 
-  // Dragging a title moves its lane. `to` is its new place among the other lanes.
-  const [moving, setMoving] = useState<{ id: Lane; dy: number; to: number } | null>(null)
-  const held = useRef<{ id: Lane; x: number; y: number; at: number; top: number; going: boolean } | null>(null)
+  // Dragging a title moves its lane, and `y` is where its top edge is now.
+  const [moving, setMoving] = useState<{ id: Lane; y: number } | null>(null)
+  const held = useRef<{ id: Lane; y: number; at: number; top: number; from: number; going: boolean } | null>(null)
   const names = lanes.map((l) => l.id)
+  const openLane = opened ? lanes.find((l) => !folded.includes(l.id) && l.items.some((i) => i.e.id === opened))?.id : undefined
+  const sized = lanes.map((l) => {
+    const i = spread.indexOf(l)
+    return { id: l.id, height: i < 0 ? titleH(l.id, slim) : heights[i] + (l.id === openLane ? trayH : 0) }
+  })
+  const { tiles, total, to } = tile(sized, moving ?? undefined)
+  const tileOf = new Map(tiles.map((t) => [t.id, t]))
+  /** How far down its lane an event sits. */
+  const topIn = (l: (typeof lanes)[number], id: string) => {
+    const row = rowOf.get(l.id) ?? ROW
+    const r = l.rows.get(id)!
+    return r * row + (row - ROW) / 2 + (l.id === openLane && r > l.rows.get(opened!)! ? trayH : 0)
+  }
+  /** Where an event will be, from the top of the timeline, once everything has stopped moving. */
+  const spot = useRef<(e: MarvelEvent) => number | undefined>(() => undefined)
+  spot.current = (e) => {
+    const l = lanes.find((l) => l.id === laneOf(e))
+    return l && l.rows.has(e.id) ? AXIS + tileOf.get(l.id)!.top + 6 + topIn(l, e.id) : undefined
+  }
+  const tall = useRef(total)
+  const shrinks = total < tall.current
+  useEffect(() => void (tall.current = total))
   const place = () => {
     const h = held.current!
-    const el = box.current!
-    const mids = [...el.querySelectorAll<HTMLElement>('.lane')].filter((n) => n.dataset.lane !== h.id).map((n) => n.getBoundingClientRect()).map((r) => r.top + r.height / 2)
-    setMoving({ id: h.id, dy: h.at - h.y + el.scrollTop - h.top, to: mids.filter((m) => m < h.at).length })
+    setMoving({ id: h.id, y: h.from + h.at - h.y + box.current!.scrollTop - h.top })
   }
   const grab = (ev: PointerEvent<HTMLElement>, id: Lane) => {
     // On a touch screen only the symbol moves the lane, so the rest of the bar still scrolls.
     if (ev.button || (ev.pointerType !== 'mouse' && !(ev.target as Element).closest('.mark'))) return
-    held.current = { id, x: ev.clientX, y: ev.clientY, at: ev.clientY, top: box.current!.scrollTop, going: false }
+    held.current = { id, y: ev.clientY, at: ev.clientY, top: box.current!.scrollTop, from: tileOf.get(id)!.top, going: false }
   }
   const pull = (ev: PointerEvent<HTMLElement>) => {
     const h = held.current
@@ -267,7 +338,8 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
   }
   const letGo = (keep: boolean) => {
     const h = held.current
-    if (h?.going && keep && moving) setSide((s) => ({ ...s, order: moveLane(s.order, h.id, names, moving.to) }))
+    if (h?.going) lift(h.id)
+    if (h?.going && keep && moving) setSide((s) => ({ ...s, order: moveLane(s.order, h.id, names, to) }))
     setMoving(null)
     // The click that ends a drag comes after this, and must not collapse the lane.
     setTimeout(() => (held.current = null))
@@ -277,6 +349,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
     const to = names.indexOf(id) + (step ?? 0)
     if (!step) return
     ev.preventDefault()
+    if (to >= 0 && to < names.length) lift(id)
     if (to >= 0 && to < names.length) setSide((s) => ({ ...s, order: moveLane(s.order, id, names, to) }))
   }
   const isMoving = moving !== null
@@ -293,9 +366,6 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
     }, 16)
     return () => clearInterval(t)
   }, [isMoving])
-  const rest = moving ? names.filter((n) => n !== moving.id) : []
-  const stays = moving && moving.to === names.indexOf(moving.id)
-
   const drag = useRef<{ x: number; y: number; left: number; top: number; moved: boolean } | null>(null)
   const jump = (clientX: number) => {
     const r = map.current!.getBoundingClientRect()
@@ -346,21 +416,23 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
             {ticks.filter((t) => t.year).map((t) => <i key={t.m} style={{ left: (t.m - FIRST) * ppm + SIDE }} />)}
             <i className="today" style={{ left: (today - FIRST) * ppm + SIDE }} />
           </div>
-          {lanes.map((l) => {
+          <div className={`lanes${live ? ' live' : ''}${moving ? ' sorting' : ''}${shrinks ? ' shrinks' : ''}`} style={{ height: total }}>
+            <div className="bar" style={{ width: SIDE }} />
+          {settled.map((id) => lanes.find((l) => l.id === id)).filter((l) => l !== undefined).map((l) => {
             const shut = folded.includes(l.id)
             const at = opened && !shut ? l.items.find((i) => i.e.id === opened) : undefined
-            const under = at ? l.rows.get(at.e.id)! : Infinity
             const row = rowOf.get(l.id) ?? ROW
-            const topOf = (id: string) => l.rows.get(id)! * row + (row - ROW) / 2 + (l.rows.get(id)! > under ? trayH : 0)
+            const { top, height } = tileOf.get(l.id)!
             return (
             <section
               key={l.id}
               data-lane={l.id}
-              className={`lane${shut ? ' shut' : ''}${moving?.id === l.id ? ' moving' : ''}${moving && !stays && rest[moving.to] === l.id ? ' before' : ''}${moving && !stays && moving.to === rest.length && rest[rest.length - 1] === l.id ? ' after' : ''}`}
+              className={`lane${shut ? ' shut' : ''}${moving?.id === l.id ? ' moving' : ''}${lifted === l.id ? ' lifted' : ''}`}
+              style={{ top, height }}
               aria-label={LANES[l.id]}
             >
               <h2
-                style={{ width: SIDE, transform: moving?.id === l.id ? `translateY(${moving.dy}px)` : undefined }}
+                style={{ width: SIDE }}
                 onPointerDown={(ev) => grab(ev, l.id)}
                 onPointerMove={pull}
                 onPointerUp={() => letGo(true)}
@@ -372,7 +444,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
                   {!slim && <svg width="11" height="11" viewBox="0 0 11 11" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={shut ? 'M0 5.5h11M5.5 0v11' : 'M0 5.5h11'} /></svg>}
                 </button>
               </h2>
-              {shut ? <div style={{ width: SPAN * ppm, height: titleH(l.id, slim) - PAD }} /> : <div className="relative" style={{ width: SPAN * ppm, height: l.count * row + (at ? trayH : 0) }}>
+              <div className="rows" inert={shut} style={{ width: SPAN * ppm, height: l.count * row + (at ? trayH : 0) }}>
                 {l.items.map(({ e, x, bar, w, shift }) => (
                   <Fragment key={e.id}>
                   <button
@@ -382,7 +454,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
                     aria-pressed={selected === e.id}
                     title={`${e.name}, ${dateLabel(e)}`}
                     aria-label={`${e.name}, ${dateLabel(e)}`}
-                    style={{ left: x + shift - R, top: topOf(e.id), width: w - PLUS }}
+                    style={{ left: x + shift - R, top: topIn(l, e.id), width: w - PLUS }}
                     onClick={() => onSelect(e.id)}
                   >
                     <i className={e.startBasis === 'year' ? 'loose' : ''} style={{ left: R - 1 - shift, width: bar }} />
@@ -395,22 +467,23 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
                     aria-expanded={at?.e === e}
                     aria-label={`Issues of ${e.name}`}
                     title={at?.e === e ? 'Hide issues' : 'Show issues'}
-                    style={{ left: x + shift - R + w - PLUS, top: topOf(e.id) }}
+                    style={{ left: x + shift - R + w - PLUS, top: topIn(l, e.id) }}
                     onClick={() => setOpened(at?.e === e ? null : e.id)}
                   >
                     <svg width="9" height="9" viewBox="0 0 9 9" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={at?.e === e ? 'M0 4.5h9' : 'M0 4.5h9M4.5 0v9'} /></svg>
                   </button>
                   {at?.e === e && (
-                    <div ref={tray} className="tray" tabIndex={0} role="region" aria-label={`Issues of ${e.name}`} style={{ left: Math.max(0, Math.min(x, SPAN * ppm - trayW - 8)), top: topOf(e.id) + ROW, width: trayW }}>
+                    <div ref={tray} className="tray" tabIndex={0} role="region" aria-label={`Issues of ${e.name}`} style={{ left: Math.max(0, Math.min(x, SPAN * ppm - trayW - 8)), top: topIn(l, e.id) + ROW, width: trayW }}>
                       <Issues event={e} />
                     </div>
                   )}
                   </Fragment>
                 ))}
-              </div>}
+              </div>
             </section>
             )
           })}
+          </div>
         </div>
       </div>
       <div

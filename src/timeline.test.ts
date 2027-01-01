@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { byId, dateLabel, endOf, events, laneIds, laneOf, matches, moveLane, pack, share, shown, startOf } from './timeline'
+import { byId, dateLabel, endOf, events, laneIds, laneOf, matches, moveLane, pack, share, shown, startOf, tile } from './timeline'
 
 test('every event is complete and in order', () => {
   expect(byId.size).toBe(events.length)
@@ -59,4 +59,20 @@ test('a lane moves among the lanes on show', () => {
   expect(moveLane(all, all[0], all, all.length - 1).at(-1)).toBe(all[0])
   // With some lanes filtered out, it lands next to one that is on show.
   expect(moveLane(all, all[0], [all[0], all[4]], 1).slice(0, 5)).toEqual([all[1], all[2], all[3], all[4], all[0]])
+})
+
+test('tiles around a dragged lane never leave a gap', () => {
+  const lanes = [{ id: laneIds[0], height: 100 }, { id: laneIds[1], height: 60 }, { id: laneIds[2], height: 200 }, { id: laneIds[3], height: 27 }]
+  expect(tile(lanes).tiles.map((t) => t.top)).toEqual([0, 100, 160, 360])
+  for (const { id } of lanes) for (let y = -50; y < 450; y += 7) {
+    const { tiles, total, to } = tile(lanes, { id, y })
+    expect(tiles[to].id).toBe(id)
+    tiles.forEach((t, i) => {
+      expect(t.height).toBeGreaterThanOrEqual(0)
+      if (i) expect(t.top).toBeCloseTo(tiles[i - 1].top + tiles[i - 1].height)
+    })
+    // Only the ends can show the bar itself, when the first or last lane is pulled away from the edge.
+    if (to > 0) expect(tiles[0].top).toBe(0)
+    if (to < tiles.length - 1) expect(tiles.at(-1)!.top + tiles.at(-1)!.height).toBeCloseTo(total)
+  }
 })
