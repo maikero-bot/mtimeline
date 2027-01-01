@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Puts main live, and checks that the live copy is the one just built.
+# `npm run deploy` does the same from a signed-in computer. Cloud sessions use this one, because their
+# proxy signs in to Cloudflare but can't upload asset files: the whole site goes inside a small Worker.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+stop() { echo "STOP: $1" >&2; exit 1; }
+git fetch -q origin main
+[ -z "$(git status --porcelain)" ] || stop 'there are changes that are not committed'
+[ "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)" ] || stop 'this is not the latest main'
+npm run preview:file > /tmp/timeline-build.log 2>&1 || { tail -20 /tmp/timeline-build.log; stop 'the build failed'; }
+if grep -q 'image/jpeg;base64' preview/index.html; then stop 'the page has cover images inside it'; fi
+dir=$(mktemp -d)
+trap 'rm -rf "$dir"' EXIT
+cp scripts/worker/* "$dir"; cp preview/index.html "$dir/page.html"; cd "$dir"
+api=https://api.cloudflare.com/client/v4/accounts
+# The proxy adds the real sign-in. Wrangler only needs something in its place to start.
+export CLOUDFLARE_API_TOKEN=${CLOUDFLARE_API_TOKEN:-dummy0000000000000000000000000000000000000}
+account=$(curl -sf "$api" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" | python3 -c "import json,sys;print(json.load(sys.stdin)['result'][0]['id'])") || stop 'no access to Cloudflare'
+CLOUDFLARE_ACCOUNT_ID=$account timeout 100 npx -y wrangler deploy > wrangler.log 2>&1 || { tail -20 wrangler.log; stop 'the deploy failed'; }
+grep -E 'Deployed|Version' wrangler.log
+curl -sf "$api/$account/workers/scripts/marvel-events-timeline/content/v2" -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" > back.txt
+python3 -c "
+live = open('back.txt', newline='').read()
+if open('page.html', newline='').read().strip() not in live: raise SystemExit('STOP: the live copy is not the one just built')
+print('Live, and the same as the build.')"

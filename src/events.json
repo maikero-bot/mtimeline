@@ -6837,6 +6837,10 @@
     "end": "2026-11",
     "startBasis": "derived",
     "endBasis": "derived",
+    "onSale": [
+      "2026-07-29",
+      "2026-09-30"
+    ],
     "format": "5-issue limited series",
     "core": [
       "Queen in Black #1-5"
@@ -6867,6 +6871,10 @@
     "end": "2027-01",
     "startBasis": "derived",
     "endBasis": "derived",
+    "onSale": [
+      "2026-09-16",
+      "2026-11-18"
+    ],
     "format": "5-issue limited series",
     "core": [
       "DNX #1-5"
@@ -6920,5 +6928,116 @@
     "summary": "Marvel's heroes start over in a horror world of their own. The three series share a setting and launched on the same day.",
     "source": "https://en.wikipedia.org/wiki/Midnight_Universe",
     "note": "This is the line's launch. No crossover between the series has been announced, and they are still running."
+  },
+  {
+    "id": "incursions-2026",
+    "name": "Incursions",
+    "tier": "minor",
+    "universe": "main",
+    "line": "company",
+    "start": "2027-01",
+    "end": "2027-05",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "onSale": [
+      "2026-11-18",
+      "2027-03-10"
+    ],
+    "format": "5 linked one-shots",
+    "core": [
+      "X-Men: Incursions #1",
+      "Spider-Man: Incursions #1",
+      "Fantastic Four: Incursions #1",
+      "Avengers: Incursions #1",
+      "X-Men '92: Incursions #1"
+    ],
+    "writers": [
+      "Alex Paknadel",
+      "Christos Gage",
+      "Ethan S. Parker",
+      "Griffin Sheridan",
+      "Al Ewing",
+      "Craig Kyle",
+      "Christopher Yost"
+    ],
+    "artists": [
+      "Jim Towe",
+      "Ron Lim",
+      "Paco Medina",
+      "Fran Mariscal Mancilla",
+      "Salva Espin"
+    ],
+    "characters": [
+      "X-Men",
+      "Spider-Gwen",
+      "Spider-Girl",
+      "Fantastic Four",
+      "Avengers"
+    ],
+    "leadsInto": [],
+    "summary": "Untold stories from before the 2015 Secret Wars. In each one, two Earths collide and only one can survive.",
+    "source": "https://www.laughingplace.com/disney-entertainment/marvel-incursions-one-shots-secret-wars/"
+  },
+  {
+    "id": "hulk-war-2027",
+    "name": "Hulk War",
+    "tier": "line",
+    "universe": "main",
+    "line": "other",
+    "start": "2027-04",
+    "end": "2027-06",
+    "startBasis": "listed",
+    "endBasis": "estimate",
+    "onSale": [
+      "2027-02-03"
+    ],
+    "format": "5-issue limited series",
+    "core": [
+      "Hulk War: Infernal Rage #1-5"
+    ],
+    "writers": [
+      "Phillip Kennedy Johnson"
+    ],
+    "artists": [
+      "Nic Klein"
+    ],
+    "characters": [
+      "Hulk",
+      "Infernal Hulk",
+      "Avengers",
+      "Fantastic Four"
+    ],
+    "leadsInto": [],
+    "summary": "The Infernal Hulk's army takes Manhattan, and Bruce Banner's Hulk comes back for a rematch with the Marvel Universe at stake.",
+    "source": "https://marvel.fandom.com/wiki/Hulk_War"
+  },
+  {
+    "id": "crisis-of-faith-2027",
+    "name": "Crisis of Faith",
+    "tier": "minor",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2027-06",
+    "end": "2027-06",
+    "startBasis": "derived",
+    "endBasis": "estimate",
+    "format": "Crossover through 2 series",
+    "core": [
+      "Amazing Spider-Man",
+      "Miles Morales: Spider-Man"
+    ],
+    "writers": [
+      "Joe Kelly",
+      "Bryan Hill"
+    ],
+    "artists": [],
+    "characters": [
+      "Peter Parker",
+      "Miles Morales"
+    ],
+    "leadsInto": [],
+    "summary": "Peter Parker and Miles Morales fall out, and the crossover changes the trust between the two Spider-Men and their allies.",
+    "source": "https://graphicpolicy.com/2026/10/10/nycc-2026-marvels-spider-web-expands-in-2027-with-spider-punk-spider-man-noir-marvel-sfx-thwip-and-more/",
+    "note": "Only the start in April 2027 has been announced, not the number of issues."
   }
 ]

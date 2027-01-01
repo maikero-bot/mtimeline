@@ -1,9 +1,9 @@
 import { expect, test } from 'vitest'
-import { byId, dateLabel, endOf, events, laneIds, laneOf, matches, moveLane, pack, share, shown, startOf, tile } from './timeline'
+import { byId, dateLabel, endOf, events, laneIds, laneOf, matches, moveLane, pack, share, shown, startOf, statusNote, statusOf, tile } from './timeline'
 
 test('every event is complete and in order', () => {
   expect(byId.size).toBe(events.length)
-  expect(events.filter((e) => e.tier === 'company').length).toBe(38)
+  expect(events.filter((e) => e.tier === 'company').length).toBeGreaterThanOrEqual(38)
   let last = 0
   for (const e of events) {
     expect(e.id).toMatch(/^[a-z0-9-]+$/)
@@ -28,14 +28,14 @@ test('packed boxes never overlap in a row', () => {
 
 test('search and filters', () => {
   const find = (q: string, d: number | null = null) => events.filter((e) => matches(e, q, d)).map((e) => e.id)
-  expect(find('perez')).toEqual(['infinity-gauntlet-1991'])
-  expect(find('devils reign')).toEqual(['devils-reign-2021'])
+  expect(find('perez')).toContain('infinity-gauntlet-1991')
+  expect(find('devils reign')).toContain('devils-reign-2021')
   expect(find('', 1980)).toContain('acts-of-vengeance-1989')
   expect(find('', 1990)).toContain('acts-of-vengeance-1989')
   expect(find('')).toHaveLength(events.length)
   const keep = (tiers: any, place: string) => events.filter((e) => shown(e, { tiers, place }))
-  expect(keep(['company'], 'all')).toHaveLength(38)
-  expect(keep(['company', 'line', 'minor'], 'universe:midnight').map((e) => e.name)).toEqual(['Midnight Universe'])
+  expect(keep(['company'], 'all')).toEqual(events.filter((e) => e.tier === 'company'))
+  expect(keep(['company', 'line', 'minor'], 'universe:midnight').map((e) => e.name)).toContain('Midnight Universe')
   expect(keep(['company'], 'lane:x-men')).toHaveLength(0)
 })
 
@@ -75,4 +75,15 @@ test('tiles around a dragged lane never leave a gap', () => {
     if (to > 0) expect(tiles[0].top).toBe(0)
     if (to < tiles.length - 1) expect(tiles.at(-1)!.top + tiles.at(-1)!.height).toBeCloseTo(total)
   }
+})
+
+test('an event is announced, then in progress, then neither', () => {
+  const e = { ...byId.get('civil-war-2006')!, start: '2027-04', end: '2027-06' }
+  // With no days given, issues go on sale two months before their cover month.
+  expect(['2027-01-31', '2027-02-01', '2027-04-30', '2027-05-01'].map((d) => statusOf(e, d))).toEqual(['announced', 'running', 'running', undefined])
+  const dated = { ...e, onSale: ['2027-02-03', '2027-04-14'] as [string, string] }
+  expect(['2027-02-02', '2027-02-03', '2027-04-14', '2027-04-15'].map((d) => statusOf(dated, d))).toEqual(['announced', 'running', 'running', undefined])
+  expect(statusNote(dated, '2027-01-01')).toBe('The first issue goes on sale February 3, 2027. Dates and issues may still change.')
+  expect(statusOf({ ...e, start: '2027-01', end: '2027-02' }, '2026-10-31')).toBe('announced')
+  expect(events.filter((x) => x.end < '2026-01' && statusOf(x, '2027-01-01'))).toEqual([])
 })

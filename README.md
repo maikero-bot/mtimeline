@@ -12,6 +12,8 @@ npm run build      # static site in dist/
 npm run deploy     # build, then publish to Cloudflare with wrangler
 ```
 
+[UPDATING.md](UPDATING.md) has the steps of the monthly data update.
+
 `npm run preview:file` also writes the whole site to one file, `preview/index.html`.
 
 ## The data

@@ -210,10 +210,12 @@
 "imperial-2025": [["Imperial", "1", "2025-08"], ["Imperial War: Black Panther", "1", "2025-10"], ["Imperial War: Planet She-Hulk", "1", "2025-10"]],
 "ultimate-spider-man-incursion-2025": [["Ultimate Spider-Man: Incursion", "1", "2025-08"]],
 "age-of-revelation-2025": [["X-Men: Age of Revelation", "0", "2025-09"], ["X-Men: Age of Revelation Overture", "1", "2025-12"], ["X-Men: Age of Revelation Finale", "1", "2026-02"]],
-"ultimate-endgame-2026": [["Ultimate Endgame", "1", "2026-02"]],
+"ultimate-endgame-2026": [["Ultimate Endgame", "1", "2026-02"], ["Ultimates", "19", "2026-02"], ["Ultimate Wolverine", "13", "2026-03"]],
 "death-spiral-2026": [["Amazing Spider-Man/Venom: Death Spiral", "1", "2026-04"], ["Amazing Spider-Man/Venom: Death Spiral Body Count", "1", "2026-07"], ["Amazing Spider-Man", "23", "2026-05"]],
-"avengers-armageddon-2026": [["Avengers: Armageddon", "1", "2026-08"]],
+"avengers-armageddon-2026": [["Avengers: Armageddon", "1", "2026-08"], ["Captain America", "12", "2026-08"]],
 "queen-in-black-2026": [["Queen in Black", "1", "2026-09"], ["Queen in Black: Defenders of Light and Dark", "1", "2026-09"], ["Queen in Black: Hela", "1", "2026-09"]],
-"dnx-2026": [["DNX", "1", "2026-11"], ["X-Men", "35", "2026-10"], ["Fantastic Four", "17", "2026-11"]],
-"midnight-universe-2026": [["Midnight X-Men", "1", "2026-12"], ["Midnight Spider-Man", "1", "2026-12"], ["Midnight Fantastic Four", "1", "2026-12"]]
+"dnx-2026": [["DNX", "1", "2026-11"], ["Fantastic Four", "17", "2026-11"], ["X-Men", "37", "2026-11"]],
+"midnight-universe-2026": [["Midnight X-Men", "1", "2026-12"], ["Midnight Spider-Man", "1", "2026-12"], ["Midnight Fantastic Four", "1", "2026-12"]],
+"incursions-2026": [["X-Men: Incursions", "1", "2027-01"], ["Spider-Man: Incursions", "1", "2027-02"]],
+"hulk-war-2027": [["Hulk War: Infernal Rage", "1", "2027-04"]]
 }
