@@ -19,7 +19,7 @@ export const site: Site = {
     lanes: 'Formats',
     listNote: 'Wikipedia’s list gives this date without saying whether it is the cover month, so it may be a couple of months off.',
   },
-  pages: [{ name: 'Marvel', href: '../../' }, { name: 'DC', href: '../' }, { name: 'Vertigo' }],
+  at: 'dc/vertigo/',
   universes: {
     main: 'Stand-alone titles',
     relaunch: 'Relaunch since 2024',
