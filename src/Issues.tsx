@@ -1,7 +1,20 @@
 import { site } from 'site'
-import { issuesOf, ROLES, type Role } from './issues'
+import { issuesOf, ROLES, type Role, type Run } from './issues'
 import { hasReader, openInReader, wanted } from './reader'
 import type { ComicEvent } from './types'
+
+/** One series with its issue numbers. Inside a comic reader app each opens its comic. */
+export function RunItem({ event: e, run: r }: { event: ComicEvent; run: Run }) {
+  const links = hasReader()
+  return (
+    <li>
+      {links ? <button type="button" className="open" onClick={() => openInReader(wanted(e, r))}>{r.series}</button> : <span>{r.series}</span>}
+      {r.numbers.length > 0 && <ol className="numbers" aria-label={`${r.series} issues`}>{r.numbers.map((n) => (
+        <li key={n}>{links ? <button type="button" aria-label={`${r.series} ${n}`} onClick={() => openInReader(wanted(e, { ...r, issue: n }))}>{n}</button> : n}</li>
+      ))}</ol>}
+    </li>
+  )
+}
 
 /** Every issue known to connect to an event, by the part it plays. */
 export function Issues({ event: e }: { event: ComicEvent }) {
@@ -18,12 +31,7 @@ export function Issues({ event: e }: { event: ComicEvent }) {
               <h3>{site.titles ? 'Issues' : ROLES[role]}</h3>
               <ul>
                 {mine.map((r) => (
-                  <li key={r.series}>
-                    {links ? <button type="button" className="open" onClick={() => openInReader(wanted(e, r))}>{r.series}</button> : <span>{r.series}</span>}
-                    {r.numbers.length > 0 && <ol aria-label={`${r.series} issues`}>{r.numbers.map((n) => (
-                      <li key={n}>{links ? <button type="button" aria-label={`${r.series} ${n}`} onClick={() => openInReader(wanted(e, { ...r, issue: n }))}>{n}</button> : n}</li>
-                    ))}</ol>}
-                  </li>
+                  <RunItem key={r.series} event={e} run={r} />
                 ))}
               </ul>
             </section>
