@@ -1,0 +1,6924 @@
+[
+  {
+    "id": "contest-of-champions-1982",
+    "name": "Contest of Champions",
+    "tier": "company",
+    "universe": "main",
+    "line": "avengers",
+    "start": "1982-06",
+    "end": "1982-08",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "3-issue limited series",
+    "core": [
+      "Marvel Super Hero Contest of Champions #1-3"
+    ],
+    "writers": [
+      "Mark Gruenwald",
+      "Bill Mantlo",
+      "Steven Grant"
+    ],
+    "artists": [
+      "John Romita Jr."
+    ],
+    "characters": [
+      "Grandmaster",
+      "Death",
+      "Avengers",
+      "X-Men"
+    ],
+    "leadsInto": [],
+    "summary": "The Grandmaster plays Death for the life of the Collector, with two teams of Earth's heroes racing for the pieces of the Golden Globe of Life. It was Marvel's first limited series.",
+    "source": "https://en.wikipedia.org/wiki/Marvel_Super_Hero_Contest_of_Champions"
+  },
+  {
+    "id": "secret-wars-1984",
+    "name": "Secret Wars",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "1984-05",
+    "end": "1985-04",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "12-issue limited series",
+    "core": [
+      "Marvel Super-Heroes Secret Wars #1-12"
+    ],
+    "writers": [
+      "Jim Shooter"
+    ],
+    "artists": [
+      "Mike Zeck",
+      "Bob Layton"
+    ],
+    "characters": [
+      "The Beyonder",
+      "Doctor Doom",
+      "Spider-Man",
+      "Captain America"
+    ],
+    "leadsInto": [
+      "secret-wars-ii-1985"
+    ],
+    "summary": "The Beyonder builds a planet called Battleworld, drops Marvel's best-known heroes and villains on it, and has them fight.",
+    "source": "https://en.wikipedia.org/wiki/Secret_Wars"
+  },
+  {
+    "id": "secret-wars-ii-1985",
+    "name": "Secret Wars II",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "1985-07",
+    "end": "1986-03",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "9-issue limited series",
+    "core": [
+      "Secret Wars II #1-9"
+    ],
+    "writers": [
+      "Jim Shooter"
+    ],
+    "artists": [
+      "Al Milgrom"
+    ],
+    "characters": [
+      "The Beyonder",
+      "Fantastic Four",
+      "Avengers",
+      "X-Men"
+    ],
+    "leadsInto": [],
+    "summary": "The Beyonder comes to Earth to learn what it is to be human, and his curiosity turns into a threat that spills into almost every Marvel title.",
+    "source": "https://en.wikipedia.org/wiki/Secret_Wars_II"
+  },
+  {
+    "id": "mutant-massacre-1986",
+    "name": "Mutant Massacre",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "1986-10",
+    "end": "1987-01",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through the X-books",
+    "core": [
+      "The Uncanny X-Men",
+      "X-Factor",
+      "The New Mutants",
+      "Thor",
+      "Power Pack"
+    ],
+    "writers": [
+      "Chris Claremont",
+      "Louise Simonson",
+      "Walt Simonson"
+    ],
+    "artists": [],
+    "characters": [
+      "Marauders",
+      "Morlocks",
+      "X-Men",
+      "X-Factor"
+    ],
+    "leadsInto": [],
+    "summary": "The Marauders slaughter the Morlocks in the tunnels under New York, and the X-Men pay heavily for stepping in.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "fall-of-the-mutants-1988",
+    "name": "Fall of the Mutants",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "1988-01",
+    "end": "1988-03",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Three linked stories under one banner",
+    "core": [
+      "The Uncanny X-Men",
+      "X-Factor",
+      "The New Mutants"
+    ],
+    "writers": [
+      "Chris Claremont",
+      "Louise Simonson"
+    ],
+    "artists": [],
+    "characters": [
+      "X-Men",
+      "X-Factor",
+      "New Mutants",
+      "Apocalypse"
+    ],
+    "leadsInto": [],
+    "summary": "Three mutant teams each face a disaster of their own. The stories share a theme more than a plot.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "the-draft-1988",
+    "name": "The Draft",
+    "tier": "minor",
+    "universe": "new-universe",
+    "line": "other",
+    "start": "1988-01",
+    "end": "1988-12",
+    "startBasis": "year",
+    "endBasis": "year",
+    "format": "Graphic novel tied to the line",
+    "core": [
+      "The Draft"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "New Universe paranormals"
+    ],
+    "leadsInto": [],
+    "summary": "The government drafts people with powers to fight a war with the Soviet Union.",
+    "source": "https://en.wikipedia.org/wiki/New_Universe",
+    "note": "Only the year is known here, so the bar covers all of it."
+  },
+  {
+    "id": "evolutionary-war-1988",
+    "name": "The Evolutionary War",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "1988-01",
+    "end": "1988-12",
+    "startBasis": "year",
+    "endBasis": "year",
+    "format": "Crossover through 11 annuals",
+    "core": [
+      "X-Factor Annual #3",
+      "The Punisher Annual #1",
+      "Silver Surfer Annual #1",
+      "The New Mutants Annual #4",
+      "Fantastic Four Annual #21",
+      "The Amazing Spider-Man Annual #22",
+      "X-Men Annual #12",
+      "Web of Spider-Man Annual #4",
+      "West Coast Avengers Annual #3",
+      "The Spectacular Spider-Man Annual #8",
+      "The Avengers Annual #17"
+    ],
+    "writers": [
+      "Louise Simonson",
+      "Steve Englehart",
+      "Chris Claremont",
+      "Walt Simonson",
+      "and others"
+    ],
+    "artists": [
+      "Terry Shoemaker",
+      "Mark Bagley",
+      "Arthur Adams",
+      "M. D. Bright",
+      "and others"
+    ],
+    "characters": [
+      "High Evolutionary",
+      "Avengers",
+      "X-Factor",
+      "Spider-Man"
+    ],
+    "leadsInto": [],
+    "summary": "The High Evolutionary sets out to speed up human evolution by force, and heroes across eleven annuals stop him.",
+    "source": "https://en.wikipedia.org/wiki/The_Evolutionary_War",
+    "note": "These annuals are dated 1988 with no month, so the bar covers the whole year."
+  },
+  {
+    "id": "the-pitt-1988",
+    "name": "The Pitt",
+    "tier": "line",
+    "universe": "new-universe",
+    "line": "other",
+    "start": "1988-01",
+    "end": "1988-12",
+    "startBasis": "year",
+    "endBasis": "year",
+    "format": "Graphic novel that changed the whole line",
+    "core": [
+      "The Pitt"
+    ],
+    "writers": [
+      "John Byrne",
+      "Mark Gruenwald"
+    ],
+    "artists": [
+      "Stan Drake"
+    ],
+    "characters": [
+      "Star Brand"
+    ],
+    "leadsInto": [],
+    "summary": "Pittsburgh is gone, and a crater is left where it stood. Every surviving New Universe series deals with what follows.",
+    "source": "https://en.wikipedia.org/wiki/New_Universe",
+    "note": "Only the year is known here, so the bar covers all of it."
+  },
+  {
+    "id": "inferno-1988",
+    "name": "Inferno",
+    "tier": "company",
+    "universe": "main",
+    "line": "x-men",
+    "start": "1988-10",
+    "end": "1989-04",
+    "startBasis": "listed",
+    "endBasis": "derived",
+    "format": "Crossover through the X-books",
+    "core": [
+      "X-Terminators #1-4",
+      "The Uncanny X-Men #239-243",
+      "X-Factor #33-40",
+      "The New Mutants #71-73"
+    ],
+    "writers": [
+      "Louise Simonson",
+      "Chris Claremont"
+    ],
+    "artists": [
+      "Marc Silvestri",
+      "Walt Simonson",
+      "Bret Blevins"
+    ],
+    "characters": [
+      "Magik",
+      "Madelyne Pryor",
+      "X-Men",
+      "X-Factor"
+    ],
+    "leadsInto": [],
+    "summary": "Demons from Limbo use Magik's portals to invade Manhattan, and the X-Men and X-Factor have to shut the way back.",
+    "source": "https://en.wikipedia.org/wiki/Inferno_(Marvel_Comics)",
+    "note": "The end month is counted forward from The Uncanny X-Men #240 (January 1989) to #243."
+  },
+  {
+    "id": "atlantis-attacks-1989",
+    "name": "Atlantis Attacks",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "1989-01",
+    "end": "1989-12",
+    "startBasis": "year",
+    "endBasis": "year",
+    "format": "Crossover through 14 annuals",
+    "core": [
+      "Silver Surfer Annual #2",
+      "Iron Man Annual #10",
+      "X-Men Annual #13",
+      "The Amazing Spider-Man Annual #23",
+      "The Punisher Annual #2",
+      "The Spectacular Spider-Man Annual #9",
+      "Daredevil Annual #5 (printed as #4)",
+      "The Avengers Annual #18",
+      "The New Mutants Annual #5",
+      "X-Factor Annual #4",
+      "Web of Spider-Man Annual #5",
+      "Avengers West Coast Annual #4",
+      "Thor Annual #14",
+      "Fantastic Four Annual #22"
+    ],
+    "writers": [
+      "Gerry Conway",
+      "John Byrne",
+      "Roy Thomas",
+      "and others"
+    ],
+    "artists": [
+      "Ron Lim",
+      "John Byrne",
+      "Al Milgrom",
+      "and others"
+    ],
+    "characters": [
+      "Ghaur",
+      "Llyra",
+      "Avengers",
+      "Fantastic Four"
+    ],
+    "leadsInto": [],
+    "summary": "Ghaur and Llyra try to raise the serpent god Set with a new Serpent Crown, and the fight to stop them runs through fourteen annuals.",
+    "source": "https://en.wikipedia.org/wiki/Atlantis_Attacks",
+    "note": "These annuals are dated 1989 with no month, so the bar covers the whole year."
+  },
+  {
+    "id": "the-war-1989",
+    "name": "The War",
+    "tier": "line",
+    "universe": "new-universe",
+    "line": "other",
+    "start": "1989-01",
+    "end": "1989-12",
+    "startBasis": "year",
+    "endBasis": "year",
+    "format": "4-issue limited series",
+    "core": [
+      "The War #1-4"
+    ],
+    "writers": [
+      "Doug Murray"
+    ],
+    "artists": [
+      "Tom Morgan"
+    ],
+    "characters": [
+      "New Universe paranormals",
+      "Star Child"
+    ],
+    "leadsInto": [],
+    "summary": "The New Universe's last story, in which its superpowers go to war.",
+    "source": "https://en.wikipedia.org/wiki/New_Universe",
+    "note": "Only the year is known here, so the bar covers all of it."
+  },
+  {
+    "id": "acts-of-vengeance-1989",
+    "name": "Acts of Vengeance",
+    "tier": "company",
+    "universe": "main",
+    "line": "avengers",
+    "start": "1989-12",
+    "end": "1990-02",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Line-wide crossover, no core series",
+    "core": [
+      "The Avengers #311-313",
+      "Avengers Spotlight #26-29",
+      "Avengers West Coast #53-55",
+      "Captain America #365-367",
+      "Thor #410-412"
+    ],
+    "writers": [
+      "John Byrne",
+      "Mark Gruenwald",
+      "Dwayne McDuffie",
+      "David Michelinie",
+      "and others"
+    ],
+    "artists": [
+      "Various"
+    ],
+    "characters": [
+      "Loki",
+      "Doctor Doom",
+      "Magneto",
+      "Avengers"
+    ],
+    "leadsInto": [],
+    "summary": "A disguised Loki persuades the top villains to swap enemies, so that every hero faces someone unfamiliar.",
+    "source": "https://en.wikipedia.org/wiki/Acts_of_Vengeance",
+    "note": "The issues listed are the Avengers family's share. The full crossover also ran through the Spider-Man, X-Men and other titles."
+  },
+  {
+    "id": "days-of-future-present-1990",
+    "name": "Days of Future Present",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "1990-07",
+    "end": "1990-07",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through 4 annuals",
+    "core": [
+      "Fantastic Four Annual",
+      "The New Mutants Annual",
+      "X-Factor Annual",
+      "X-Men Annual"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Ahab",
+      "Franklin Richards",
+      "Rachel Summers"
+    ],
+    "leadsInto": [],
+    "summary": "An adult Franklin Richards turns up from the Days of Future Past timeline, with the mutant hunter Ahab behind him.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "x-tinction-agenda-1990",
+    "name": "X-Tinction Agenda",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "1990-11",
+    "end": "1991-01",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through 3 series",
+    "core": [
+      "The Uncanny X-Men #270-272",
+      "The New Mutants #95-97",
+      "X-Factor #60-62"
+    ],
+    "writers": [
+      "Chris Claremont",
+      "Louise Simonson"
+    ],
+    "artists": [
+      "Jim Lee",
+      "Rob Liefeld",
+      "Jon Bogdanove"
+    ],
+    "characters": [
+      "X-Men",
+      "X-Factor",
+      "Cameron Hodge",
+      "Genosha"
+    ],
+    "leadsInto": [],
+    "summary": "Genosha kidnaps young mutants and puts them on trial, and the X-teams go in after them.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "kings-of-pain-1991",
+    "name": "Kings of Pain",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "1991-06",
+    "end": "1991-06",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through annuals",
+    "core": [
+      "The New Mutants Annual",
+      "New Warriors Annual",
+      "The Uncanny X-Men Annual",
+      "X-Factor Annual"
+    ],
+    "writers": [
+      "Fabian Nicieza"
+    ],
+    "artists": [],
+    "characters": [
+      "X-Force",
+      "New Warriors",
+      "Proteus"
+    ],
+    "leadsInto": [],
+    "summary": "X-Force and the New Warriors run into an A.I.M. plot to bring back Proteus.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "muir-island-saga-1991",
+    "name": "Muir Island Saga",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "1991-07",
+    "end": "1991-09",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through 2 series",
+    "core": [
+      "The Uncanny X-Men",
+      "X-Factor"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Shadow King",
+      "Professor X",
+      "X-Men"
+    ],
+    "leadsInto": [],
+    "summary": "The Shadow King takes over Muir Island, and two generations of X-Men join up to get it back.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "infinity-gauntlet-1991",
+    "name": "The Infinity Gauntlet",
+    "tier": "company",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "1991-07",
+    "end": "1991-12",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "6-issue limited series",
+    "core": [
+      "The Infinity Gauntlet #1-6"
+    ],
+    "writers": [
+      "Jim Starlin"
+    ],
+    "artists": [
+      "George Pérez",
+      "Ron Lim"
+    ],
+    "characters": [
+      "Thanos",
+      "Adam Warlock",
+      "Silver Surfer",
+      "Nebula"
+    ],
+    "leadsInto": [
+      "infinity-war-1992"
+    ],
+    "summary": "Thanos wipes out half of all life to impress Death, and Adam Warlock leads the surviving heroes against him.",
+    "source": "https://en.wikipedia.org/wiki/The_Infinity_Gauntlet"
+  },
+  {
+    "id": "operation-galactic-storm-1992",
+    "name": "Operation: Galactic Storm",
+    "tier": "line",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "1992-03",
+    "end": "1992-05",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "19-part crossover through the Avengers titles",
+    "core": [
+      "The Avengers",
+      "Avengers West Coast",
+      "Captain America",
+      "Iron Man",
+      "Thor",
+      "Quasar",
+      "Wonder Man"
+    ],
+    "writers": [
+      "Bob Harras",
+      "Mark Gruenwald",
+      "and others"
+    ],
+    "artists": [],
+    "characters": [
+      "Avengers",
+      "Supreme Intelligence",
+      "Kree",
+      "Shi'ar"
+    ],
+    "leadsInto": [],
+    "summary": "The Kree and the Shi'ar go to war with Earth's sun in the middle, and the Avengers split into teams to end it.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "hero-killers-1992",
+    "name": "Hero Killers",
+    "tier": "minor",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "1992-06",
+    "end": "1992-06",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through 4 annuals",
+    "core": [
+      "The Amazing Spider-Man Annual",
+      "The Spectacular Spider-Man Annual",
+      "Web of Spider-Man Annual",
+      "New Warriors Annual"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Spider-Man",
+      "New Warriors",
+      "Venom"
+    ],
+    "leadsInto": [],
+    "summary": "Heroes are disappearing, and Spider-Man and the New Warriors find out who is taking their powers.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "infinity-war-1992",
+    "name": "The Infinity War",
+    "tier": "company",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "1992-06",
+    "end": "1992-11",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "6-issue limited series",
+    "core": [
+      "The Infinity War #1-6"
+    ],
+    "writers": [
+      "Jim Starlin"
+    ],
+    "artists": [
+      "Ron Lim"
+    ],
+    "characters": [
+      "Adam Warlock",
+      "The Magus",
+      "Thanos"
+    ],
+    "leadsInto": [
+      "infinity-crusade-1993"
+    ],
+    "summary": "Adam Warlock's cast-off evil half, the Magus, goes after universal power and sends dark doubles against Earth's heroes.",
+    "source": "https://en.wikipedia.org/wiki/The_Infinity_War"
+  },
+  {
+    "id": "return-of-the-defenders-1992",
+    "name": "Return of the Defenders",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "1992-07",
+    "end": "1992-07",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through 4 annuals",
+    "core": [
+      "The Incredible Hulk Annual",
+      "Namor the Sub-Mariner Annual",
+      "Silver Surfer Annual",
+      "Doctor Strange Annual"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Hulk",
+      "Namor",
+      "Silver Surfer",
+      "Doctor Strange"
+    ],
+    "leadsInto": [],
+    "summary": "The original Defenders are drawn back together to face the Wild One.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "dead-mans-hand-1992",
+    "name": "Dead Man's Hand",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "1992-08",
+    "end": "1992-10",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "9-part crossover",
+    "core": [
+      "The Punisher War Journal",
+      "Daredevil",
+      "Nomad"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Punisher",
+      "Daredevil",
+      "Nomad"
+    ],
+    "leadsInto": [],
+    "summary": "The Kingpin has fallen, and the crime families meet in Las Vegas to split up what he had.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "rise-of-the-midnight-sons-1992",
+    "name": "Rise of the Midnight Sons",
+    "tier": "line",
+    "universe": "main",
+    "line": "other",
+    "start": "1992-08",
+    "end": "1992-11",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "6-part crossover that launched 4 series",
+    "core": [
+      "Ghost Rider",
+      "Ghost Rider/Blaze: Spirits of Vengeance",
+      "Morbius",
+      "Darkhold",
+      "Nightstalkers"
+    ],
+    "writers": [
+      "Howard Mackie",
+      "and others"
+    ],
+    "artists": [],
+    "characters": [
+      "Ghost Rider",
+      "Johnny Blaze",
+      "Lilith",
+      "Morbius"
+    ],
+    "leadsInto": [
+      "siege-of-darkness-1993"
+    ],
+    "summary": "Ghost Rider and Johnny Blaze gather Marvel's darkest heroes against Lilith, mother of demons.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "x-cutioners-song-1992",
+    "name": "X-Cutioner's Song",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "1992-11",
+    "end": "1993-02",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "12-part crossover through 4 series",
+    "core": [
+      "The Uncanny X-Men",
+      "X-Men",
+      "X-Force",
+      "X-Factor"
+    ],
+    "writers": [
+      "Scott Lobdell",
+      "Fabian Nicieza",
+      "Peter David"
+    ],
+    "artists": [],
+    "characters": [
+      "Stryfe",
+      "Cable",
+      "Apocalypse",
+      "Professor X"
+    ],
+    "leadsInto": [],
+    "summary": "Professor X is shot by someone who looks like Cable. The hunt leads to Stryfe, and ends with the Legacy Virus let loose.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "mys-tech-wars-1993",
+    "name": "MyS-TECH Wars",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "1993-03",
+    "end": "1993-06",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "4-issue limited series with tie-ins",
+    "core": [
+      "MyS-TECH Wars #1-4"
+    ],
+    "writers": [
+      "Dan Abnett"
+    ],
+    "artists": [],
+    "characters": [
+      "Mys-Tech",
+      "Warheads",
+      "Death's Head II"
+    ],
+    "leadsInto": [],
+    "summary": "Marvel UK's heroes, with guests from America, take on the soul-trading company Mys-Tech.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "for-love-nor-money-1993",
+    "name": "For Love Nor Money",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "1993-05",
+    "end": "1993-07",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover",
+    "core": [],
+    "writers": [],
+    "artists": [],
+    "characters": [],
+    "leadsInto": [],
+    "summary": "Heroes and hired guns chase a stolen artefact called the Vatsayana's Tryst.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "maximum-carnage-1993",
+    "name": "Maximum Carnage",
+    "tier": "line",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "1993-05",
+    "end": "1993-08",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "14-part crossover",
+    "core": [
+      "Spider-Man Unlimited",
+      "The Amazing Spider-Man",
+      "The Spectacular Spider-Man",
+      "Web of Spider-Man",
+      "Spider-Man"
+    ],
+    "writers": [
+      "Tom DeFalco",
+      "David Michelinie",
+      "J. M. DeMatteis",
+      "Terry Kavanagh"
+    ],
+    "artists": [],
+    "characters": [
+      "Carnage",
+      "Venom",
+      "Spider-Man",
+      "Shriek"
+    ],
+    "leadsInto": [],
+    "summary": "Carnage breaks out and leads a gang of killers through New York. Spider-Man has to work with Venom to stop him.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "infinity-crusade-1993",
+    "name": "The Infinity Crusade",
+    "tier": "company",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "1993-06",
+    "end": "1993-11",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "6-issue limited series",
+    "core": [
+      "The Infinity Crusade #1-6"
+    ],
+    "writers": [
+      "Jim Starlin"
+    ],
+    "artists": [
+      "Ron Lim"
+    ],
+    "characters": [
+      "The Goddess",
+      "Adam Warlock",
+      "Thanos"
+    ],
+    "leadsInto": [],
+    "summary": "Warlock's good half, the Goddess, recruits Earth's heroes by mind control for a holy war that would end all thinking life.",
+    "source": "https://en.wikipedia.org/wiki/The_Infinity_Crusade"
+  },
+  {
+    "id": "fatal-attractions-1993",
+    "name": "Fatal Attractions",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "1993-07",
+    "end": "1993-11",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through 6 X-books",
+    "core": [
+      "X-Factor #92",
+      "X-Force #25",
+      "The Uncanny X-Men #304",
+      "X-Men #25",
+      "Wolverine #75",
+      "Excalibur #71"
+    ],
+    "writers": [
+      "Scott Lobdell",
+      "Fabian Nicieza",
+      "Larry Hama"
+    ],
+    "artists": [],
+    "characters": [
+      "Magneto",
+      "Wolverine",
+      "Professor X",
+      "Colossus"
+    ],
+    "leadsInto": [],
+    "summary": "Magneto comes back and offers mutants a home in orbit. The fight that follows costs Wolverine his metal.",
+    "source": "https://en.wikipedia.org/wiki/Fatal_Attractions_(comics)"
+  },
+  {
+    "id": "bloodties-1993",
+    "name": "Bloodties",
+    "tier": "line",
+    "universe": "main",
+    "line": "avengers",
+    "start": "1993-11",
+    "end": "1993-12",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "5-part crossover",
+    "core": [
+      "The Avengers",
+      "Avengers West Coast",
+      "The Uncanny X-Men",
+      "X-Men"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Exodus",
+      "Luna",
+      "Avengers",
+      "X-Men"
+    ],
+    "leadsInto": [],
+    "summary": "Exodus takes Luna, Magneto's granddaughter, and the Avengers and X-Men follow into a civil war on Genosha.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "blood-and-thunder-1993",
+    "name": "Blood and Thunder",
+    "tier": "minor",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "1993-11",
+    "end": "1994-02",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "13-part crossover",
+    "core": [
+      "Thor",
+      "Silver Surfer",
+      "Warlock and the Infinity Watch",
+      "Warlock Chronicles"
+    ],
+    "writers": [
+      "Ron Marz",
+      "Jim Starlin"
+    ],
+    "artists": [],
+    "characters": [
+      "Thor",
+      "Silver Surfer",
+      "Adam Warlock",
+      "Thanos"
+    ],
+    "leadsInto": [],
+    "summary": "Thor loses his mind and tears across space, and even Thanos is asked to help stop him.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "siege-of-darkness-1993",
+    "name": "Siege of Darkness",
+    "tier": "line",
+    "universe": "main",
+    "line": "other",
+    "start": "1993-12",
+    "end": "1994-01",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "17-part crossover",
+    "core": [
+      "Nightstalkers",
+      "Ghost Rider/Blaze: Spirits of Vengeance",
+      "Darkhold",
+      "Morbius",
+      "Ghost Rider",
+      "Doctor Strange"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Midnight Sons",
+      "Lilith",
+      "Zarathos",
+      "Doctor Strange"
+    ],
+    "leadsInto": [],
+    "summary": "Lilith returns with Zarathos, and the Midnight Sons make a last stand.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "starblast-1994",
+    "name": "Starblast",
+    "tier": "line",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "1994-01",
+    "end": "1994-04",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Limited series with tie-ins",
+    "core": [
+      "Starblast #1-4",
+      "Quasar",
+      "Fantastic Four",
+      "Namor the Sub-Mariner"
+    ],
+    "writers": [
+      "Mark Gruenwald"
+    ],
+    "artists": [],
+    "characters": [
+      "Quasar",
+      "The Stranger",
+      "Squadron Supreme"
+    ],
+    "leadsInto": [],
+    "summary": "The Starblasters try to haul the Moon away as a present for the Stranger, and Quasar rounds up help.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "fall-of-the-hammer-1994",
+    "name": "Fall of the Hammer",
+    "tier": "minor",
+    "universe": "marvel-2099",
+    "line": "other",
+    "start": "1994-02",
+    "end": "1994-02",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "5-part crossover through the 2099 line",
+    "core": [
+      "Spider-Man 2099",
+      "Ravage 2099",
+      "X-Men 2099",
+      "Doom 2099",
+      "Punisher 2099"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Spider-Man 2099",
+      "Doom 2099",
+      "Thor 2099"
+    ],
+    "leadsInto": [],
+    "summary": "In 2099, the corporations put their own Norse gods in a flying city, and five heroes work together for the first time.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "childs-play-1994",
+    "name": "Child's Play",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "1994-03",
+    "end": "1994-04",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through 2 series",
+    "core": [
+      "X-Force",
+      "New Warriors"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Gamesmaster",
+      "Upstarts",
+      "X-Force"
+    ],
+    "leadsInto": [],
+    "summary": "The Upstarts play the Gamesmaster's new game, with the surviving Hellions and New Mutants as the prizes.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "phalanx-covenant-1994",
+    "name": "Phalanx Covenant",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "1994-09",
+    "end": "1994-10",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover in 3 parts",
+    "core": [
+      "The Uncanny X-Men #316-317",
+      "X-Men #36-37",
+      "Excalibur #82",
+      "X-Factor #106",
+      "X-Force #38",
+      "Cable #16",
+      "Wolverine #85"
+    ],
+    "writers": [
+      "Scott Lobdell",
+      "Fabian Nicieza",
+      "Larry Hama"
+    ],
+    "artists": [],
+    "characters": [
+      "Phalanx",
+      "Banshee",
+      "Generation X"
+    ],
+    "leadsInto": [],
+    "summary": "The techno-organic Phalanx replace the X-Men and come after young mutants, who go on to become Generation X.",
+    "source": "https://en.wikipedia.org/wiki/Phalanx_Covenant"
+  },
+  {
+    "id": "clone-saga-1994",
+    "name": "Clone Saga",
+    "tier": "line",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "1994-10",
+    "end": "1996-12",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Two years of crossover through the Spider-Man titles",
+    "core": [
+      "The Amazing Spider-Man",
+      "The Spectacular Spider-Man",
+      "Spider-Man",
+      "Web of Spider-Man",
+      "The Sensational Spider-Man",
+      "Spider-Man Unlimited"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Ben Reilly",
+      "Spider-Man",
+      "Kaine",
+      "Norman Osborn"
+    ],
+    "leadsInto": [],
+    "summary": "Peter Parker's clone comes back as Ben Reilly, and for two years nobody is sure which of them is the real one.",
+    "source": "https://en.wikipedia.org/wiki/Clone_Saga"
+  },
+  {
+    "id": "hands-of-the-mandarin-1994",
+    "name": "Hands of the Mandarin",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "1994-12",
+    "end": "1995-01",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through 3 series",
+    "core": [
+      "Force Works",
+      "Iron Man",
+      "War Machine"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Iron Man",
+      "War Machine",
+      "Mandarin"
+    ],
+    "leadsInto": [],
+    "summary": "The Mandarin uses magic to switch off technology, and Iron Man and War Machine have to settle their quarrel.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "legion-quest-1994",
+    "name": "Legion Quest",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "1994-12",
+    "end": "1995-02",
+    "startBasis": "estimate",
+    "endBasis": "estimate",
+    "format": "Crossover through 2 series",
+    "core": [
+      "The Uncanny X-Men #319-321",
+      "X-Men #38-41"
+    ],
+    "writers": [
+      "Scott Lobdell",
+      "Fabian Nicieza"
+    ],
+    "artists": [],
+    "characters": [
+      "Legion",
+      "Professor X",
+      "Magneto",
+      "Bishop"
+    ],
+    "leadsInto": [
+      "age-of-apocalypse-1995"
+    ],
+    "summary": "Legion goes back in time to kill Magneto, kills his own father instead, and wipes out the present.",
+    "source": "https://en.wikipedia.org/wiki/Age_of_Apocalypse"
+  },
+  {
+    "id": "age-of-apocalypse-1995",
+    "name": "Age of Apocalypse",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "1995-01",
+    "end": "1995-06",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Two bookends and 8 limited series",
+    "core": [
+      "X-Men: Alpha",
+      "Astonishing X-Men",
+      "Amazing X-Men",
+      "Factor X",
+      "Gambit and the X-Ternals",
+      "Generation Next",
+      "Weapon X",
+      "X-Calibre",
+      "X-Man",
+      "X-Men: Omega"
+    ],
+    "writers": [
+      "Scott Lobdell",
+      "Mark Waid",
+      "Fabian Nicieza",
+      "and others"
+    ],
+    "artists": [],
+    "characters": [
+      "Apocalypse",
+      "Magneto",
+      "Bishop",
+      "Sabretooth"
+    ],
+    "leadsInto": [],
+    "summary": "With Professor X dead before the X-Men began, Apocalypse rules America and Magneto leads the resistance. Every X-book was replaced for four months.",
+    "source": "https://en.wikipedia.org/wiki/Age_of_Apocalypse"
+  },
+  {
+    "id": "one-nation-under-doom-1995",
+    "name": "One Nation Under Doom",
+    "tier": "minor",
+    "universe": "marvel-2099",
+    "line": "other",
+    "start": "1995-05",
+    "end": "1995-10",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Banner across the 2099 line",
+    "core": [
+      "Doom 2099",
+      "and the 2099 line"
+    ],
+    "writers": [
+      "Warren Ellis",
+      "and others"
+    ],
+    "artists": [],
+    "characters": [
+      "Doom 2099",
+      "Spider-Man 2099"
+    ],
+    "leadsInto": [],
+    "summary": "Doctor Doom makes himself President of the United States in 2099.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "over-the-edge-1995",
+    "name": "Over the Edge",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "1995-08",
+    "end": "1995-10",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through the Marvel Edge titles",
+    "core": [
+      "Double Edge: Alpha #1",
+      "Double Edge: Omega #1"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Punisher",
+      "Nick Fury"
+    ],
+    "leadsInto": [],
+    "summary": "The Punisher is brainwashed into blaming Nick Fury for his family's murder, and he goes hunting.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "onslaught-1996",
+    "name": "Onslaught",
+    "tier": "company",
+    "universe": "main",
+    "line": "x-men",
+    "start": "1996-08",
+    "end": "1996-10",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover bookended by two one-shots",
+    "core": [
+      "Onslaught: X-Men #1",
+      "Onslaught: Marvel Universe #1",
+      "X-Men #53-57",
+      "The Uncanny X-Men #333-337"
+    ],
+    "writers": [
+      "Scott Lobdell",
+      "Mark Waid"
+    ],
+    "artists": [
+      "Andy Kubert",
+      "Adam Kubert",
+      "and others"
+    ],
+    "characters": [
+      "Onslaught",
+      "Professor X",
+      "Avengers",
+      "Fantastic Four"
+    ],
+    "leadsInto": [
+      "heroes-reborn-1996"
+    ],
+    "summary": "A being born from the minds of Professor X and Magneto breaks loose, and stopping it appears to cost the Avengers and the Fantastic Four their lives.",
+    "source": "https://en.wikipedia.org/wiki/Onslaught_(Marvel_Comics)",
+    "note": "The bar runs from the first one-shot to the last. X-Men #53, where the lead-in begins, is dated June 1996."
+  },
+  {
+    "id": "heroes-reborn-1996",
+    "name": "Heroes Reborn",
+    "tier": "line",
+    "universe": "heroes-reborn",
+    "line": "other",
+    "start": "1996-11",
+    "end": "1997-11",
+    "startBasis": "estimate",
+    "endBasis": "estimate",
+    "format": "Banner across 4 relaunched series",
+    "core": [
+      "The Avengers",
+      "Captain America",
+      "Fantastic Four",
+      "Iron Man"
+    ],
+    "writers": [
+      "Jim Lee",
+      "Rob Liefeld",
+      "James Robinson",
+      "and others"
+    ],
+    "artists": [
+      "Jim Lee",
+      "Rob Liefeld",
+      "and others"
+    ],
+    "characters": [
+      "Avengers",
+      "Fantastic Four",
+      "Captain America",
+      "Iron Man"
+    ],
+    "leadsInto": [
+      "heroes-reborn-the-return-1997"
+    ],
+    "summary": "The heroes lost to Onslaught live on in a pocket universe made by Franklin Richards, with no memory of who they were. A World War III crossover with WildStorm's characters closes it.",
+    "source": "https://en.wikipedia.org/wiki/Heroes_Reborn_(1996_comic)"
+  },
+  {
+    "id": "operation-zero-tolerance-1997",
+    "name": "Operation: Zero Tolerance",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "1997-06",
+    "end": "1997-11",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through the X-books",
+    "core": [
+      "X-Men",
+      "Wolverine",
+      "Generation X",
+      "Cable",
+      "X-Force"
+    ],
+    "writers": [
+      "Scott Lobdell",
+      "James Robinson",
+      "Larry Hama"
+    ],
+    "artists": [],
+    "characters": [
+      "Bastion",
+      "Iceman",
+      "Cable",
+      "Jubilee"
+    ],
+    "leadsInto": [],
+    "summary": "Bastion runs a government-backed hunt for mutants, using Sentinels hidden inside ordinary people.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "flashback-1997",
+    "name": "Flashback",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "1997-07",
+    "end": "1997-07",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "One month of issues numbered -1",
+    "core": [
+      "Issue #-1 of series across the line"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Spider-Man",
+      "X-Men",
+      "Stan Lee"
+    ],
+    "leadsInto": [],
+    "summary": "For a month, Marvel's series told stories set before their heroes became heroes.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "heroes-reborn-the-return-1997",
+    "name": "Heroes Reborn: The Return",
+    "tier": "minor",
+    "universe": "heroes-reborn",
+    "line": "other",
+    "start": "1997-12",
+    "end": "1997-12",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "4-issue limited series",
+    "core": [
+      "Heroes Reborn: The Return #1-4"
+    ],
+    "writers": [
+      "Peter David"
+    ],
+    "artists": [
+      "Salvador Larroca"
+    ],
+    "characters": [
+      "Franklin Richards",
+      "Fantastic Four",
+      "Avengers",
+      "Hulk"
+    ],
+    "leadsInto": [],
+    "summary": "Franklin Richards has to choose between two worlds, and the missing heroes find their way home.",
+    "source": "https://en.wikipedia.org/wiki/Heroes_Reborn_(1996_comic)"
+  },
+  {
+    "id": "identity-crisis-1998",
+    "name": "Identity Crisis",
+    "tier": "minor",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "1998-04",
+    "end": "1998-06",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Banner across the Spider-Man titles",
+    "core": [
+      "The Amazing Spider-Man",
+      "The Sensational Spider-Man",
+      "Peter Parker: Spider-Man",
+      "The Spectacular Spider-Man"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Spider-Man",
+      "Norman Osborn"
+    ],
+    "leadsInto": [],
+    "summary": "Framed and wanted, Peter Parker puts Spider-Man away and becomes four new heroes instead.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "siege-of-wundagore-1998",
+    "name": "Siege of Wundagore",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "1998-09",
+    "end": "1998-10",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through 2 series",
+    "core": [
+      "Quicksilver",
+      "Heroes for Hire"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Quicksilver",
+      "High Evolutionary",
+      "Exodus"
+    ],
+    "leadsInto": [],
+    "summary": "Exodus and his Acolytes attack the High Evolutionary's mountain.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "the-gathering-of-five-1998",
+    "name": "The Gathering of Five",
+    "tier": "minor",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "1998-10",
+    "end": "1999-03",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through the Spider-Man titles",
+    "core": [
+      "The Amazing Spider-Man",
+      "The Sensational Spider-Man",
+      "Peter Parker: Spider-Man",
+      "The Spectacular Spider-Man"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Norman Osborn",
+      "Spider-Man"
+    ],
+    "leadsInto": [],
+    "summary": "Norman Osborn joins a ritual that gives its five members gifts or curses, and expects the best one for himself.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "blood-brothers-1998",
+    "name": "Blood Brothers",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "1998-12",
+    "end": "1999-01",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through 2 series",
+    "core": [
+      "Cable",
+      "X-Man"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Cable",
+      "X-Man",
+      "Madelyne Pryor"
+    ],
+    "leadsInto": [],
+    "summary": "Cable and Nate Grey, two versions of the same man, are thrown together over Madelyne Pryor.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "the-hunt-for-xavier-1998",
+    "name": "The Hunt for Xavier",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "1998-12",
+    "end": "1999-02",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through 2 series",
+    "core": [
+      "The Uncanny X-Men",
+      "X-Men"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Professor X",
+      "Cerebro",
+      "X-Men"
+    ],
+    "leadsInto": [],
+    "summary": "Cerebro has come to life with a team of its own, and the X-Men race it to find the missing Professor X.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "the-magneto-war-1999",
+    "name": "The Magneto War",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "1999-03",
+    "end": "1999-04",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through 2 series",
+    "core": [
+      "The Uncanny X-Men",
+      "X-Men"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Magneto",
+      "Joseph",
+      "X-Men"
+    ],
+    "leadsInto": [],
+    "summary": "Magneto holds the planet to ransom and is handed Genosha to rule.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "the-eighth-day-1999",
+    "name": "The Eighth Day",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "1999-08",
+    "end": "1999-09",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "4-part crossover",
+    "core": [
+      "Juggernaut: The Eighth Day #1",
+      "Iron Man",
+      "Thor",
+      "Peter Parker: Spider-Man"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Juggernaut",
+      "Exemplars",
+      "Iron Man",
+      "Thor"
+    ],
+    "leadsInto": [],
+    "summary": "Seven more people get powers like the Juggernaut's and begin building a machine to end free will.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "contest-of-champions-ii-1999",
+    "name": "Contest of Champions II",
+    "tier": "minor",
+    "universe": "main",
+    "line": "avengers",
+    "start": "1999-09",
+    "end": "1999-11",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "5-issue limited series",
+    "core": [
+      "Contest of Champions II #1-5"
+    ],
+    "writers": [
+      "Chris Claremont"
+    ],
+    "artists": [],
+    "characters": [
+      "The Brood",
+      "Iron Man",
+      "Rogue"
+    ],
+    "leadsInto": [],
+    "summary": "Aliens invite Earth's heroes to fight one another in friendly matches that are not friendly at all.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "the-shattering-1999",
+    "name": "The Shattering",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "1999-09",
+    "end": "1999-12",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through 2 series",
+    "core": [
+      "The Uncanny X-Men",
+      "X-Men"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Professor X",
+      "Wolverine",
+      "X-Men"
+    ],
+    "leadsInto": [],
+    "summary": "Professor X starts acting strangely and the team falls apart, just as Apocalypse makes his move.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "the-twelve-2000",
+    "name": "The Twelve",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2000-01",
+    "end": "2000-02",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through the X-books",
+    "core": [
+      "The Uncanny X-Men",
+      "X-Men",
+      "Cable",
+      "Wolverine"
+    ],
+    "writers": [
+      "Alan Davis"
+    ],
+    "artists": [],
+    "characters": [
+      "Apocalypse",
+      "Cyclops",
+      "Cable"
+    ],
+    "leadsInto": [],
+    "summary": "Apocalypse gathers the twelve mutants named in an old prophecy to make himself all-powerful.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "nefaria-protocols-2000",
+    "name": "Nefaria Protocols",
+    "tier": "minor",
+    "universe": "main",
+    "line": "avengers",
+    "start": "2000-06",
+    "end": "2000-11",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through the Avengers titles",
+    "core": [
+      "The Avengers",
+      "Thunderbolts"
+    ],
+    "writers": [
+      "Kurt Busiek",
+      "Fabian Nicieza"
+    ],
+    "artists": [],
+    "characters": [
+      "Count Nefaria",
+      "Wonder Man",
+      "Avengers",
+      "Thunderbolts"
+    ],
+    "leadsInto": [],
+    "summary": "Count Nefaria seizes control of everyone with ion powers, and the Avengers and Thunderbolts have to join up.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "maximum-security-2000",
+    "name": "Maximum Security",
+    "tier": "line",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "2000-11",
+    "end": "2001-01",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "3-issue limited series with tie-ins",
+    "core": [
+      "Maximum Security #1-3"
+    ],
+    "writers": [
+      "Kurt Busiek"
+    ],
+    "artists": [
+      "Jerry Ordway"
+    ],
+    "characters": [
+      "U.S.Agent",
+      "Ego",
+      "Avengers"
+    ],
+    "leadsInto": [],
+    "summary": "The galaxy's powers vote to use Earth as a prison, and alien convicts start arriving.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "dreams-end-2001",
+    "name": "Dream's End",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2001-01",
+    "end": "2001-01",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "4-part crossover",
+    "core": [
+      "The Uncanny X-Men",
+      "Cable",
+      "Bishop: The Last X-Man",
+      "X-Men"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Mystique",
+      "Senator Kelly",
+      "Moira MacTaggert"
+    ],
+    "leadsInto": [],
+    "summary": "Mystique's Brotherhood goes after Senator Kelly and the cure for the Legacy Virus.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "eve-of-destruction-2001",
+    "name": "Eve of Destruction",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2001-04",
+    "end": "2001-06",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through 2 series",
+    "core": [
+      "The Uncanny X-Men",
+      "X-Men"
+    ],
+    "writers": [
+      "Scott Lobdell"
+    ],
+    "artists": [],
+    "characters": [
+      "Jean Grey",
+      "Magneto",
+      "Professor X"
+    ],
+    "leadsInto": [],
+    "summary": "Magneto builds an army on Genosha, and Jean Grey recruits a scratch team to rescue Professor X.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "ultimate-war-2003",
+    "name": "Ultimate War",
+    "tier": "minor",
+    "universe": "ultimate",
+    "line": "other",
+    "start": "2003-02",
+    "end": "2003-04",
+    "startBasis": "estimate",
+    "endBasis": "estimate",
+    "format": "4-issue limited series",
+    "core": [
+      "Ultimate War #1-4"
+    ],
+    "writers": [
+      "Mark Millar"
+    ],
+    "artists": [
+      "Chris Bachalo"
+    ],
+    "characters": [
+      "Ultimates",
+      "Ultimate X-Men",
+      "Magneto"
+    ],
+    "leadsInto": [],
+    "summary": "In the Ultimate universe, the Ultimates are sent to hunt the X-Men.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "ultimate-six-2003",
+    "name": "Ultimate Six",
+    "tier": "minor",
+    "universe": "ultimate",
+    "line": "other",
+    "start": "2003-11",
+    "end": "2004-06",
+    "startBasis": "estimate",
+    "endBasis": "estimate",
+    "format": "7-issue limited series",
+    "core": [
+      "Ultimate Six #1-7"
+    ],
+    "writers": [
+      "Brian Michael Bendis"
+    ],
+    "artists": [
+      "Trevor Hairsine"
+    ],
+    "characters": [
+      "Ultimates",
+      "Ultimate Spider-Man",
+      "Norman Osborn"
+    ],
+    "leadsInto": [],
+    "summary": "Five of S.H.I.E.L.D.'s prisoners break out and want Spider-Man as their sixth.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "avengers-disassembled-2004",
+    "name": "Avengers Disassembled",
+    "tier": "company",
+    "universe": "main",
+    "line": "avengers",
+    "start": "2004-09",
+    "end": "2005-01",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "Crossover through the Avengers titles",
+    "core": [
+      "The Avengers #500-503",
+      "Avengers Finale #1"
+    ],
+    "writers": [
+      "Brian Michael Bendis"
+    ],
+    "artists": [
+      "David Finch",
+      "and others"
+    ],
+    "characters": [
+      "Scarlet Witch",
+      "Captain America",
+      "Iron Man",
+      "Hawkeye"
+    ],
+    "leadsInto": [
+      "house-of-m-2005"
+    ],
+    "summary": "Scarlet Witch loses control of her powers and the team is taken apart from the inside, clearing the way for the New Avengers.",
+    "source": "https://en.wikipedia.org/wiki/Avengers_Disassembled"
+  },
+  {
+    "id": "ultimate-galactus-trilogy-2004",
+    "name": "Ultimate Galactus Trilogy",
+    "tier": "minor",
+    "universe": "ultimate",
+    "line": "other",
+    "start": "2004-10",
+    "end": "2006-06",
+    "startBasis": "estimate",
+    "endBasis": "estimate",
+    "format": "3 limited series",
+    "core": [
+      "Ultimate Nightmare",
+      "Ultimate Secret",
+      "Ultimate Extinction"
+    ],
+    "writers": [
+      "Warren Ellis"
+    ],
+    "artists": [],
+    "characters": [
+      "Gah Lak Tus",
+      "Ultimates",
+      "Ultimate X-Men"
+    ],
+    "leadsInto": [],
+    "summary": "The Ultimate universe learns that a world-eating swarm is on its way.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "last-hero-standing-2005",
+    "name": "Last Hero Standing",
+    "tier": "line",
+    "universe": "mc2",
+    "line": "other",
+    "start": "2005-08",
+    "end": "2005-08",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "5-issue weekly series",
+    "core": [
+      "Last Hero Standing #1-5"
+    ],
+    "writers": [
+      "Tom DeFalco"
+    ],
+    "artists": [
+      "Pat Olliffe"
+    ],
+    "characters": [
+      "Spider-Girl",
+      "Captain America",
+      "Loki",
+      "A-Next"
+    ],
+    "leadsInto": [],
+    "summary": "In the future of Spider-Girl, Loki kidnaps heroes and turns them on each other, and Captain America makes his last stand.",
+    "source": "https://en.wikipedia.org/wiki/Last_Hero_Standing"
+  },
+  {
+    "id": "house-of-m-2005",
+    "name": "House of M",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "2005-08",
+    "end": "2005-12",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "8-issue limited series",
+    "core": [
+      "House of M #1-8"
+    ],
+    "writers": [
+      "Brian Michael Bendis"
+    ],
+    "artists": [
+      "Olivier Coipel"
+    ],
+    "characters": [
+      "Scarlet Witch",
+      "Wolverine",
+      "Magneto",
+      "Quicksilver"
+    ],
+    "leadsInto": [
+      "endangered-species-2007"
+    ],
+    "summary": "Scarlet Witch remakes the world into one ruled by mutants, and Wolverine is the one who remembers how things were.",
+    "source": "https://en.wikipedia.org/wiki/House_of_M"
+  },
+  {
+    "id": "wild-kingdom-2005",
+    "name": "Wild Kingdom",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "2005-11",
+    "end": "2005-12",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "4-part crossover",
+    "core": [
+      "Black Panther",
+      "X-Men"
+    ],
+    "writers": [
+      "Reginald Hudlin",
+      "Peter Milligan"
+    ],
+    "artists": [],
+    "characters": [
+      "Black Panther",
+      "Storm",
+      "X-Men"
+    ],
+    "leadsInto": [],
+    "summary": "Mutated animals near Wakanda bring the X-Men and the Black Panther to the same place.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "ultimate-x4-2005",
+    "name": "Ultimate X4",
+    "tier": "minor",
+    "universe": "ultimate",
+    "line": "other",
+    "start": "2005-12",
+    "end": "2006-02",
+    "startBasis": "estimate",
+    "endBasis": "estimate",
+    "format": "2-part crossover",
+    "core": [
+      "Ultimate X4 #1-2"
+    ],
+    "writers": [
+      "Mike Carey"
+    ],
+    "artists": [
+      "Pasqual Ferry"
+    ],
+    "characters": [
+      "Ultimate X-Men",
+      "Ultimate Fantastic Four"
+    ],
+    "leadsInto": [],
+    "summary": "Someone steals Cerebro, and the Ultimate X-Men and Fantastic Four meet.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "the-other-2005",
+    "name": "The Other",
+    "tier": "line",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2005-12",
+    "end": "2006-03",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "12-part crossover",
+    "core": [
+      "Friendly Neighborhood Spider-Man #1-4",
+      "Marvel Knights Spider-Man #19-22",
+      "The Amazing Spider-Man #525-528"
+    ],
+    "writers": [
+      "J. Michael Straczynski",
+      "Peter David",
+      "Reginald Hudlin"
+    ],
+    "artists": [
+      "Mike Wieringo",
+      "Pat Lee",
+      "Mike Deodato"
+    ],
+    "characters": [
+      "Spider-Man",
+      "Morlun",
+      "Mary Jane"
+    ],
+    "leadsInto": [],
+    "summary": "Spider-Man is dying, Morlun is back, and what comes out of it has new powers.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "marvel-zombies-2005",
+    "name": "Marvel Zombies",
+    "tier": "minor",
+    "universe": "zombies",
+    "line": "other",
+    "start": "2005-12",
+    "end": "2006-04",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "5-issue limited series",
+    "core": [
+      "Marvel Zombies #1-5"
+    ],
+    "writers": [
+      "Robert Kirkman"
+    ],
+    "artists": [
+      "Sean Phillips"
+    ],
+    "characters": [
+      "Zombie heroes",
+      "Silver Surfer",
+      "Black Panther"
+    ],
+    "leadsInto": [],
+    "summary": "Every hero on one Earth is a hungry zombie, the food has run out, and then the Silver Surfer drops in.",
+    "source": "https://en.wikipedia.org/wiki/Marvel_Zombies"
+  },
+  {
+    "id": "captain-universe-2006",
+    "name": "Captain Universe",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "2006-01",
+    "end": "2006-01",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "5 one-shots",
+    "core": [
+      "Captain Universe one-shots"
+    ],
+    "writers": [
+      "Jay Faerber"
+    ],
+    "artists": [],
+    "characters": [
+      "Captain Universe",
+      "Hulk",
+      "Daredevil",
+      "X-23"
+    ],
+    "leadsInto": [],
+    "summary": "The Uni-Power passes from hero to hero, trying to get a warning out.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "annihilation-2006",
+    "name": "Annihilation",
+    "tier": "line",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "2006-05",
+    "end": "2007-03",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "Prologue, 4 limited series and a 6-issue finale",
+    "core": [
+      "Annihilation Prologue #1",
+      "Annihilation #1-6",
+      "Nova",
+      "Silver Surfer",
+      "Super-Skrull",
+      "Ronan"
+    ],
+    "writers": [
+      "Keith Giffen",
+      "Dan Abnett",
+      "Andy Lanning",
+      "and others"
+    ],
+    "artists": [
+      "Andrea Di Vito"
+    ],
+    "characters": [
+      "Nova",
+      "Annihilus",
+      "Drax",
+      "Ronan"
+    ],
+    "leadsInto": [
+      "annihilation-conquest-2008"
+    ],
+    "summary": "Annihilus pours out of the Negative Zone with a fleet that swallows worlds, and Nova leads what is left of the defence.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "last-planet-standing-2006",
+    "name": "Last Planet Standing",
+    "tier": "line",
+    "universe": "mc2",
+    "line": "other",
+    "start": "2006-07",
+    "end": "2006-09",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "5-issue limited series",
+    "core": [
+      "Last Planet Standing #1-5"
+    ],
+    "writers": [
+      "Tom DeFalco"
+    ],
+    "artists": [
+      "Pat Olliffe"
+    ],
+    "characters": [
+      "Galactus",
+      "Silver Surfer",
+      "Spider-Girl",
+      "Fantastic Five"
+    ],
+    "leadsInto": [],
+    "summary": "Galactus eats his way toward Earth in the future of Spider-Girl, and the Silver Surfer settles it.",
+    "source": "https://en.wikipedia.org/wiki/Last_Planet_Standing"
+  },
+  {
+    "id": "civil-war-2006",
+    "name": "Civil War",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "2006-07",
+    "end": "2007-01",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "7-issue limited series",
+    "core": [
+      "Civil War #1-7"
+    ],
+    "writers": [
+      "Mark Millar"
+    ],
+    "artists": [
+      "Steve McNiven"
+    ],
+    "characters": [
+      "Iron Man",
+      "Captain America",
+      "Spider-Man"
+    ],
+    "leadsInto": [
+      "secret-invasion-2008"
+    ],
+    "summary": "After a disaster kills hundreds, a new law makes superheroes register with the government. Iron Man backs it, Captain America fights it, and everyone picks a side.",
+    "source": "https://en.wikipedia.org/wiki/Civil_War_(comics)",
+    "note": "Issue #7 is cover-dated January 2007 but shipped late, on February 21."
+  },
+  {
+    "id": "ultimate-power-2006",
+    "name": "Ultimate Power",
+    "tier": "minor",
+    "universe": "ultimate",
+    "line": "other",
+    "start": "2006-12",
+    "end": "2008-02",
+    "startBasis": "estimate",
+    "endBasis": "estimate",
+    "format": "9-issue limited series",
+    "core": [
+      "Ultimate Power #1-9"
+    ],
+    "writers": [
+      "Brian Michael Bendis",
+      "J. Michael Straczynski",
+      "Jeph Loeb"
+    ],
+    "artists": [
+      "Greg Land"
+    ],
+    "characters": [
+      "Ultimates",
+      "Squadron Supreme",
+      "Reed Richards"
+    ],
+    "leadsInto": [],
+    "summary": "The Squadron Supreme come to arrest the Ultimate Reed Richards for what one of his probes did to their world.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "back-in-black-2007",
+    "name": "Back in Black",
+    "tier": "minor",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2007-03",
+    "end": "2007-08",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "Banner across the Spider-Man titles",
+    "core": [
+      "The Amazing Spider-Man",
+      "Friendly Neighborhood Spider-Man",
+      "The Sensational Spider-Man"
+    ],
+    "writers": [
+      "J. Michael Straczynski",
+      "Peter David",
+      "Roberto Aguirre-Sacasa"
+    ],
+    "artists": [],
+    "characters": [
+      "Spider-Man",
+      "Aunt May",
+      "Kingpin"
+    ],
+    "leadsInto": [
+      "one-more-day-2007"
+    ],
+    "summary": "Aunt May is shot after Peter unmasks in Civil War, and he goes after whoever ordered it in his black costume.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "fallen-son-2007",
+    "name": "Fallen Son",
+    "tier": "minor",
+    "universe": "main",
+    "line": "avengers",
+    "start": "2007-04",
+    "end": "2007-08",
+    "startBasis": "estimate",
+    "endBasis": "estimate",
+    "format": "5 one-shots",
+    "core": [
+      "Fallen Son: The Death of Captain America #1-5"
+    ],
+    "writers": [
+      "Jeph Loeb"
+    ],
+    "artists": [],
+    "characters": [
+      "Captain America",
+      "Wolverine",
+      "Iron Man",
+      "Spider-Man"
+    ],
+    "leadsInto": [],
+    "summary": "Captain America is dead after Civil War. Five issues, one for each stage of grief.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "marvel-zombies-vs-the-army-of-darkness-2007",
+    "name": "Marvel Zombies vs. The Army of Darkness",
+    "tier": "minor",
+    "universe": "zombies",
+    "line": "other",
+    "start": "2007-05",
+    "end": "2007-09",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "5-issue crossover with Dynamite's Army of Darkness",
+    "core": [
+      "Marvel Zombies vs. The Army of Darkness #1-5"
+    ],
+    "writers": [
+      "John Layman"
+    ],
+    "artists": [],
+    "characters": [
+      "Ash Williams",
+      "Zombie heroes"
+    ],
+    "leadsInto": [],
+    "summary": "Ash from the Evil Dead films lands on the zombie Earth on the day it all starts.",
+    "source": "https://en.wikipedia.org/wiki/Marvel_Zombies"
+  },
+  {
+    "id": "endangered-species-2007",
+    "name": "Endangered Species",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2007-06",
+    "end": "2007-12",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "One-shot and backup stories through the X-books",
+    "core": [
+      "X-Men: Endangered Species",
+      "X-Men",
+      "The Uncanny X-Men",
+      "X-Factor",
+      "New X-Men"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Beast",
+      "Dark Beast"
+    ],
+    "leadsInto": [
+      "messiah-complex-2007"
+    ],
+    "summary": "After House of M leaves a few hundred mutants alive, Beast asks anyone who might help how to undo it.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "mystic-arcana-2007",
+    "name": "Mystic Arcana",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "2007-08",
+    "end": "2008-01",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "Series of one-shots",
+    "core": [
+      "Mystic Arcana one-shots"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Magik",
+      "Black Knight",
+      "Scarlet Witch",
+      "Nico Minoru"
+    ],
+    "leadsInto": [],
+    "summary": "Four of Marvel's magic characters, and a search for four objects of power.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "world-war-hulk-2007",
+    "name": "World War Hulk",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "2007-08",
+    "end": "2008-01",
+    "startBasis": "derived",
+    "endBasis": "listed",
+    "format": "5-issue limited series",
+    "core": [
+      "World War Hulk #1-5"
+    ],
+    "writers": [
+      "Greg Pak"
+    ],
+    "artists": [
+      "John Romita Jr."
+    ],
+    "characters": [
+      "Hulk",
+      "Iron Man",
+      "Doctor Strange",
+      "Mister Fantastic"
+    ],
+    "leadsInto": [],
+    "summary": "The Hulk returns from the planet he was exiled to and comes for the heroes who sent him there.",
+    "source": "https://en.wikipedia.org/wiki/World_War_Hulk"
+  },
+  {
+    "id": "one-more-day-2007",
+    "name": "One More Day",
+    "tier": "minor",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2007-09",
+    "end": "2007-12",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "4-part crossover",
+    "core": [
+      "The Amazing Spider-Man #544",
+      "Friendly Neighborhood Spider-Man #24",
+      "The Sensational Spider-Man #41",
+      "The Amazing Spider-Man #545"
+    ],
+    "writers": [
+      "J. Michael Straczynski"
+    ],
+    "artists": [
+      "Joe Quesada"
+    ],
+    "characters": [
+      "Spider-Man",
+      "Mary Jane",
+      "Mephisto"
+    ],
+    "leadsInto": [],
+    "summary": "To save Aunt May, Peter and Mary Jane let Mephisto take their marriage.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "marvel-zombies-2-2007",
+    "name": "Marvel Zombies 2",
+    "tier": "minor",
+    "universe": "zombies",
+    "line": "other",
+    "start": "2007-10",
+    "end": "2008-02",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "5-issue limited series",
+    "core": [
+      "Marvel Zombies 2 #1-5"
+    ],
+    "writers": [
+      "Robert Kirkman"
+    ],
+    "artists": [
+      "Sean Phillips"
+    ],
+    "characters": [
+      "Zombie heroes",
+      "Black Panther",
+      "Wasp"
+    ],
+    "leadsInto": [],
+    "summary": "Forty years on, the zombies have eaten most of the universe and come home to look for a way out of it.",
+    "source": "https://en.wikipedia.org/wiki/Marvel_Zombies"
+  },
+  {
+    "id": "messiah-complex-2007",
+    "name": "Messiah CompleX",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2007-12",
+    "end": "2008-03",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "13-part crossover",
+    "core": [
+      "X-Men: Messiah CompleX #1",
+      "The Uncanny X-Men",
+      "X-Factor",
+      "New X-Men",
+      "X-Men"
+    ],
+    "writers": [
+      "Ed Brubaker",
+      "Mike Carey",
+      "Peter David",
+      "Craig Kyle",
+      "Christopher Yost"
+    ],
+    "artists": [],
+    "characters": [
+      "Cable",
+      "Hope Summers",
+      "Cyclops",
+      "Mister Sinister"
+    ],
+    "leadsInto": [
+      "messiah-war-2009"
+    ],
+    "summary": "The first mutant birth since House of M sets off a race for the baby between the X-Men, the Marauders and the Purifiers.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "annihilation-conquest-2008",
+    "name": "Annihilation: Conquest",
+    "tier": "line",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "2008-01",
+    "end": "2008-04",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "6-issue limited series after 4 lead-ins",
+    "core": [
+      "Annihilation: Conquest #1-6"
+    ],
+    "writers": [
+      "Dan Abnett",
+      "Andy Lanning"
+    ],
+    "artists": [
+      "Tom Raney"
+    ],
+    "characters": [
+      "Star-Lord",
+      "Phalanx",
+      "Ultron",
+      "Adam Warlock"
+    ],
+    "leadsInto": [],
+    "summary": "The Phalanx seal off Kree space, and the group that fights them becomes the modern Guardians of the Galaxy.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe",
+    "note": "These are the months of the main series. A prologue and four lead-in series came out in the second half of 2007."
+  },
+  {
+    "id": "secret-invasion-2008",
+    "name": "Secret Invasion",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "2008-06",
+    "end": "2009-01",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "8-issue limited series",
+    "core": [
+      "Secret Invasion #1-8"
+    ],
+    "writers": [
+      "Brian Michael Bendis"
+    ],
+    "artists": [
+      "Leinil Francis Yu"
+    ],
+    "characters": [
+      "Skrulls",
+      "Iron Man",
+      "Nick Fury",
+      "Norman Osborn"
+    ],
+    "leadsInto": [
+      "dark-reign-2009"
+    ],
+    "summary": "Shape-shifting Skrulls have been replacing heroes for years. Now they invade in the open, and nobody knows whom to trust.",
+    "source": "https://en.wikipedia.org/wiki/Secret_Invasion"
+  },
+  {
+    "id": "x-men-original-sin-2008",
+    "name": "X-Men: Original Sin",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2008-11",
+    "end": "2009-01",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "Crossover through 2 series",
+    "core": [
+      "X-Men: Original Sin #1",
+      "Wolverine: Origins",
+      "X-Men: Legacy"
+    ],
+    "writers": [
+      "Daniel Way",
+      "Mike Carey"
+    ],
+    "artists": [],
+    "characters": [
+      "Wolverine",
+      "Professor X",
+      "Daken"
+    ],
+    "leadsInto": [],
+    "summary": "Wolverine asks Professor X to help his son Daken, and old secrets come out between the two of them.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "war-of-kings-2009",
+    "name": "War of Kings",
+    "tier": "line",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "2009-01",
+    "end": "2009-08",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "6-issue limited series with tie-ins",
+    "core": [
+      "War of Kings #1-6"
+    ],
+    "writers": [
+      "Dan Abnett",
+      "Andy Lanning"
+    ],
+    "artists": [
+      "Paul Pelletier"
+    ],
+    "characters": [
+      "Black Bolt",
+      "Vulcan",
+      "Inhumans",
+      "Starjammers"
+    ],
+    "leadsInto": [
+      "realm-of-kings-2009"
+    ],
+    "summary": "Black Bolt's Kree and Vulcan's Shi'ar go to war, and the fight tears a hole in space.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "ultimatum-2009",
+    "name": "Ultimatum",
+    "tier": "line",
+    "universe": "ultimate",
+    "line": "other",
+    "start": "2009-01",
+    "end": "2009-09",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "5-issue limited series with tie-ins",
+    "core": [
+      "Ultimatum #1-5"
+    ],
+    "writers": [
+      "Jeph Loeb"
+    ],
+    "artists": [
+      "David Finch"
+    ],
+    "characters": [
+      "Magneto",
+      "Ultimates",
+      "Ultimate X-Men",
+      "Ultimate Spider-Man"
+    ],
+    "leadsInto": [],
+    "summary": "Magneto shifts the Earth's poles, floods New York, and kills off much of the Ultimate universe's cast.",
+    "source": "https://en.wikipedia.org/wiki/Ultimatum_(comics)"
+  },
+  {
+    "id": "dark-reign-2009",
+    "name": "Dark Reign",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "2009-02",
+    "end": "2010-01",
+    "startBasis": "listed",
+    "endBasis": "derived",
+    "format": "Banner across the line, no core series",
+    "core": [
+      "Dark Reign: New Nation #1",
+      "Dark Avengers",
+      "Dark Reign: The List one-shots"
+    ],
+    "writers": [
+      "Brian Michael Bendis",
+      "Matt Fraction",
+      "Jonathan Hickman",
+      "and others"
+    ],
+    "artists": [
+      "Various"
+    ],
+    "characters": [
+      "Norman Osborn",
+      "Dark Avengers",
+      "Doctor Doom",
+      "Loki"
+    ],
+    "leadsInto": [
+      "siege-2010",
+      "dark-reign-the-list-2009"
+    ],
+    "summary": "Norman Osborn takes the credit for beating the Skrulls, gets control of national security, and fills his own Avengers with villains.",
+    "source": "https://en.wikipedia.org/wiki/Dark_Reign_(comics)",
+    "note": "As a banner it has no official last issue. The bar ends with the Dark Reign: The List one-shots."
+  },
+  {
+    "id": "magnum-opus-2009",
+    "name": "Magnum Opus",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "2009-04",
+    "end": "2009-05",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "4-part crossover",
+    "core": [
+      "Deadpool",
+      "Thunderbolts"
+    ],
+    "writers": [
+      "Daniel Way",
+      "Andy Diggle"
+    ],
+    "artists": [],
+    "characters": [
+      "Deadpool",
+      "Thunderbolts",
+      "Norman Osborn"
+    ],
+    "leadsInto": [],
+    "summary": "Deadpool wants the pay that Norman Osborn cheated him out of, and Osborn sends the Thunderbolts.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "messiah-war-2009",
+    "name": "Messiah War",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2009-04",
+    "end": "2009-06",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "Crossover through 2 series",
+    "core": [
+      "X-Force/Cable: Messiah War #1",
+      "Cable",
+      "X-Force"
+    ],
+    "writers": [
+      "Craig Kyle",
+      "Christopher Yost",
+      "Duane Swierczynski"
+    ],
+    "artists": [],
+    "characters": [
+      "Cable",
+      "Hope Summers",
+      "X-Force",
+      "Bishop"
+    ],
+    "leadsInto": [
+      "second-coming-2010"
+    ],
+    "summary": "X-Force jumps into the future to help Cable keep young Hope alive, with Bishop and Stryfe closing in.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "timestorm-2009-2099-2009",
+    "name": "Timestorm 2009-2099",
+    "tier": "minor",
+    "universe": "marvel-2099",
+    "line": "other",
+    "start": "2009-06",
+    "end": "2009-10",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "4-issue limited series with tie-ins",
+    "core": [
+      "Timestorm 2009-2099 #1-4"
+    ],
+    "writers": [
+      "Brian Reed"
+    ],
+    "artists": [],
+    "characters": [
+      "Spider-Man",
+      "Wolverine",
+      "Spider-Man 2099"
+    ],
+    "leadsInto": [],
+    "summary": "Spider-Man and Wolverine are thrown forward into a reworked 2099.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "utopia-2009",
+    "name": "Utopia",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2009-07",
+    "end": "2009-09",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "Crossover through 2 series",
+    "core": [
+      "Dark Avengers/Uncanny X-Men: Utopia #1",
+      "The Uncanny X-Men",
+      "Dark Avengers",
+      "Dark Avengers/Uncanny X-Men: Exodus #1"
+    ],
+    "writers": [
+      "Matt Fraction"
+    ],
+    "artists": [],
+    "characters": [
+      "Norman Osborn",
+      "Cyclops",
+      "Emma Frost",
+      "Dark X-Men"
+    ],
+    "leadsInto": [],
+    "summary": "Norman Osborn puts his own X-Men on the streets of San Francisco. Cyclops answers by moving his people to an island.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "marvel-zombies-return-2009",
+    "name": "Marvel Zombies Return",
+    "tier": "minor",
+    "universe": "zombies",
+    "line": "other",
+    "start": "2009-11",
+    "end": "2009-12",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue weekly series",
+    "core": [
+      "Marvel Zombies Return #1-5"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Zombie Spider-Man",
+      "Zombie Giant-Man",
+      "The Sentry"
+    ],
+    "leadsInto": [],
+    "summary": "The zombies are thrown onto a fresh Earth, and the hunger starts all over again.",
+    "source": "https://en.wikipedia.org/wiki/Marvel_Zombies"
+  },
+  {
+    "id": "dark-reign-the-list-2009",
+    "name": "Dark Reign: The List",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "2009-11",
+    "end": "2010-01",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "8 one-shots",
+    "core": [
+      "Dark Reign: The List one-shots"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Norman Osborn",
+      "Punisher",
+      "Daredevil",
+      "Spider-Man"
+    ],
+    "leadsInto": [],
+    "summary": "Norman Osborn works down a list of people he wants dealt with, one issue for each.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "realm-of-kings-2009",
+    "name": "Realm of Kings",
+    "tier": "line",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "2009-11",
+    "end": "2010-03",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "One-shot and linked limited series",
+    "core": [
+      "Realm of Kings #1",
+      "Guardians of the Galaxy",
+      "Nova",
+      "Realm of Kings: Inhumans"
+    ],
+    "writers": [
+      "Dan Abnett",
+      "Andy Lanning"
+    ],
+    "artists": [],
+    "characters": [
+      "Quasar",
+      "Inhumans",
+      "Guardians of the Galaxy"
+    ],
+    "leadsInto": [
+      "the-thanos-imperative-2010"
+    ],
+    "summary": "The hole left by War of Kings opens onto a universe where nothing can die.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "necrosha-2009",
+    "name": "Necrosha",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2009-12",
+    "end": "2010-03",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "Crossover through 3 series",
+    "core": [
+      "X Necrosha #1",
+      "X-Force",
+      "New Mutants",
+      "X-Men: Legacy"
+    ],
+    "writers": [
+      "Craig Kyle",
+      "Christopher Yost",
+      "Zeb Wells",
+      "Mike Carey"
+    ],
+    "artists": [],
+    "characters": [
+      "Selene",
+      "X-Force",
+      "Wither"
+    ],
+    "leadsInto": [],
+    "summary": "Selene raises dead mutants as an army and tries to make herself a goddess.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "fall-of-the-hulks-2009",
+    "name": "Fall of the Hulks",
+    "tier": "line",
+    "universe": "main",
+    "line": "other",
+    "start": "2009-12",
+    "end": "2010-05",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "Crossover through the Hulk titles",
+    "core": [
+      "Fall of the Hulks: Alpha #1",
+      "Hulk",
+      "The Incredible Hulk",
+      "Fall of the Hulks: Gamma #1"
+    ],
+    "writers": [
+      "Jeff Parker",
+      "Jeph Loeb",
+      "Greg Pak"
+    ],
+    "artists": [],
+    "characters": [
+      "Hulk",
+      "Red Hulk",
+      "The Leader",
+      "M.O.D.O.K."
+    ],
+    "leadsInto": [
+      "world-war-hulks-2010"
+    ],
+    "summary": "The Leader's circle kidnaps the smartest people alive and uses them to make new Hulks.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "siege-2010",
+    "name": "Siege",
+    "tier": "company",
+    "universe": "main",
+    "line": "avengers",
+    "start": "2010-03",
+    "end": "2010-06",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "4-issue limited series",
+    "core": [
+      "Siege #1-4"
+    ],
+    "writers": [
+      "Brian Michael Bendis"
+    ],
+    "artists": [
+      "Olivier Coipel"
+    ],
+    "characters": [
+      "Norman Osborn",
+      "Thor",
+      "Loki",
+      "The Sentry"
+    ],
+    "leadsInto": [],
+    "summary": "Pushed along by Loki, Norman Osborn attacks Asgard as it floats over Broxton, Oklahoma, and his reign comes apart.",
+    "source": "https://en.wikipedia.org/wiki/Siege_(comics)"
+  },
+  {
+    "id": "second-coming-2010",
+    "name": "Second Coming",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2010-04",
+    "end": "2010-09",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "14-part crossover",
+    "core": [
+      "X-Men: Second Coming #1-2",
+      "The Uncanny X-Men",
+      "New Mutants",
+      "X-Men: Legacy",
+      "X-Force"
+    ],
+    "writers": [
+      "Matt Fraction",
+      "Zeb Wells",
+      "Mike Carey",
+      "Craig Kyle",
+      "Christopher Yost"
+    ],
+    "artists": [],
+    "characters": [
+      "Hope Summers",
+      "Cable",
+      "Nightcrawler",
+      "Bastion"
+    ],
+    "leadsInto": [],
+    "summary": "Hope comes home as a teenager, and Bastion throws everything he has at the X-Men to stop her.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "reckoning-2010",
+    "name": "Reckoning",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2010-05",
+    "end": "2010-07",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through 2 series",
+    "core": [
+      "Dark Wolverine",
+      "Wolverine: Origins"
+    ],
+    "writers": [
+      "Daniel Way",
+      "Marjorie Liu"
+    ],
+    "artists": [],
+    "characters": [
+      "Wolverine",
+      "Daken",
+      "Romulus"
+    ],
+    "leadsInto": [],
+    "summary": "Wolverine and his son Daken both go after Romulus, the man who shaped their lives.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "the-thanos-imperative-2010",
+    "name": "The Thanos Imperative",
+    "tier": "line",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "2010-05",
+    "end": "2011-01",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "6-issue limited series with bookends",
+    "core": [
+      "The Thanos Imperative #1-6"
+    ],
+    "writers": [
+      "Dan Abnett",
+      "Andy Lanning"
+    ],
+    "artists": [
+      "Miguel Sepulveda"
+    ],
+    "characters": [
+      "Thanos",
+      "Star-Lord",
+      "Nova",
+      "Lord Mar-Vell"
+    ],
+    "leadsInto": [],
+    "summary": "The Cancerverse invades, and the Guardians' only weapon against a place without death is Thanos.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "world-war-hulks-2010",
+    "name": "World War Hulks",
+    "tier": "line",
+    "universe": "main",
+    "line": "other",
+    "start": "2010-06",
+    "end": "2010-10",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through the Hulk titles",
+    "core": [
+      "World War Hulks #1",
+      "Hulk",
+      "The Incredible Hulk"
+    ],
+    "writers": [
+      "Jeph Loeb",
+      "Greg Pak"
+    ],
+    "artists": [],
+    "characters": [
+      "Hulk",
+      "Red Hulk",
+      "Red She-Hulk"
+    ],
+    "leadsInto": [],
+    "summary": "Dozens of Marvel's heroes have been turned into Hulks, and the answers about the red ones come out.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "curse-of-the-mutants-2010",
+    "name": "Curse of the Mutants",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2010-06",
+    "end": "2011-05",
+    "startBasis": "list",
+    "endBasis": "list",
+    "format": "Limited series, one-shots and the opening arc of X-Men",
+    "core": [
+      "X-Men #1-6",
+      "Death of Dracula #1"
+    ],
+    "writers": [
+      "Victor Gischler"
+    ],
+    "artists": [
+      "Paco Medina"
+    ],
+    "characters": [
+      "Jubilee",
+      "Xarus",
+      "Dracula",
+      "Cyclops"
+    ],
+    "leadsInto": [],
+    "summary": "Dracula's son unites the vampires and sets them on the X-Men, beginning with Jubilee.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "punishment-2010",
+    "name": "Punishment",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "2010-09",
+    "end": "2010-11",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through 2 series",
+    "core": [
+      "Franken-Castle",
+      "Dark Wolverine"
+    ],
+    "writers": [
+      "Rick Remender",
+      "Daniel Way",
+      "Marjorie Liu"
+    ],
+    "artists": [],
+    "characters": [
+      "Punisher",
+      "Daken",
+      "Wolverine"
+    ],
+    "leadsInto": [],
+    "summary": "The Punisher, killed and stitched back together as a monster, goes after Daken, who did the killing.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "shadowland-2010",
+    "name": "Shadowland",
+    "tier": "line",
+    "universe": "main",
+    "line": "other",
+    "start": "2010-09",
+    "end": "2011-02",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue limited series with tie-ins",
+    "core": [
+      "Shadowland #1-5"
+    ],
+    "writers": [
+      "Andy Diggle"
+    ],
+    "artists": [
+      "Billy Tan"
+    ],
+    "characters": [
+      "Daredevil",
+      "Elektra",
+      "Bullseye",
+      "Kingpin"
+    ],
+    "leadsInto": [],
+    "summary": "Daredevil builds a fortress in Hell's Kitchen for the Hand, and something takes hold of him there.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "ultimate-doomsday-2010",
+    "name": "Ultimate Doomsday",
+    "tier": "minor",
+    "universe": "ultimate",
+    "line": "other",
+    "start": "2010-09",
+    "end": "2011-06",
+    "startBasis": "estimate",
+    "endBasis": "estimate",
+    "format": "3 limited series",
+    "core": [
+      "Ultimate Comics: Enemy",
+      "Ultimate Comics: Mystery",
+      "Ultimate Comics: Doom"
+    ],
+    "writers": [
+      "Brian Michael Bendis"
+    ],
+    "artists": [
+      "Rafa Sandoval"
+    ],
+    "characters": [
+      "Reed Richards",
+      "Spider-Woman",
+      "Fantastic Four"
+    ],
+    "leadsInto": [],
+    "summary": "Someone is attacking the Ultimate universe's heroes, and it turns out to be one of their own.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "wolverine-goes-to-hell-2010",
+    "name": "Wolverine Goes to Hell",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2010-11",
+    "end": "2011-03",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through 3 series",
+    "core": [
+      "Wolverine",
+      "Daken: Dark Wolverine",
+      "X-23"
+    ],
+    "writers": [
+      "Jason Aaron",
+      "Daniel Way",
+      "Marjorie Liu"
+    ],
+    "artists": [],
+    "characters": [
+      "Wolverine",
+      "Daken",
+      "X-23"
+    ],
+    "leadsInto": [],
+    "summary": "Wolverine's soul is sent to Hell while something else drives his body.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "chaos-war-2010",
+    "name": "Chaos War",
+    "tier": "line",
+    "universe": "main",
+    "line": "other",
+    "start": "2010-12",
+    "end": "2011-02",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue limited series with tie-ins",
+    "core": [
+      "Chaos War #1-5"
+    ],
+    "writers": [
+      "Greg Pak",
+      "Fred Van Lente"
+    ],
+    "artists": [
+      "Khoi Pham"
+    ],
+    "characters": [
+      "Hercules",
+      "Amadeus Cho",
+      "Thor"
+    ],
+    "leadsInto": [],
+    "summary": "The Chaos King sets out to return everything to nothing, and Hercules leads gods and the dead against him.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "age-of-x-2011",
+    "name": "Age of X",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2011-03",
+    "end": "2011-07",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through 2 series",
+    "core": [
+      "Age of X Alpha #1",
+      "X-Men: Legacy",
+      "New Mutants"
+    ],
+    "writers": [
+      "Mike Carey"
+    ],
+    "artists": [],
+    "characters": [
+      "Legion",
+      "Rogue",
+      "Magneto"
+    ],
+    "leadsInto": [],
+    "summary": "In a world where the X-Men never formed, the last mutants hold out in a fortress, and Rogue suspects that none of it is real.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "death-of-spider-man-2011",
+    "name": "Death of Spider-Man",
+    "tier": "line",
+    "universe": "ultimate",
+    "line": "other",
+    "start": "2011-04",
+    "end": "2011-08",
+    "startBasis": "estimate",
+    "endBasis": "estimate",
+    "format": "Crossover through 2 series",
+    "core": [
+      "Ultimate Spider-Man",
+      "Ultimate Comics: Avengers vs. New Ultimates"
+    ],
+    "writers": [
+      "Brian Michael Bendis",
+      "Mark Millar"
+    ],
+    "artists": [
+      "Mark Bagley",
+      "Leinil Francis Yu"
+    ],
+    "characters": [
+      "Ultimate Spider-Man",
+      "Green Goblin",
+      "Ultimates"
+    ],
+    "leadsInto": [
+      "ultimate-fallout-2011"
+    ],
+    "summary": "The Ultimate Peter Parker makes his last stand in front of his own house.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "escape-from-the-negative-zone-2011",
+    "name": "Escape from the Negative Zone",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "2011-05",
+    "end": "2011-07",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through 3 annuals",
+    "core": [
+      "Uncanny X-Men Annual",
+      "Steve Rogers: Super-Soldier Annual",
+      "Namor: The First Mutant Annual"
+    ],
+    "writers": [
+      "James Asmus"
+    ],
+    "artists": [],
+    "characters": [
+      "Hope Summers",
+      "Steve Rogers",
+      "Namor"
+    ],
+    "leadsInto": [],
+    "summary": "Hope, Namor and Steve Rogers are stuck in a prison inside the Negative Zone.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "fear-itself-2011",
+    "name": "Fear Itself",
+    "tier": "company",
+    "universe": "main",
+    "line": "avengers",
+    "start": "2011-06",
+    "end": "2011-12",
+    "startBasis": "listed",
+    "endBasis": "derived",
+    "format": "7-issue limited series",
+    "core": [
+      "Fear Itself #1-7"
+    ],
+    "writers": [
+      "Matt Fraction"
+    ],
+    "artists": [
+      "Stuart Immonen"
+    ],
+    "characters": [
+      "Thor",
+      "Captain America",
+      "The Serpent",
+      "Sin"
+    ],
+    "leadsInto": [],
+    "summary": "The Serpent, an Asgardian god of fear who claims Odin's throne, feeds on worldwide panic while Thor and Captain America hold the line.",
+    "source": "https://en.wikipedia.org/wiki/Fear_Itself_(comics)"
+  },
+  {
+    "id": "collision-2011",
+    "name": "Collision",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2011-07",
+    "end": "2011-09",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through 2 series",
+    "core": [
+      "Daken: Dark Wolverine",
+      "X-23"
+    ],
+    "writers": [
+      "Daniel Way",
+      "Marjorie Liu"
+    ],
+    "artists": [],
+    "characters": [
+      "Daken",
+      "X-23"
+    ],
+    "leadsInto": [],
+    "summary": "Wolverine's son and his cloned daughter cross paths in Madripoor.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "ultimate-fallout-2011",
+    "name": "Ultimate Fallout",
+    "tier": "minor",
+    "universe": "ultimate",
+    "line": "other",
+    "start": "2011-09",
+    "end": "2011-10",
+    "startBasis": "estimate",
+    "endBasis": "estimate",
+    "format": "6-issue weekly series",
+    "core": [
+      "Ultimate Fallout #1-6"
+    ],
+    "writers": [
+      "Brian Michael Bendis",
+      "Jonathan Hickman",
+      "Nick Spencer"
+    ],
+    "artists": [],
+    "characters": [
+      "Miles Morales",
+      "Aunt May",
+      "Ultimates"
+    ],
+    "leadsInto": [],
+    "summary": "The world reacts to Spider-Man's death, and Miles Morales makes his first appearance.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "schism-2011",
+    "name": "Schism",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2011-09",
+    "end": "2011-12",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue limited series",
+    "core": [
+      "X-Men: Schism #1-5"
+    ],
+    "writers": [
+      "Jason Aaron"
+    ],
+    "artists": [],
+    "characters": [
+      "Cyclops",
+      "Wolverine",
+      "Kid Omega",
+      "Hellfire Club"
+    ],
+    "leadsInto": [
+      "avengers-vs-x-men-2012"
+    ],
+    "summary": "Cyclops and Wolverine fall out over sending children into battle, and the X-Men split in two.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "spider-island-2011",
+    "name": "Spider-Island",
+    "tier": "line",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2011-09",
+    "end": "2012-01",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Event in The Amazing Spider-Man with tie-ins",
+    "core": [
+      "The Amazing Spider-Man #666-673"
+    ],
+    "writers": [
+      "Dan Slott"
+    ],
+    "artists": [
+      "Humberto Ramos"
+    ],
+    "characters": [
+      "Spider-Man",
+      "The Jackal",
+      "Venom"
+    ],
+    "leadsInto": [],
+    "summary": "Everyone in Manhattan wakes up with spider-powers, and that is only the first stage.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "omega-effect-2012",
+    "name": "Omega Effect",
+    "tier": "minor",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2012-06",
+    "end": "2012-06",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "3-part crossover",
+    "core": [
+      "Avenging Spider-Man #6",
+      "The Punisher #10",
+      "Daredevil #11"
+    ],
+    "writers": [
+      "Mark Waid",
+      "Greg Rucka"
+    ],
+    "artists": [
+      "Marco Checchetto"
+    ],
+    "characters": [
+      "Daredevil",
+      "Spider-Man",
+      "Punisher"
+    ],
+    "leadsInto": [],
+    "summary": "Daredevil holds a drive full of crime secrets, and Spider-Man and the Punisher help him with it, each for his own reasons.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "avengers-vs-x-men-2012",
+    "name": "Avengers vs. X-Men",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "2012-06",
+    "end": "2012-12",
+    "startBasis": "derived",
+    "endBasis": "listed",
+    "format": "12-issue limited series",
+    "core": [
+      "Avengers vs. X-Men #1-12"
+    ],
+    "writers": [
+      "Jason Aaron",
+      "Brian Michael Bendis",
+      "Ed Brubaker",
+      "Jonathan Hickman",
+      "Matt Fraction"
+    ],
+    "artists": [
+      "John Romita Jr.",
+      "Olivier Coipel",
+      "Adam Kubert"
+    ],
+    "characters": [
+      "Hope Summers",
+      "Cyclops",
+      "Captain America",
+      "Phoenix Force"
+    ],
+    "leadsInto": [],
+    "summary": "The Phoenix Force is heading back to Earth for Hope Summers, and the two teams go to war over what to do with her.",
+    "source": "https://en.wikipedia.org/wiki/Avengers_vs._X-Men"
+  },
+  {
+    "id": "exiled-2012",
+    "name": "Exiled",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "2012-07",
+    "end": "2012-07",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-part crossover",
+    "core": [
+      "Exiled #1",
+      "Journey into Mystery",
+      "New Mutants"
+    ],
+    "writers": [
+      "Kieron Gillen",
+      "Dan Abnett",
+      "Andy Lanning"
+    ],
+    "artists": [],
+    "characters": [
+      "Loki",
+      "New Mutants",
+      "Sigurd"
+    ],
+    "leadsInto": [],
+    "summary": "The Asgardians of New York are suddenly ordinary people with ordinary jobs, and Loki and the New Mutants try to find out why.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "divided-we-fall-2012",
+    "name": "Divided We Fall",
+    "tier": "line",
+    "universe": "ultimate",
+    "line": "other",
+    "start": "2012-09",
+    "end": "2012-10",
+    "startBasis": "estimate",
+    "endBasis": "estimate",
+    "format": "Crossover through the Ultimate line",
+    "core": [
+      "Ultimate Comics: Ultimates",
+      "Ultimate Comics: Spider-Man",
+      "Ultimate Comics: X-Men"
+    ],
+    "writers": [
+      "Sam Humphries",
+      "Brian Michael Bendis",
+      "Brian Wood"
+    ],
+    "artists": [],
+    "characters": [
+      "Captain America",
+      "Miles Morales",
+      "Ultimate X-Men"
+    ],
+    "leadsInto": [
+      "united-we-stand-2012"
+    ],
+    "summary": "The Ultimate version of the United States breaks apart into warring states.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "united-we-stand-2012",
+    "name": "United We Stand",
+    "tier": "line",
+    "universe": "ultimate",
+    "line": "other",
+    "start": "2012-11",
+    "end": "2013-01",
+    "startBasis": "estimate",
+    "endBasis": "estimate",
+    "format": "Crossover through the Ultimate line",
+    "core": [
+      "Ultimate Comics: Ultimates",
+      "Ultimate Comics: Spider-Man",
+      "Ultimate Comics: X-Men"
+    ],
+    "writers": [
+      "Sam Humphries",
+      "Brian Michael Bendis",
+      "Brian Wood"
+    ],
+    "artists": [],
+    "characters": [
+      "Captain America",
+      "Miles Morales",
+      "Hydra"
+    ],
+    "leadsInto": [],
+    "summary": "Captain America is elected President and tries to put the country back together.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "end-times-2012",
+    "name": "End Times",
+    "tier": "minor",
+    "universe": "main",
+    "line": "avengers",
+    "start": "2012-12",
+    "end": "2013-01",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Closing arcs of 2 series",
+    "core": [
+      "The Avengers",
+      "New Avengers"
+    ],
+    "writers": [
+      "Brian Michael Bendis"
+    ],
+    "artists": [],
+    "characters": [
+      "Avengers",
+      "Wasp",
+      "Doctor Strange"
+    ],
+    "leadsInto": [],
+    "summary": "Brian Michael Bendis ends his eight years on the Avengers in two closing stories.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "minimum-carnage-2012",
+    "name": "Minimum Carnage",
+    "tier": "minor",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2012-12",
+    "end": "2013-01",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through 2 series",
+    "core": [
+      "Minimum Carnage: Alpha #1",
+      "Venom",
+      "Scarlet Spider",
+      "Minimum Carnage: Omega #1"
+    ],
+    "writers": [
+      "Cullen Bunn",
+      "Christopher Yost"
+    ],
+    "artists": [],
+    "characters": [
+      "Carnage",
+      "Scarlet Spider",
+      "Venom"
+    ],
+    "leadsInto": [],
+    "summary": "Scarlet Spider and Venom chase Carnage into the Microverse.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "x-termination-2013",
+    "name": "X-Termination",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2013-05",
+    "end": "2013-06",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through 3 series",
+    "core": [
+      "X-Termination #1-2",
+      "Astonishing X-Men",
+      "Age of Apocalypse",
+      "X-Treme X-Men"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Dark Nightcrawler",
+      "X-Treme X-Men"
+    ],
+    "leadsInto": [],
+    "summary": "Travel between worlds lets out three world-killers, and heroes from three realities have to shut them in again.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "age-of-ultron-2013",
+    "name": "Age of Ultron",
+    "tier": "company",
+    "universe": "main",
+    "line": "avengers",
+    "start": "2013-05",
+    "end": "2013-08",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "10-issue limited series",
+    "core": [
+      "Age of Ultron #1-10"
+    ],
+    "writers": [
+      "Brian Michael Bendis"
+    ],
+    "artists": [
+      "Bryan Hitch",
+      "Brandon Peterson",
+      "Carlos Pacheco",
+      "and others"
+    ],
+    "characters": [
+      "Ultron",
+      "Wolverine",
+      "Invisible Woman",
+      "Hank Pym"
+    ],
+    "leadsInto": [],
+    "summary": "With Ultron already in control of the world, Wolverine and the Invisible Woman go back in time to stop Hank Pym from building him.",
+    "source": "https://en.wikipedia.org/wiki/Age_of_Ultron"
+  },
+  {
+    "id": "the-enemy-within-2013",
+    "name": "The Enemy Within",
+    "tier": "minor",
+    "universe": "main",
+    "line": "avengers",
+    "start": "2013-07",
+    "end": "2013-09",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through 2 series",
+    "core": [
+      "Avengers: The Enemy Within #1",
+      "Captain Marvel",
+      "Avengers Assemble"
+    ],
+    "writers": [
+      "Kelly Sue DeConnick"
+    ],
+    "artists": [],
+    "characters": [
+      "Captain Marvel",
+      "Yon-Rogg",
+      "Avengers"
+    ],
+    "leadsInto": [],
+    "summary": "Someone is sending enemies out of Carol Danvers's past, while flying is slowly killing her.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "hunger-2013",
+    "name": "Hunger",
+    "tier": "minor",
+    "universe": "ultimate",
+    "line": "other",
+    "start": "2013-09",
+    "end": "2013-12",
+    "startBasis": "estimate",
+    "endBasis": "estimate",
+    "format": "4-issue limited series",
+    "core": [
+      "Hunger #1-4"
+    ],
+    "writers": [
+      "Joshua Hale Fialkov"
+    ],
+    "artists": [
+      "Leonard Kirk"
+    ],
+    "characters": [
+      "Galactus",
+      "Rick Jones",
+      "Silver Surfer"
+    ],
+    "leadsInto": [
+      "cataclysm-2014"
+    ],
+    "summary": "The Galactus of the main Marvel universe falls into the Ultimate one and joins up with its swarm.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "infinity-2013",
+    "name": "Infinity",
+    "tier": "company",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "2013-10",
+    "end": "2014-01",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "6-issue limited series",
+    "core": [
+      "Infinity #1-6"
+    ],
+    "writers": [
+      "Jonathan Hickman"
+    ],
+    "artists": [
+      "Jim Cheung",
+      "Jerome Opeña",
+      "Dustin Weaver"
+    ],
+    "characters": [
+      "Thanos",
+      "Avengers",
+      "The Builders",
+      "Inhumans"
+    ],
+    "leadsInto": [
+      "inhumanity-2014"
+    ],
+    "summary": "While the Avengers are off in space fighting the Builders, Thanos attacks an undefended Earth.",
+    "source": "https://en.wikipedia.org/wiki/Infinity_(comic_book)"
+  },
+  {
+    "id": "battle-of-the-atom-2013",
+    "name": "Battle of the Atom",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2013-11",
+    "end": "2013-12",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "10-part crossover",
+    "core": [
+      "X-Men: Battle of the Atom #1-2",
+      "All-New X-Men",
+      "X-Men",
+      "The Uncanny X-Men",
+      "Wolverine and the X-Men"
+    ],
+    "writers": [
+      "Brian Michael Bendis",
+      "Brian Wood",
+      "Jason Aaron"
+    ],
+    "artists": [],
+    "characters": [
+      "Jean Grey",
+      "Cyclops",
+      "Future X-Men"
+    ],
+    "leadsInto": [],
+    "summary": "X-Men arrive from the future to insist that the original five, pulled out of the 1960s, go home.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "cataclysm-2014",
+    "name": "Cataclysm",
+    "tier": "line",
+    "universe": "ultimate",
+    "line": "other",
+    "start": "2014-01",
+    "end": "2014-04",
+    "startBasis": "estimate",
+    "endBasis": "estimate",
+    "format": "5-issue limited series with tie-ins",
+    "core": [
+      "Cataclysm: The Ultimates' Last Stand #1-5"
+    ],
+    "writers": [
+      "Brian Michael Bendis"
+    ],
+    "artists": [
+      "Mark Bagley"
+    ],
+    "characters": [
+      "Galactus",
+      "Miles Morales",
+      "Ultimates"
+    ],
+    "leadsInto": [],
+    "summary": "Galactus comes to eat the Ultimate Earth, and its heroes have nothing that works on him.",
+    "source": "https://en.wikipedia.org/wiki/Cataclysm:_The_Ultimates%27_Last_Stand"
+  },
+  {
+    "id": "inhumanity-2014",
+    "name": "Inhumanity",
+    "tier": "line",
+    "universe": "main",
+    "line": "other",
+    "start": "2014-02",
+    "end": "2014-03",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Banner across the line",
+    "core": [
+      "Inhumanity #1-2"
+    ],
+    "writers": [
+      "Matt Fraction"
+    ],
+    "artists": [],
+    "characters": [
+      "Medusa",
+      "Karnak",
+      "Inhumans"
+    ],
+    "leadsInto": [],
+    "summary": "Black Bolt's bomb spreads the Terrigen Mist over Earth, and people everywhere find out they are Inhuman.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "vendetta-2014",
+    "name": "Vendetta",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2014-03",
+    "end": "2014-03",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through 2 series",
+    "core": [
+      "Cable and X-Force",
+      "Uncanny X-Force"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Cable",
+      "Bishop",
+      "Hope Summers",
+      "Stryfe"
+    ],
+    "leadsInto": [],
+    "summary": "The two X-Force teams collide when Stryfe comes back for Cable and Hope.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "revolutionary-war-2014",
+    "name": "Revolutionary War",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "2014-03",
+    "end": "2014-05",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "8 one-shots",
+    "core": [
+      "Revolutionary War: Alpha #1",
+      "Revolutionary War: Omega #1"
+    ],
+    "writers": [
+      "Alan Cowsill",
+      "Andy Lanning",
+      "and others"
+    ],
+    "artists": [],
+    "characters": [
+      "Captain Britain",
+      "Pete Wisdom",
+      "Death's Head II"
+    ],
+    "leadsInto": [],
+    "summary": "The Marvel UK heroes of the 1990s are called up again when Mys-Tech comes back.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "the-trial-of-jean-grey-2014",
+    "name": "The Trial of Jean Grey",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2014-03",
+    "end": "2014-05",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "6-part crossover",
+    "core": [
+      "All-New X-Men",
+      "Guardians of the Galaxy"
+    ],
+    "writers": [
+      "Brian Michael Bendis"
+    ],
+    "artists": [
+      "Stuart Immonen",
+      "Sara Pichelli"
+    ],
+    "characters": [
+      "Jean Grey",
+      "Guardians of the Galaxy",
+      "Gladiator"
+    ],
+    "leadsInto": [],
+    "summary": "The Shi'ar take the time-displaced Jean Grey and try her for crimes the Phoenix has not committed yet.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "original-sin-2014",
+    "name": "Original Sin",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "2014-07",
+    "end": "2014-11",
+    "startBasis": "listed",
+    "endBasis": "derived",
+    "format": "8-issue limited series",
+    "core": [
+      "Original Sin #1-8"
+    ],
+    "writers": [
+      "Jason Aaron"
+    ],
+    "artists": [
+      "Mike Deodato"
+    ],
+    "characters": [
+      "Nick Fury",
+      "The Watcher",
+      "Thor",
+      "Winter Soldier"
+    ],
+    "leadsInto": [],
+    "summary": "Someone murders the Watcher, and the secrets kept in his eyes get out.",
+    "source": "https://en.wikipedia.org/wiki/Original_Sin_(comics)",
+    "note": "An issue #0, dated June 2014, came out ahead of the eight-issue series."
+  },
+  {
+    "id": "death-of-wolverine-2014",
+    "name": "Death of Wolverine",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2014-11",
+    "end": "2014-12",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "4-issue limited series with follow-ups",
+    "core": [
+      "Death of Wolverine #1-4"
+    ],
+    "writers": [
+      "Charles Soule"
+    ],
+    "artists": [
+      "Steve McNiven"
+    ],
+    "characters": [
+      "Wolverine",
+      "Dr. Cornelius"
+    ],
+    "leadsInto": [
+      "hunt-for-wolverine-2018"
+    ],
+    "summary": "With his healing factor gone and a price on his head, Wolverine goes back to the man who gave him his metal.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "time-runs-out-2014",
+    "name": "Time Runs Out",
+    "tier": "line",
+    "universe": "main",
+    "line": "avengers",
+    "start": "2014-11",
+    "end": "2015-06",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through 2 series",
+    "core": [
+      "The Avengers",
+      "New Avengers"
+    ],
+    "writers": [
+      "Jonathan Hickman"
+    ],
+    "artists": [],
+    "characters": [
+      "Avengers",
+      "Illuminati",
+      "Doctor Doom"
+    ],
+    "leadsInto": [
+      "secret-wars-2015"
+    ],
+    "summary": "Eight months on, the Avengers are at war with each other while universes collide. It leads straight into Secret Wars.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "axis-2014",
+    "name": "AXIS",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "2014-12",
+    "end": "2015-02",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "9-issue limited series",
+    "core": [
+      "Avengers & X-Men: AXIS #1-9"
+    ],
+    "writers": [
+      "Rick Remender"
+    ],
+    "artists": [
+      "Adam Kubert",
+      "Leinil Francis Yu",
+      "Terry Dodson",
+      "Jim Cheung"
+    ],
+    "characters": [
+      "Red Skull",
+      "Iron Man",
+      "Scarlet Witch",
+      "Magneto"
+    ],
+    "leadsInto": [],
+    "summary": "Heroes and villains join up against a Red Skull with Professor X's powers, and the spell that beats him flips everyone's morals.",
+    "source": "https://en.wikipedia.org/wiki/Avengers_%26_X-Men:_AXIS"
+  },
+  {
+    "id": "spider-verse-2014",
+    "name": "Spider-Verse",
+    "tier": "line",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2014-12",
+    "end": "2015-04",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Event in The Amazing Spider-Man with tie-ins",
+    "core": [
+      "The Amazing Spider-Man #9-15"
+    ],
+    "writers": [
+      "Dan Slott"
+    ],
+    "artists": [
+      "Olivier Coipel",
+      "Giuseppe Camuncoli"
+    ],
+    "characters": [
+      "Spider-Man",
+      "Spider-Gwen",
+      "Miles Morales",
+      "Morlun"
+    ],
+    "leadsInto": [
+      "spider-geddon-2018"
+    ],
+    "summary": "Morlun's family hunts spider-people across every universe, and they all join up to fight back.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "the-black-vortex-2015",
+    "name": "The Black Vortex",
+    "tier": "line",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "2015-04",
+    "end": "2015-06",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "13-part crossover",
+    "core": [
+      "Guardians of the Galaxy & X-Men: The Black Vortex Alpha #1",
+      "Legendary Star-Lord",
+      "All-New X-Men",
+      "Guardians of the Galaxy"
+    ],
+    "writers": [
+      "Sam Humphries",
+      "Brian Michael Bendis"
+    ],
+    "artists": [],
+    "characters": [
+      "Star-Lord",
+      "Kitty Pryde",
+      "Guardians of the Galaxy",
+      "X-Men"
+    ],
+    "leadsInto": [],
+    "summary": "A mirror that grants cosmic power passes from hand to hand between the Guardians, the X-Men and the people chasing them.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "ultron-forever-2015",
+    "name": "Ultron Forever",
+    "tier": "minor",
+    "universe": "main",
+    "line": "avengers",
+    "start": "2015-06",
+    "end": "2015-07",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "3 one-shots",
+    "core": [
+      "Avengers: Ultron Forever #1",
+      "New Avengers: Ultron Forever #1",
+      "Uncanny Avengers: Ultron Forever #1"
+    ],
+    "writers": [
+      "Al Ewing"
+    ],
+    "artists": [
+      "Alan Davis"
+    ],
+    "characters": [
+      "Ultron",
+      "Doctor Doom",
+      "Avengers"
+    ],
+    "leadsInto": [],
+    "summary": "Avengers from several eras are pulled into a future that Ultron rules.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "ultimate-end-2015",
+    "name": "Ultimate End",
+    "tier": "minor",
+    "universe": "ultimate",
+    "line": "other",
+    "start": "2015-07",
+    "end": "2016-02",
+    "startBasis": "estimate",
+    "endBasis": "estimate",
+    "format": "5-issue limited series",
+    "core": [
+      "Ultimate End #1-5"
+    ],
+    "writers": [
+      "Brian Michael Bendis"
+    ],
+    "artists": [
+      "Mark Bagley"
+    ],
+    "characters": [
+      "Miles Morales",
+      "Spider-Man",
+      "Ultimates"
+    ],
+    "leadsInto": [],
+    "summary": "The Ultimate universe's farewell, set during Secret Wars, with two New Yorks jammed into one.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "secret-wars-2015",
+    "name": "Secret Wars",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "2015-07",
+    "end": "2016-03",
+    "startBasis": "derived",
+    "endBasis": "listed",
+    "format": "9-issue limited series",
+    "core": [
+      "Secret Wars #1-9"
+    ],
+    "writers": [
+      "Jonathan Hickman"
+    ],
+    "artists": [
+      "Esad Ribić"
+    ],
+    "characters": [
+      "Doctor Doom",
+      "Mister Fantastic",
+      "Black Panther",
+      "Miles Morales"
+    ],
+    "leadsInto": [],
+    "summary": "The last two universes collide. What is left becomes Battleworld, a patchwork planet with Doctor Doom as its god.",
+    "source": "https://en.wikipedia.org/wiki/Secret_Wars_(2015_comic_book)"
+  },
+  {
+    "id": "avengers-standoff-2016",
+    "name": "Avengers: Standoff!",
+    "tier": "line",
+    "universe": "main",
+    "line": "avengers",
+    "start": "2016-05",
+    "end": "2016-06",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through the Avengers titles",
+    "core": [
+      "Avengers Standoff: Welcome to Pleasant Hill #1",
+      "Avengers Standoff: Assault on Pleasant Hill Alpha #1",
+      "Avengers Standoff: Assault on Pleasant Hill Omega #1"
+    ],
+    "writers": [
+      "Nick Spencer"
+    ],
+    "artists": [],
+    "characters": [
+      "Captain America",
+      "Winter Soldier",
+      "Kobik",
+      "Baron Zemo"
+    ],
+    "leadsInto": [
+      "secret-empire-2017"
+    ],
+    "summary": "S.H.I.E.L.D. has been using a living Cosmic Cube to turn villains into small-town neighbours, until they remember who they are.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "apocalypse-wars-2016",
+    "name": "Apocalypse Wars",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2016-05",
+    "end": "2016-09",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Banner across 3 series",
+    "core": [
+      "Extraordinary X-Men",
+      "The Uncanny X-Men",
+      "All-New X-Men"
+    ],
+    "writers": [
+      "Jeff Lemire",
+      "Cullen Bunn",
+      "Dennis Hopeless"
+    ],
+    "artists": [],
+    "characters": [
+      "Apocalypse",
+      "X-Men"
+    ],
+    "leadsInto": [],
+    "summary": "Three X-Men teams face Apocalypse in the past, the present and the future.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "spider-women-2016",
+    "name": "Spider-Women",
+    "tier": "minor",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2016-06",
+    "end": "2016-08",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "8-part crossover",
+    "core": [
+      "Spider-Women: Alpha #1",
+      "Spider-Gwen",
+      "Silk",
+      "Spider-Woman",
+      "Spider-Women: Omega #1"
+    ],
+    "writers": [
+      "Robbie Thompson",
+      "Jason Latour",
+      "Dennis Hopeless"
+    ],
+    "artists": [],
+    "characters": [
+      "Spider-Gwen",
+      "Silk",
+      "Spider-Woman"
+    ],
+    "leadsInto": [],
+    "summary": "A day out in Spider-Gwen's world leaves Silk and Spider-Woman stuck there.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "civil-war-ii-2016",
+    "name": "Civil War II",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "2016-08",
+    "end": "2017-02",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "8-issue limited series",
+    "core": [
+      "Civil War II #1-8"
+    ],
+    "writers": [
+      "Brian Michael Bendis"
+    ],
+    "artists": [
+      "David Marquez"
+    ],
+    "characters": [
+      "Captain Marvel",
+      "Iron Man",
+      "Ulysses"
+    ],
+    "leadsInto": [],
+    "summary": "A new Inhuman can see the future. Captain Marvel wants to act on his visions, Iron Man does not, and the heroes split again.",
+    "source": "https://en.wikipedia.org/wiki/Civil_War_II",
+    "note": "An issue #0 came out a month ahead of the eight-issue series."
+  },
+  {
+    "id": "death-of-x-2016",
+    "name": "Death of X",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2016-12",
+    "end": "2017-01",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "4-issue limited series",
+    "core": [
+      "Death of X #1-4"
+    ],
+    "writers": [
+      "Charles Soule",
+      "Jeff Lemire"
+    ],
+    "artists": [],
+    "characters": [
+      "Cyclops",
+      "Emma Frost",
+      "Medusa"
+    ],
+    "leadsInto": [
+      "inhumans-vs-x-men-2017"
+    ],
+    "summary": "Fills in what happened to Cyclops, and why mutants and Inhumans ended up enemies over the Terrigen cloud.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "the-clone-conspiracy-2016",
+    "name": "The Clone Conspiracy",
+    "tier": "line",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2016-12",
+    "end": "2017-04",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue limited series",
+    "core": [
+      "The Clone Conspiracy #1-5"
+    ],
+    "writers": [
+      "Dan Slott"
+    ],
+    "artists": [
+      "Jim Cheung"
+    ],
+    "characters": [
+      "Spider-Man",
+      "The Jackal",
+      "Ben Reilly"
+    ],
+    "leadsInto": [],
+    "summary": "A new Jackal offers people their dead loved ones back, and there is a price.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "inhumans-vs-x-men-2017",
+    "name": "Inhumans vs. X-Men",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2017-01",
+    "end": "2017-05",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "6-issue limited series",
+    "core": [
+      "Inhumans vs. X-Men #1-6"
+    ],
+    "writers": [
+      "Charles Soule",
+      "Jeff Lemire"
+    ],
+    "artists": [
+      "Leinil Francis Yu"
+    ],
+    "characters": [
+      "Inhumans",
+      "X-Men",
+      "Emma Frost",
+      "Medusa"
+    ],
+    "leadsInto": [],
+    "summary": "The cloud that gives Inhumans their powers is about to make Earth deadly for mutants, so the X-Men strike first.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "monsters-unleashed-2017",
+    "name": "Monsters Unleashed",
+    "tier": "line",
+    "universe": "main",
+    "line": "other",
+    "start": "2017-03",
+    "end": "2017-05",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue limited series with tie-ins",
+    "core": [
+      "Monsters Unleashed #1-5"
+    ],
+    "writers": [
+      "Cullen Bunn"
+    ],
+    "artists": [],
+    "characters": [
+      "Kid Kaiju",
+      "Elsa Bloodstone",
+      "Fin Fang Foom"
+    ],
+    "leadsInto": [],
+    "summary": "Giant monsters rain down on Earth, and a boy finds that he can call up others by drawing them.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "sitting-in-a-tree-2017",
+    "name": "Sitting in a Tree",
+    "tier": "minor",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2017-03",
+    "end": "2017-05",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "6-part crossover",
+    "core": [
+      "Spider-Gwen",
+      "Spider-Man"
+    ],
+    "writers": [
+      "Jason Latour",
+      "Brian Michael Bendis"
+    ],
+    "artists": [],
+    "characters": [
+      "Miles Morales",
+      "Spider-Gwen"
+    ],
+    "leadsInto": [],
+    "summary": "Miles Morales goes looking for his father on Spider-Gwen's Earth, and the two of them get closer.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "til-death-do-us-2017",
+    "name": "'Til Death Do Us...",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "2017-05",
+    "end": "2017-06",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through the Deadpool titles",
+    "core": [
+      "Deadpool",
+      "Spider-Man/Deadpool",
+      "Deadpool & the Mercs for Money"
+    ],
+    "writers": [
+      "Gerry Duggan",
+      "Joshua Corin"
+    ],
+    "artists": [],
+    "characters": [
+      "Deadpool",
+      "Shiklah",
+      "Dracula"
+    ],
+    "leadsInto": [],
+    "summary": "Deadpool's marriage to the queen of the monsters ends with her army in Manhattan.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "secret-empire-2017",
+    "name": "Secret Empire",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "2017-07",
+    "end": "2017-10",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "10-issue limited series",
+    "core": [
+      "Secret Empire #1-10"
+    ],
+    "writers": [
+      "Nick Spencer"
+    ],
+    "artists": [
+      "Steve McNiven",
+      "Andrea Sorrentino",
+      "Leinil Francis Yu",
+      "Daniel Acuña",
+      "Rod Reis"
+    ],
+    "characters": [
+      "Captain America",
+      "Hydra",
+      "Kobik",
+      "Black Widow"
+    ],
+    "leadsInto": [],
+    "summary": "Captain America, his past rewritten by a living Cosmic Cube, turns out to be Hydra's sleeper agent and takes over the United States.",
+    "source": "https://en.wikipedia.org/wiki/Secret_Empire_(2017_comic)",
+    "note": "An issue #0 came out a month ahead of the ten-issue series, and an Omega one-shot followed it."
+  },
+  {
+    "id": "weapons-of-mutant-destruction-2017",
+    "name": "Weapons of Mutant Destruction",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "2017-08",
+    "end": "2017-10",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through 2 series",
+    "core": [
+      "Weapons of Mutant Destruction: Alpha #1",
+      "Totally Awesome Hulk",
+      "Weapon X"
+    ],
+    "writers": [
+      "Greg Pak"
+    ],
+    "artists": [],
+    "characters": [
+      "Amadeus Cho",
+      "Old Man Logan",
+      "Sabretooth"
+    ],
+    "leadsInto": [],
+    "summary": "The Weapon X program is building mutant killers again, and wants Amadeus Cho's Hulk as an ingredient.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "venomverse-2017",
+    "name": "Venomverse",
+    "tier": "line",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2017-11",
+    "end": "2017-12",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue limited series",
+    "core": [
+      "Venomverse #1-5"
+    ],
+    "writers": [
+      "Cullen Bunn"
+    ],
+    "artists": [],
+    "characters": [
+      "Venom",
+      "Poisons"
+    ],
+    "leadsInto": [
+      "venomized-2018"
+    ],
+    "summary": "Venoms from many worlds are gathered for a war with the Poisons, who eat symbiotes and their hosts.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "mojo-worldwide-2017",
+    "name": "Mojo Worldwide",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2017-12",
+    "end": "2018-01",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through 2 series",
+    "core": [
+      "X-Men Gold",
+      "X-Men Blue"
+    ],
+    "writers": [
+      "Marc Guggenheim",
+      "Cullen Bunn"
+    ],
+    "artists": [],
+    "characters": [
+      "Mojo",
+      "X-Men"
+    ],
+    "leadsInto": [],
+    "summary": "Mojo makes two teams of X-Men replay famous old battles for his ratings.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "worlds-collide-2017",
+    "name": "Worlds Collide",
+    "tier": "minor",
+    "universe": "main",
+    "line": "avengers",
+    "start": "2017-12",
+    "end": "2018-02",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "6-part crossover",
+    "core": [
+      "The Avengers",
+      "Champions"
+    ],
+    "writers": [
+      "Mark Waid"
+    ],
+    "artists": [],
+    "characters": [
+      "Avengers",
+      "Champions",
+      "High Evolutionary"
+    ],
+    "leadsInto": [],
+    "summary": "The High Evolutionary wants to crash Counter-Earth into Earth, so the Avengers and the teenage Champions team up.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "phoenix-resurrection-2018",
+    "name": "Phoenix Resurrection",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2018-02",
+    "end": "2018-03",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue weekly series",
+    "core": [
+      "Phoenix Resurrection: The Return of Jean Grey #1-5"
+    ],
+    "writers": [
+      "Matthew Rosenberg"
+    ],
+    "artists": [],
+    "characters": [
+      "Jean Grey",
+      "Phoenix Force",
+      "X-Men"
+    ],
+    "leadsInto": [],
+    "summary": "Strange events lead the X-Men to the adult Jean Grey, back from the dead and in the Phoenix's hands.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "venom-inc-2018",
+    "name": "Venom Inc.",
+    "tier": "minor",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2018-02",
+    "end": "2018-03",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "6-part crossover",
+    "core": [
+      "Amazing Spider-Man: Venom Inc. Alpha #1",
+      "The Amazing Spider-Man",
+      "Venom",
+      "Amazing Spider-Man: Venom Inc. Omega #1"
+    ],
+    "writers": [
+      "Dan Slott",
+      "Mike Costa"
+    ],
+    "artists": [],
+    "characters": [
+      "Venom",
+      "Spider-Man",
+      "Flash Thompson",
+      "Lee Price"
+    ],
+    "leadsInto": [],
+    "summary": "Spider-Man, Eddie Brock and Flash Thompson face a former Venom who is building a symbiote gang.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "damnation-2018",
+    "name": "Damnation",
+    "tier": "line",
+    "universe": "main",
+    "line": "other",
+    "start": "2018-04",
+    "end": "2018-06",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "4-issue limited series with tie-ins",
+    "core": [
+      "Doctor Strange: Damnation #1-4"
+    ],
+    "writers": [
+      "Donny Cates",
+      "Nick Spencer"
+    ],
+    "artists": [
+      "Rod Reis"
+    ],
+    "characters": [
+      "Doctor Strange",
+      "Mephisto",
+      "Wong",
+      "Ghost Rider"
+    ],
+    "leadsInto": [],
+    "summary": "Doctor Strange brings Las Vegas back from the dead, and Mephisto comes up with it.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "infinity-countdown-2018",
+    "name": "Infinity Countdown",
+    "tier": "line",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "2018-05",
+    "end": "2018-09",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue limited series with tie-ins",
+    "core": [
+      "Infinity Countdown #1-5"
+    ],
+    "writers": [
+      "Gerry Duggan"
+    ],
+    "artists": [
+      "Aaron Kuder"
+    ],
+    "characters": [
+      "Guardians of the Galaxy",
+      "Drax",
+      "Adam Warlock",
+      "Gamora"
+    ],
+    "leadsInto": [
+      "infinity-wars-2018"
+    ],
+    "summary": "The Infinity Stones are back and everyone wants one, which sets the table for Infinity Wars.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "venomized-2018",
+    "name": "Venomized",
+    "tier": "minor",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2018-06",
+    "end": "2018-07",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue weekly series",
+    "core": [
+      "Venomized #1-5"
+    ],
+    "writers": [
+      "Cullen Bunn"
+    ],
+    "artists": [],
+    "characters": [
+      "Venom",
+      "X-Men",
+      "Poisons"
+    ],
+    "leadsInto": [],
+    "summary": "The Poisons follow Venom home and start taking over Earth's heroes.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "hunt-for-wolverine-2018",
+    "name": "Hunt for Wolverine",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2018-06",
+    "end": "2018-10",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "One-shot and 4 limited series",
+    "core": [
+      "Hunt for Wolverine #1",
+      "The Adamantium Agenda",
+      "Claws of a Killer",
+      "Mystery in Madripoor",
+      "Weapon Lost"
+    ],
+    "writers": [
+      "Charles Soule",
+      "Tom Taylor",
+      "Mariko Tamaki",
+      "Jim Zub"
+    ],
+    "artists": [],
+    "characters": [
+      "Iron Man",
+      "Daredevil",
+      "Kitty Pryde",
+      "Sabretooth"
+    ],
+    "leadsInto": [
+      "return-of-wolverine-2018"
+    ],
+    "summary": "Wolverine's body is missing, and four groups set off to find it.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "extermination-2018",
+    "name": "Extermination",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2018-10",
+    "end": "2019-02",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue limited series",
+    "core": [
+      "Extermination #1-5"
+    ],
+    "writers": [
+      "Ed Brisson"
+    ],
+    "artists": [
+      "Pepe Larraz"
+    ],
+    "characters": [
+      "Original X-Men",
+      "Ahab",
+      "Kid Cable"
+    ],
+    "leadsInto": [],
+    "summary": "Someone is hunting the original five X-Men, who have to go home if the present is to survive.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "infinity-wars-2018",
+    "name": "Infinity Wars",
+    "tier": "company",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "2018-10",
+    "end": "2019-02",
+    "startBasis": "listed",
+    "endBasis": "derived",
+    "format": "6-issue limited series",
+    "core": [
+      "Infinity Wars #1-6"
+    ],
+    "writers": [
+      "Gerry Duggan"
+    ],
+    "artists": [
+      "Mike Deodato"
+    ],
+    "characters": [
+      "Gamora",
+      "Loki",
+      "Doctor Strange",
+      "Adam Warlock"
+    ],
+    "leadsInto": [
+      "secret-warps-2019"
+    ],
+    "summary": "Gamora, now calling herself Requiem, gathers the Infinity Stones and folds the universe in half, merging its heroes in pairs.",
+    "source": "https://en.wikipedia.org/wiki/Infinity_Wars"
+  },
+  {
+    "id": "spider-geddon-2018",
+    "name": "Spider-Geddon",
+    "tier": "line",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2018-11",
+    "end": "2019-02",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Limited series with tie-ins",
+    "core": [
+      "Spider-Geddon #0-5"
+    ],
+    "writers": [
+      "Christos Gage"
+    ],
+    "artists": [],
+    "characters": [
+      "Otto Octavius",
+      "Miles Morales",
+      "Inheritors"
+    ],
+    "leadsInto": [],
+    "summary": "The Inheritors escape their prison world, and the spider-people have to fight them again.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "return-of-wolverine-2018",
+    "name": "Return of Wolverine",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2018-11",
+    "end": "2019-04",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue limited series",
+    "core": [
+      "Return of Wolverine #1-5"
+    ],
+    "writers": [
+      "Charles Soule"
+    ],
+    "artists": [
+      "Steve McNiven",
+      "Declan Shalvey"
+    ],
+    "characters": [
+      "Wolverine",
+      "Persephone"
+    ],
+    "leadsInto": [],
+    "summary": "Wolverine wakes up alive, without his memory, and working for a woman who raises the dead.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "age-of-x-man-2019",
+    "name": "Age of X-Man",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2019-03",
+    "end": "2019-09",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Two bookends and 6 limited series",
+    "core": [
+      "Age of X-Man: Alpha #1",
+      "Age of X-Man: Omega #1"
+    ],
+    "writers": [
+      "Zac Thompson",
+      "Lonnie Nadler"
+    ],
+    "artists": [],
+    "characters": [
+      "X-Man",
+      "X-Men"
+    ],
+    "leadsInto": [],
+    "summary": "Nate Grey remakes the world as a mutant paradise in which love and family are against the law.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "war-of-the-realms-2019",
+    "name": "War of the Realms",
+    "tier": "company",
+    "universe": "main",
+    "line": "avengers",
+    "start": "2019-06",
+    "end": "2019-08",
+    "startBasis": "listed",
+    "endBasis": "derived",
+    "format": "6-issue limited series",
+    "core": [
+      "The War of the Realms #1-6"
+    ],
+    "writers": [
+      "Jason Aaron"
+    ],
+    "artists": [
+      "Russell Dauterman"
+    ],
+    "characters": [
+      "Thor",
+      "Malekith",
+      "Jane Foster",
+      "Avengers"
+    ],
+    "leadsInto": [],
+    "summary": "Malekith has conquered every other realm. Earth is the last one left, and its heroes band together to hold it.",
+    "source": "https://en.wikipedia.org/wiki/War_of_the_Realms"
+  },
+  {
+    "id": "secret-warps-2019",
+    "name": "Secret Warps",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "2019-09",
+    "end": "2019-09",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5 annuals",
+    "core": [
+      "Secret Warps annuals"
+    ],
+    "writers": [
+      "Al Ewing",
+      "and others"
+    ],
+    "artists": [],
+    "characters": [
+      "Soldier Supreme",
+      "Weapon Hex",
+      "Iron Hammer"
+    ],
+    "leadsInto": [],
+    "summary": "The merged heroes of Infinity Wars, such as half Captain America and half Doctor Strange, get an adventure of their own.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "acts-of-evil-2019",
+    "name": "Acts of Evil",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "2019-09",
+    "end": "2019-11",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Banner across 8 annuals",
+    "core": [
+      "Annuals across the line"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "She-Hulk",
+      "Ms. Marvel",
+      "Punisher",
+      "Moon Knight"
+    ],
+    "leadsInto": [],
+    "summary": "In the spirit of Acts of Vengeance, each annual sets a hero against somebody else's villain.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "house-of-x-powers-of-x-2019",
+    "name": "House of X / Powers of X",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2019-09",
+    "end": "2019-12",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Two linked 6-issue limited series",
+    "core": [
+      "House of X #1-6",
+      "Powers of X #1-6"
+    ],
+    "writers": [
+      "Jonathan Hickman"
+    ],
+    "artists": [
+      "Pepe Larraz",
+      "R. B. Silva"
+    ],
+    "characters": [
+      "Professor X",
+      "Moira MacTaggert",
+      "Magneto",
+      "Apocalypse"
+    ],
+    "leadsInto": [
+      "x-of-swords-2020"
+    ],
+    "summary": "Mutants found a nation on the living island of Krakoa, and Moira MacTaggert turns out to have lived many lives.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "absolute-carnage-2019",
+    "name": "Absolute Carnage",
+    "tier": "line",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2019-10",
+    "end": "2020-01",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue limited series",
+    "core": [
+      "Absolute Carnage #1-5"
+    ],
+    "writers": [
+      "Donny Cates"
+    ],
+    "artists": [
+      "Ryan Stegman"
+    ],
+    "characters": [
+      "Carnage",
+      "Venom",
+      "Spider-Man",
+      "Knull"
+    ],
+    "leadsInto": [
+      "king-in-black-2020"
+    ],
+    "summary": "Carnage hunts down everyone who ever wore a symbiote, to wake the god that made them.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "2099-2019",
+    "name": "2099",
+    "tier": "minor",
+    "universe": "marvel-2099",
+    "line": "other",
+    "start": "2019-12",
+    "end": "2020-02",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover of one-shots",
+    "core": [
+      "2099 Alpha #1",
+      "2099 Omega #1",
+      "The Amazing Spider-Man"
+    ],
+    "writers": [
+      "Nick Spencer",
+      "and others"
+    ],
+    "artists": [],
+    "characters": [
+      "Spider-Man 2099",
+      "Doctor Doom"
+    ],
+    "leadsInto": [],
+    "summary": "Miguel O'Hara lands in the present as his own future starts to come apart.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "annihilation-scourge-2020",
+    "name": "Annihilation: Scourge",
+    "tier": "minor",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "2020-01",
+    "end": "2020-02",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Series of one-shots",
+    "core": [
+      "Annihilation: Scourge Alpha #1",
+      "Annihilation: Scourge Omega #1"
+    ],
+    "writers": [
+      "Matthew Rosenberg",
+      "and others"
+    ],
+    "artists": [],
+    "characters": [
+      "Annihilus",
+      "Nova",
+      "The Sentry"
+    ],
+    "leadsInto": [],
+    "summary": "The Cancerverse breaks into the Negative Zone, and Annihilus has to ask his enemies for help.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "iron-man-2020-2020",
+    "name": "Iron Man 2020",
+    "tier": "line",
+    "universe": "main",
+    "line": "other",
+    "start": "2020-03",
+    "end": "2020-10",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "6-issue limited series with tie-ins",
+    "core": [
+      "Iron Man 2020 #1-6"
+    ],
+    "writers": [
+      "Dan Slott",
+      "Christos Gage"
+    ],
+    "artists": [
+      "Pete Woods"
+    ],
+    "characters": [
+      "Arno Stark",
+      "Tony Stark",
+      "Machine Man"
+    ],
+    "leadsInto": [],
+    "summary": "Arno Stark has taken over as Iron Man, and the robots are rising up against their makers.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "empyre-2020",
+    "name": "Empyre",
+    "tier": "company",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "2020-09",
+    "end": "2020-11",
+    "startBasis": "listed",
+    "endBasis": "listed",
+    "format": "6-issue limited series",
+    "core": [
+      "Empyre #1-6"
+    ],
+    "writers": [
+      "Al Ewing",
+      "Dan Slott"
+    ],
+    "artists": [
+      "Valerio Schiti"
+    ],
+    "characters": [
+      "Hulkling",
+      "Avengers",
+      "Fantastic Four",
+      "Cotati"
+    ],
+    "leadsInto": [],
+    "summary": "The Kree and the Skrulls unite under Hulkling and send a war fleet toward Earth, with the Avengers and the Fantastic Four in its path.",
+    "source": "https://en.wikipedia.org/wiki/Empyre"
+  },
+  {
+    "id": "x-of-swords-2020",
+    "name": "X of Swords",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2020-11",
+    "end": "2021-01",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "22-part crossover",
+    "core": [
+      "X of Swords: Creation #1",
+      "X of Swords: Stasis #1",
+      "X of Swords: Destruction #1"
+    ],
+    "writers": [
+      "Jonathan Hickman",
+      "Tini Howard"
+    ],
+    "artists": [
+      "Pepe Larraz"
+    ],
+    "characters": [
+      "Apocalypse",
+      "Saturnyne",
+      "Magik",
+      "Wolverine"
+    ],
+    "leadsInto": [],
+    "summary": "Ten champions of Krakoa need ten swords for a contest against Arakko, with Saturnyne as judge.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "king-in-black-2020",
+    "name": "King in Black",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "2021-02",
+    "end": "2021-06",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue limited series",
+    "core": [
+      "King in Black #1-5"
+    ],
+    "writers": [
+      "Donny Cates"
+    ],
+    "artists": [
+      "Ryan Stegman"
+    ],
+    "characters": [
+      "Venom",
+      "Knull",
+      "Dylan Brock",
+      "Avengers"
+    ],
+    "leadsInto": [
+      "queen-in-black-2026"
+    ],
+    "summary": "Knull, god of the symbiotes, reaches Earth with his army, and Eddie Brock has to stand in the way.",
+    "source": "https://en.wikipedia.org/wiki/King_in_Black",
+    "note": "It went on sale from December 2020 to April 2021, so its cover dates all fall in 2021."
+  },
+  {
+    "id": "heroes-reborn-2021",
+    "name": "Heroes Reborn",
+    "tier": "company",
+    "universe": "main",
+    "line": "avengers",
+    "start": "2021-07",
+    "end": "2021-08",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "7-issue weekly series",
+    "core": [
+      "Heroes Reborn #1-7"
+    ],
+    "writers": [
+      "Jason Aaron"
+    ],
+    "artists": [
+      "Ed McGuinness",
+      "and others"
+    ],
+    "characters": [
+      "Blade",
+      "Squadron Supreme",
+      "Mephisto"
+    ],
+    "leadsInto": [],
+    "summary": "The Avengers never formed and the Squadron Supreme are the world's greatest heroes. Blade alone knows that is wrong.",
+    "source": "https://en.wikipedia.org/wiki/Heroes_Reborn_(2021_comic)",
+    "note": "A one-shot, Heroes Return #1, finished the story."
+  },
+  {
+    "id": "hellfire-gala-2021",
+    "name": "Hellfire Gala",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2021-08",
+    "end": "2021-08",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through the X-books",
+    "core": [
+      "Planet-Size X-Men #1",
+      "X-Men",
+      "Marauders",
+      "X-Force"
+    ],
+    "writers": [
+      "Gerry Duggan",
+      "Jonathan Hickman",
+      "and others"
+    ],
+    "artists": [],
+    "characters": [
+      "Emma Frost",
+      "X-Men"
+    ],
+    "leadsInto": [],
+    "summary": "Krakoa invites the world to a party, elects a new X-Men team, and makes Mars habitable before the night is out.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "infinite-destinies-2021",
+    "name": "Infinite Destinies",
+    "tier": "minor",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "2021-08",
+    "end": "2021-11",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through 8 annuals",
+    "core": [
+      "Annuals across the line"
+    ],
+    "writers": [
+      "Jed MacKay",
+      "and others"
+    ],
+    "artists": [],
+    "characters": [
+      "Infinity Stone hosts",
+      "Nick Fury"
+    ],
+    "leadsInto": [],
+    "summary": "The Infinity Stones have picked human hosts, and each annual catches up with one of them.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "extreme-carnage-2021",
+    "name": "Extreme Carnage",
+    "tier": "minor",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2021-09",
+    "end": "2021-11",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Series of one-shots",
+    "core": [
+      "Extreme Carnage: Alpha #1",
+      "Extreme Carnage: Omega #1"
+    ],
+    "writers": [
+      "Phillip Kennedy Johnson",
+      "and others"
+    ],
+    "artists": [],
+    "characters": [
+      "Carnage",
+      "Flash Thompson",
+      "Life Foundation symbiotes"
+    ],
+    "leadsInto": [],
+    "summary": "Carnage is back and recruiting the other symbiotes, with a politician helping him.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "the-last-annihilation-2021",
+    "name": "The Last Annihilation",
+    "tier": "minor",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "2021-09",
+    "end": "2021-11",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through the cosmic titles",
+    "core": [
+      "Guardians of the Galaxy",
+      "S.W.O.R.D.",
+      "Cable: Reloaded #1"
+    ],
+    "writers": [
+      "Al Ewing"
+    ],
+    "artists": [],
+    "characters": [
+      "Dormammu",
+      "Guardians of the Galaxy",
+      "Hulkling"
+    ],
+    "leadsInto": [],
+    "summary": "Dormammu takes over Ego the Living Planet and attacks the capitals of the galaxy.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "sinister-war-2021",
+    "name": "Sinister War",
+    "tier": "minor",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2021-09",
+    "end": "2021-12",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Limited series beside The Amazing Spider-Man",
+    "core": [
+      "Sinister War #1-4",
+      "The Amazing Spider-Man"
+    ],
+    "writers": [
+      "Nick Spencer"
+    ],
+    "artists": [
+      "Mark Bagley"
+    ],
+    "characters": [
+      "Spider-Man",
+      "Doctor Octopus",
+      "Kindred"
+    ],
+    "leadsInto": [],
+    "summary": "Kindred sets several teams of Spider-Man's enemies on him all at once.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "the-trial-of-magneto-2021",
+    "name": "The Trial of Magneto",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2021-10",
+    "end": "2022-02",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue limited series",
+    "core": [
+      "X-Men: The Trial of Magneto #1-5"
+    ],
+    "writers": [
+      "Leah Williams"
+    ],
+    "artists": [
+      "Lucas Werneck"
+    ],
+    "characters": [
+      "Magneto",
+      "Scarlet Witch",
+      "X-Factor"
+    ],
+    "leadsInto": [],
+    "summary": "The Scarlet Witch is murdered on Krakoa, and Magneto is the first suspect.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "the-darkhold-2021",
+    "name": "The Darkhold",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "2021-11",
+    "end": "2022-01",
+    "startBasis": "estimate",
+    "endBasis": "estimate",
+    "format": "Series of one-shots",
+    "core": [
+      "The Darkhold: Alpha #1",
+      "The Darkhold: Omega #1"
+    ],
+    "writers": [
+      "Steve Orlando",
+      "and others"
+    ],
+    "artists": [],
+    "characters": [
+      "Scarlet Witch",
+      "Doctor Doom",
+      "Chthon"
+    ],
+    "leadsInto": [],
+    "summary": "To fight the god Chthon, a group of heroes reads the Darkhold, and each comes out as a nightmare version.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "death-of-doctor-strange-2021",
+    "name": "Death of Doctor Strange",
+    "tier": "line",
+    "universe": "main",
+    "line": "other",
+    "start": "2021-11",
+    "end": "2022-03",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue limited series with one-shots",
+    "core": [
+      "Death of Doctor Strange #1-5"
+    ],
+    "writers": [
+      "Jed MacKay"
+    ],
+    "artists": [
+      "Lee Garbett"
+    ],
+    "characters": [
+      "Doctor Strange",
+      "Clea",
+      "Wong"
+    ],
+    "leadsInto": [],
+    "summary": "Doctor Strange is murdered, Earth loses its protection, and a younger copy of him investigates.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "inferno-2021",
+    "name": "Inferno",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2021-11",
+    "end": "2022-03",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "4-issue limited series",
+    "core": [
+      "Inferno #1-4"
+    ],
+    "writers": [
+      "Jonathan Hickman"
+    ],
+    "artists": [],
+    "characters": [
+      "Mystique",
+      "Destiny",
+      "Moira MacTaggert"
+    ],
+    "leadsInto": [],
+    "summary": "Mystique wants her wife Destiny brought back, and she is ready to burn Krakoa down for it.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "devils-reign-2021",
+    "name": "Devil's Reign",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "2022-02",
+    "end": "2022-06",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "6-issue limited series",
+    "core": [
+      "Devil's Reign #1-6"
+    ],
+    "writers": [
+      "Chip Zdarsky"
+    ],
+    "artists": [
+      "Marco Checchetto"
+    ],
+    "characters": [
+      "Kingpin",
+      "Daredevil",
+      "Spider-Man",
+      "Luke Cage"
+    ],
+    "leadsInto": [],
+    "summary": "Mayor Wilson Fisk outlaws superheroes in New York and hires villains to enforce it.",
+    "source": "https://en.wikipedia.org/wiki/Devil%27s_Reign",
+    "note": "It went on sale from December 2021 to April 2022, so its cover dates all fall in 2022."
+  },
+  {
+    "id": "x-lives-x-deaths-of-wolverine-2022",
+    "name": "X Lives / X Deaths of Wolverine",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2022-03",
+    "end": "2022-05",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Two linked 5-issue limited series",
+    "core": [
+      "X Lives of Wolverine #1-5",
+      "X Deaths of Wolverine #1-5"
+    ],
+    "writers": [
+      "Benjamin Percy"
+    ],
+    "artists": [],
+    "characters": [
+      "Wolverine",
+      "Moira MacTaggert",
+      "Omega Red"
+    ],
+    "leadsInto": [],
+    "summary": "Wolverine is sent through his own past to protect Professor X's family line from Omega Red.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "the-reckoning-war-2022",
+    "name": "The Reckoning War",
+    "tier": "line",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "2022-04",
+    "end": "2022-09",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Event in Fantastic Four",
+    "core": [
+      "Fantastic Four",
+      "Reckoning War: Alpha #1"
+    ],
+    "writers": [
+      "Dan Slott"
+    ],
+    "artists": [],
+    "characters": [
+      "Fantastic Four",
+      "The Watcher",
+      "She-Hulk"
+    ],
+    "leadsInto": [],
+    "summary": "The Reckoning, the Watchers' first mistake, come back armed for the whole universe.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "banner-of-war-2022",
+    "name": "Banner of War",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "2022-06",
+    "end": "2022-08",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-part crossover",
+    "core": [
+      "Hulk vs. Thor: Banner of War Alpha #1",
+      "Thor",
+      "Hulk"
+    ],
+    "writers": [
+      "Donny Cates"
+    ],
+    "artists": [
+      "Martín Cóccolo"
+    ],
+    "characters": [
+      "Hulk",
+      "Thor",
+      "Iron Man"
+    ],
+    "leadsInto": [],
+    "summary": "Thor and the Hulk have it out, and neither of them is holding back.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "judgment-day-2022",
+    "name": "Judgment Day",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "2022-09",
+    "end": "2022-12",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "6-issue limited series",
+    "core": [
+      "A.X.E.: Judgment Day #1-6"
+    ],
+    "writers": [
+      "Kieron Gillen"
+    ],
+    "artists": [
+      "Valerio Schiti"
+    ],
+    "characters": [
+      "Eternals",
+      "X-Men",
+      "Avengers",
+      "The Progenitor"
+    ],
+    "leadsInto": [],
+    "summary": "The Eternals go to war with the mutants over resurrection, and a newly woken Celestial puts everyone on Earth on trial.",
+    "source": "https://en.wikipedia.org/wiki/A.X.E.:_Judgment_Day"
+  },
+  {
+    "id": "end-of-the-spider-verse-2022",
+    "name": "End of the Spider-Verse",
+    "tier": "line",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2022-12",
+    "end": "2023-06",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Opening arc of Spider-Man",
+    "core": [
+      "Spider-Man #1-7"
+    ],
+    "writers": [
+      "Dan Slott"
+    ],
+    "artists": [
+      "Mark Bagley"
+    ],
+    "characters": [
+      "Spider-Man",
+      "Shathra",
+      "Madame Web"
+    ],
+    "leadsInto": [],
+    "summary": "Shathra the wasp queen turns spider-people against one another and starts cutting them out of existence.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "dark-web-2023",
+    "name": "Dark Web",
+    "tier": "line",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2023-01",
+    "end": "2023-04",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through the Spider-Man and X-Men titles",
+    "core": [
+      "Dark Web #1",
+      "The Amazing Spider-Man",
+      "Venom",
+      "Dark Web: X-Men",
+      "Dark Web: Finale #1"
+    ],
+    "writers": [
+      "Zeb Wells"
+    ],
+    "artists": [],
+    "characters": [
+      "Ben Reilly",
+      "Madelyne Pryor",
+      "Spider-Man",
+      "Venom"
+    ],
+    "leadsInto": [],
+    "summary": "Ben Reilly and Madelyne Pryor, two clones with a grudge, let Limbo loose on New York.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "avengers-assemble-2023",
+    "name": "Avengers Assemble",
+    "tier": "line",
+    "universe": "main",
+    "line": "avengers",
+    "start": "2023-01",
+    "end": "2023-06",
+    "startBasis": "estimate",
+    "endBasis": "estimate",
+    "format": "Crossover through the Avengers titles",
+    "core": [
+      "Avengers Assemble Alpha #1",
+      "The Avengers",
+      "Avengers Forever",
+      "Avengers Assemble Omega #1"
+    ],
+    "writers": [
+      "Jason Aaron"
+    ],
+    "artists": [],
+    "characters": [
+      "Avengers",
+      "Mephisto",
+      "Doom Supreme"
+    ],
+    "leadsInto": [],
+    "summary": "Avengers from across time and the multiverse meet for the finale of Jason Aaron's run.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "sins-of-sinister-2023",
+    "name": "Sins of Sinister",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2023-03",
+    "end": "2023-06",
+    "startBasis": "estimate",
+    "endBasis": "estimate",
+    "format": "Two bookends and 3 limited series",
+    "core": [
+      "Sins of Sinister #1",
+      "Nightcrawlers",
+      "Immoral X-Men",
+      "Storm & the Brotherhood of Mutants",
+      "Sins of Sinister: Dominion #1"
+    ],
+    "writers": [
+      "Kieron Gillen",
+      "Al Ewing",
+      "Si Spurrier"
+    ],
+    "artists": [],
+    "characters": [
+      "Mister Sinister",
+      "Storm",
+      "Emma Frost"
+    ],
+    "leadsInto": [],
+    "summary": "Sinister's tampering with the resurrected mutants pays off, and the story follows the result 10, 100 and 1,000 years on.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "carnage-reigns-2023",
+    "name": "Carnage Reigns",
+    "tier": "minor",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2023-07",
+    "end": "2023-08",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through 2 series",
+    "core": [
+      "Carnage Reigns: Alpha #1",
+      "Miles Morales: Spider-Man",
+      "Red Goblin",
+      "Carnage Reigns: Omega #1"
+    ],
+    "writers": [
+      "Cody Ziglar",
+      "Alex Paknadel"
+    ],
+    "artists": [],
+    "characters": [
+      "Carnage",
+      "Miles Morales",
+      "Red Goblin"
+    ],
+    "leadsInto": [],
+    "summary": "Cletus Kasady attacks New York, and Miles Morales and young Normie Osborn stand against him.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "summer-of-symbiotes-2023",
+    "name": "Summer of Symbiotes",
+    "tier": "minor",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2023-07",
+    "end": "2024-01",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Banner across the symbiote titles",
+    "core": [
+      "Venom",
+      "Carnage",
+      "Red Goblin",
+      "Extreme Venomverse"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Venom",
+      "Carnage",
+      "Red Goblin"
+    ],
+    "leadsInto": [],
+    "summary": "A season of linked symbiote books built around Venom, Carnage and Red Goblin.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "ultimate-invasion-2023",
+    "name": "Ultimate Invasion",
+    "tier": "line",
+    "universe": "new-ultimate",
+    "line": "other",
+    "start": "2023-08",
+    "end": "2023-11",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "4-issue limited series",
+    "core": [
+      "Ultimate Invasion #1-4"
+    ],
+    "writers": [
+      "Jonathan Hickman"
+    ],
+    "artists": [
+      "Bryan Hitch"
+    ],
+    "characters": [
+      "The Maker",
+      "Miles Morales",
+      "Howard Stark",
+      "Illuminati"
+    ],
+    "leadsInto": [
+      "ultimate-endgame-2026"
+    ],
+    "summary": "The Maker builds himself a new world in which the heroes never got their start, and a new Ultimate line begins there.",
+    "source": "https://en.wikipedia.org/wiki/Ultimate_Universe_(2023)"
+  },
+  {
+    "id": "weapons-of-vengeance-2023",
+    "name": "Weapons of Vengeance",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "2023-10",
+    "end": "2023-10",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "4-part crossover",
+    "core": [
+      "Ghost Rider/Wolverine: Weapons of Vengeance Alpha #1",
+      "Ghost Rider",
+      "Wolverine"
+    ],
+    "writers": [
+      "Benjamin Percy"
+    ],
+    "artists": [
+      "Geoff Shaw"
+    ],
+    "characters": [
+      "Ghost Rider",
+      "Wolverine",
+      "Hellverine"
+    ],
+    "leadsInto": [],
+    "summary": "Ghost Rider and Wolverine return to an old case that involves a demon and Weapon Plus.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "contest-of-chaos-2023",
+    "name": "Contest of Chaos",
+    "tier": "minor",
+    "universe": "main",
+    "line": "other",
+    "start": "2023-10",
+    "end": "2023-11",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through annuals",
+    "core": [
+      "Annuals across the line"
+    ],
+    "writers": [
+      "Stephanie Phillips",
+      "and others"
+    ],
+    "artists": [],
+    "characters": [
+      "Agatha Harkness",
+      "Spider-Man",
+      "Scarlet Witch"
+    ],
+    "leadsInto": [],
+    "summary": "Agatha Harkness makes heroes fight one another to win her a magic artefact.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "fall-of-x-2023",
+    "name": "Fall of X",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2023-10",
+    "end": "2024-08",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Banner across the X-books",
+    "core": [
+      "X-Men #25-35",
+      "and the rest of the line"
+    ],
+    "writers": [
+      "Gerry Duggan",
+      "Kieron Gillen",
+      "Al Ewing",
+      "Benjamin Percy",
+      "and others"
+    ],
+    "artists": [],
+    "characters": [
+      "Orchis",
+      "X-Men",
+      "Nimrod"
+    ],
+    "leadsInto": [
+      "fall-of-the-house-of-x-2024"
+    ],
+    "summary": "Orchis wrecks Krakoa at the Hellfire Gala and scatters the mutants, who fight on in hiding.",
+    "source": "https://en.wikipedia.org/wiki/Fall_of_X"
+  },
+  {
+    "id": "gang-war-2024",
+    "name": "Gang War",
+    "tier": "line",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2024-01",
+    "end": "2024-05",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Event in The Amazing Spider-Man with tie-ins",
+    "core": [
+      "The Amazing Spider-Man",
+      "Amazing Spider-Man: Gang War First Strike #1"
+    ],
+    "writers": [
+      "Zeb Wells"
+    ],
+    "artists": [
+      "John Romita Jr."
+    ],
+    "characters": [
+      "Spider-Man",
+      "Tombstone",
+      "Madame Masque",
+      "Miles Morales"
+    ],
+    "leadsInto": [],
+    "summary": "Tombstone is shot, every crime boss in New York grabs for territory, and Spider-Man calls in the street-level heroes.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "fall-of-the-house-of-x-2024",
+    "name": "Fall of the House of X",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2024-03",
+    "end": "2024-07",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Two linked 5-issue limited series",
+    "core": [
+      "Fall of the House of X #1-5",
+      "Rise of the Powers of X #1-5"
+    ],
+    "writers": [
+      "Gerry Duggan",
+      "Kieron Gillen"
+    ],
+    "artists": [
+      "Lucas Werneck",
+      "R. B. Silva"
+    ],
+    "characters": [
+      "Cyclops",
+      "Professor X",
+      "Orchis",
+      "Nimrod"
+    ],
+    "leadsInto": [],
+    "summary": "The Krakoan era closes with Cyclops on trial and the war against Orchis fought across two timelines.",
+    "source": "https://en.wikipedia.org/wiki/Fall_of_X"
+  },
+  {
+    "id": "blood-hunt-2024",
+    "name": "Blood Hunt",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "2024-07",
+    "end": "2024-09",
+    "startBasis": "derived",
+    "endBasis": "listed",
+    "format": "5-issue limited series",
+    "core": [
+      "Blood Hunt #1-5"
+    ],
+    "writers": [
+      "Jed MacKay"
+    ],
+    "artists": [
+      "Pepe Larraz"
+    ],
+    "characters": [
+      "Blade",
+      "Avengers",
+      "Doctor Strange",
+      "Vampires"
+    ],
+    "leadsInto": [
+      "one-world-under-doom-2025"
+    ],
+    "summary": "The sun goes dark, vampires rise under a single leader, and the Avengers fight to get the daylight back.",
+    "source": "https://en.wikipedia.org/wiki/Blood_Hunt_(Marvel_Comics)"
+  },
+  {
+    "id": "infinity-watch-2024",
+    "name": "Infinity Watch",
+    "tier": "minor",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "2024-08",
+    "end": "2024-11",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through annuals",
+    "core": [
+      "Annuals across the line"
+    ],
+    "writers": [
+      "Derek Landy",
+      "and others"
+    ],
+    "artists": [],
+    "characters": [
+      "Infinity Stone hosts",
+      "Thanos"
+    ],
+    "leadsInto": [],
+    "summary": "The people carrying the Infinity Stones are hunted down one annual at a time and end up as a team.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "annihilation-2099-2024",
+    "name": "Annihilation 2099",
+    "tier": "minor",
+    "universe": "marvel-2099",
+    "line": "other",
+    "start": "2024-09",
+    "end": "2024-11",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue limited series",
+    "core": [
+      "Annihilation 2099 #1-5"
+    ],
+    "writers": [
+      "Steve Orlando"
+    ],
+    "artists": [],
+    "characters": [
+      "Nova 2099",
+      "Silver Surfer 2099",
+      "Dracula"
+    ],
+    "leadsInto": [],
+    "summary": "The far side of space in 2099, with Nova and a cast of new cosmic heroes.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "venom-war-2024",
+    "name": "Venom War",
+    "tier": "line",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2024-10",
+    "end": "2025-01",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue limited series",
+    "core": [
+      "Venom War #1-5"
+    ],
+    "writers": [
+      "Al Ewing"
+    ],
+    "artists": [
+      "Iban Coello"
+    ],
+    "characters": [
+      "Eddie Brock",
+      "Dylan Brock",
+      "Meridius"
+    ],
+    "leadsInto": [],
+    "summary": "Eddie Brock and his son Dylan fight over who gets to be Venom.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "raid-on-graymalkin-2025",
+    "name": "Raid on Graymalkin",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2025-02",
+    "end": "2025-03",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through 2 series",
+    "core": [
+      "X-Men",
+      "Uncanny X-Men"
+    ],
+    "writers": [
+      "Jed MacKay",
+      "Gail Simone"
+    ],
+    "artists": [],
+    "characters": [
+      "Cyclops",
+      "Rogue",
+      "Beast"
+    ],
+    "leadsInto": [],
+    "summary": "Cyclops's team and Rogue's team both break into the X-Mansion, now a prison for mutants, and get in each other's way.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "one-world-under-doom-2025",
+    "name": "One World Under Doom",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "2025-04",
+    "end": "2026-01",
+    "startBasis": "listed",
+    "endBasis": "derived",
+    "format": "9-issue limited series",
+    "core": [
+      "One World Under Doom #1-9"
+    ],
+    "writers": [
+      "Ryan North"
+    ],
+    "artists": [
+      "R. B. Silva"
+    ],
+    "characters": [
+      "Doctor Doom",
+      "Fantastic Four",
+      "Avengers"
+    ],
+    "leadsInto": [],
+    "summary": "Doctor Doom, now Sorcerer Supreme, declares himself ruler of the whole world.",
+    "source": "https://en.wikipedia.org/wiki/One_World_Under_Doom"
+  },
+  {
+    "id": "x-manhunt-2025",
+    "name": "X-Manhunt",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2025-05",
+    "end": "2025-05",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through the X-books",
+    "core": [
+      "Uncanny X-Men",
+      "X-Men",
+      "NYX",
+      "Storm",
+      "X-Factor",
+      "X-Force"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Professor X",
+      "X-Men"
+    ],
+    "leadsInto": [],
+    "summary": "Professor X escapes from prison, and every team of X-Men has a different idea of what to do about it.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "giant-size-x-men-2025",
+    "name": "Giant-Size X-Men",
+    "tier": "minor",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2025-07",
+    "end": "2025-10",
+    "startBasis": "estimate",
+    "endBasis": "estimate",
+    "format": "Series of one-shots",
+    "core": [
+      "Giant-Size X-Men"
+    ],
+    "writers": [],
+    "artists": [],
+    "characters": [
+      "Ms. Marvel",
+      "Legion"
+    ],
+    "leadsInto": [],
+    "summary": "Ms. Marvel is thrown through turning points in X-Men history.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "imperial-2025",
+    "name": "Imperial",
+    "tier": "line",
+    "universe": "main",
+    "line": "cosmic",
+    "start": "2025-08",
+    "end": "2025-12",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "4-issue limited series with one-shots",
+    "core": [
+      "Imperial #1-4"
+    ],
+    "writers": [
+      "Jonathan Hickman"
+    ],
+    "artists": [
+      "Federico Vicentini",
+      "Iban Coello"
+    ],
+    "characters": [
+      "Hulk",
+      "Black Panther",
+      "Star-Lord",
+      "Nova"
+    ],
+    "leadsInto": [],
+    "summary": "Rulers across the galaxy are poisoned, and the empires go to war over who did it.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "ultimate-spider-man-incursion-2025",
+    "name": "Ultimate Spider-Man: Incursion",
+    "tier": "minor",
+    "universe": "new-ultimate",
+    "line": "other",
+    "start": "2025-08",
+    "end": "2025-12",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue limited series",
+    "core": [
+      "Ultimate Spider-Man: Incursion #1-5"
+    ],
+    "writers": [
+      "Deniz Camp",
+      "Cody Ziglar"
+    ],
+    "artists": [
+      "Jonas Scharf"
+    ],
+    "characters": [
+      "Miles Morales",
+      "Ultimate Spider-Man"
+    ],
+    "leadsInto": [],
+    "summary": "Miles Morales follows his sister into the new Ultimate universe.",
+    "source": "https://en.wikipedia.org/wiki/Ultimate_Universe_(2023)"
+  },
+  {
+    "id": "age-of-revelation-2025",
+    "name": "Age of Revelation",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2025-12",
+    "end": "2026-02",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Banner that replaced the X-books",
+    "core": [
+      "X-Men: Age of Revelation #0",
+      "Amazing X-Men",
+      "X-Men: Book of Revelation"
+    ],
+    "writers": [
+      "Jed MacKay",
+      "and others"
+    ],
+    "artists": [],
+    "characters": [
+      "Revelation",
+      "Cyclops",
+      "Beast"
+    ],
+    "leadsInto": [],
+    "summary": "Ten years from now, Doug Ramsey rules a large part of America as Revelation, heir to Apocalypse.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "ultimate-endgame-2026",
+    "name": "Ultimate Endgame",
+    "tier": "line",
+    "universe": "new-ultimate",
+    "line": "other",
+    "start": "2026-03",
+    "end": "2026-08",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue limited series",
+    "core": [
+      "Ultimate Endgame #1-5"
+    ],
+    "writers": [
+      "Deniz Camp"
+    ],
+    "artists": [
+      "Terry Dodson",
+      "Jonas Scharf"
+    ],
+    "characters": [
+      "The Maker",
+      "Ultimates",
+      "Iron Lad"
+    ],
+    "leadsInto": [],
+    "summary": "Two years are up, the Maker's City opens, and the heroes of the new Ultimate universe go in after him.",
+    "source": "https://en.wikipedia.org/wiki/Ultimate_Endgame"
+  },
+  {
+    "id": "death-spiral-2026",
+    "name": "Death Spiral",
+    "tier": "minor",
+    "universe": "main",
+    "line": "spider-man",
+    "start": "2026-04",
+    "end": "2026-07",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Crossover through 2 series",
+    "core": [
+      "The Amazing Spider-Man",
+      "Venom"
+    ],
+    "writers": [
+      "Joe Kelly",
+      "Al Ewing",
+      "Charles Soule"
+    ],
+    "artists": [],
+    "characters": [
+      "Spider-Man",
+      "Venom",
+      "Carnage"
+    ],
+    "leadsInto": [],
+    "summary": "Spider-Man and Venom go after a killer who is working through the people around them.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "avengers-armageddon-2026",
+    "name": "Avengers: Armageddon",
+    "tier": "company",
+    "universe": "main",
+    "line": "avengers",
+    "start": "2026-08",
+    "end": "2026-12",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue limited series",
+    "core": [
+      "Avengers: Armageddon #1-5"
+    ],
+    "writers": [
+      "Chip Zdarsky"
+    ],
+    "artists": [
+      "Delio Diaz",
+      "Frank Alpizar"
+    ],
+    "characters": [
+      "Captain America",
+      "Captain Marvel",
+      "Iron Man",
+      "Wolverine"
+    ],
+    "leadsInto": [],
+    "summary": "A crisis built up in Captain America's own series breaks the Avengers and changes how the world sees its heroes.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "queen-in-black-2026",
+    "name": "Queen in Black",
+    "tier": "company",
+    "universe": "main",
+    "line": "company",
+    "start": "2026-09",
+    "end": "2026-11",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue limited series",
+    "core": [
+      "Queen in Black #1-5"
+    ],
+    "writers": [
+      "Al Ewing"
+    ],
+    "artists": [
+      "Iban Coello"
+    ],
+    "characters": [
+      "Hela",
+      "Knull",
+      "Venom",
+      "Dylan Brock"
+    ],
+    "leadsInto": [],
+    "summary": "Hela locks up Knull, takes his crown and his symbiote army, and turns both on Earth. Knull gets loose and hits back.",
+    "source": "https://en.wikipedia.org/wiki/Queen_in_Black"
+  },
+  {
+    "id": "dnx-2026",
+    "name": "DNX",
+    "tier": "line",
+    "universe": "main",
+    "line": "x-men",
+    "start": "2026-11",
+    "end": "2027-01",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "5-issue limited series",
+    "core": [
+      "DNX #1-5"
+    ],
+    "writers": [
+      "Jed MacKay"
+    ],
+    "artists": [],
+    "characters": [
+      "Cyclops",
+      "Beast",
+      "Fantastic Four",
+      "3K"
+    ],
+    "leadsInto": [],
+    "summary": "The X-Men and the Fantastic Four try to stop a virus made to turn humans into mutants, and Cyclops ends up face to face with Beast.",
+    "source": "https://en.wikipedia.org/wiki/Major_events_of_the_Marvel_Universe"
+  },
+  {
+    "id": "midnight-universe-2026",
+    "name": "Midnight Universe",
+    "tier": "line",
+    "universe": "midnight",
+    "line": "other",
+    "start": "2026-12",
+    "end": "2027-02",
+    "startBasis": "derived",
+    "endBasis": "derived",
+    "format": "Launch of a 3-series horror line",
+    "core": [
+      "Midnight X-Men #1-3",
+      "Midnight Spider-Man #1-3",
+      "Midnight Fantastic Four #1-3"
+    ],
+    "writers": [
+      "Jonathan Hickman",
+      "Phillip Kennedy Johnson",
+      "Benjamin Percy"
+    ],
+    "artists": [
+      "Matteo Della Fonte",
+      "ScieTronc",
+      "Kev Walker"
+    ],
+    "characters": [
+      "X-Men",
+      "Spider-Man",
+      "Fantastic Four"
+    ],
+    "leadsInto": [],
+    "summary": "Marvel's heroes start over in a horror world of their own. The three series share a setting and launched on the same day.",
+    "source": "https://en.wikipedia.org/wiki/Midnight_Universe",
+    "note": "This is the line's launch. No crossover between the series has been announced, and they are still running."
+  }
+]
