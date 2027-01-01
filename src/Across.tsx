@@ -1,4 +1,5 @@
 import { useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref } from 'react'
+import { Mark } from './Mark'
 import { dateLabel, endOf, LANES, laneIds, laneOf, monthName, pack, startOf } from './timeline'
 import type { MarvelEvent } from './types'
 
@@ -17,9 +18,11 @@ const MIN = 7
 const MAX = 60
 const AXIS = 40
 /** Width of the lane names, which stay put at the left edge. */
-const SIDE = 118
+const SIDE = 132
 /** Same as .event in app.css, to measure labels before they are drawn. */
-const FONT = '500 14px "Helvetica Neue", Helvetica, Inter, Arial, sans-serif'
+const FONTS = { company: '600 15px Jost, Futura, sans-serif', line: '500 15px Jost, Futura, sans-serif', minor: '400 15px Jost, Futura, sans-serif' }
+/** Half the circle that marks an event's first month. */
+const R = 8
 const smooth = (): ScrollBehavior => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')
 
 interface Props {
@@ -66,7 +69,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
 
   useEffect(() => {
     const el = box.current!
-    document.fonts.load(FONT).then(() => setFontTick((n) => n + 1), () => {})
+    Promise.all(Object.values(FONTS).map((f) => document.fonts.load(f))).then(() => setFontTick((n) => n + 1), () => {})
     const watch = new ResizeObserver(() => {
       setHeight(el.clientHeight)
       track()
@@ -111,8 +114,11 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
 
   const widths = useMemo(() => {
     const ctx = document.createElement('canvas').getContext('2d')!
-    ctx.font = FONT
-    return new Map(events.map((e) => [e.id, Math.ceil(ctx.measureText(e.name).width) + 22]))
+    return new Map(events.map((e) => {
+      ctx.font = FONTS[e.tier]
+      const big = e.tier === 'company'
+      return [e.id, Math.ceil(ctx.measureText(big ? e.name.toUpperCase() : e.name).width + (big ? e.name.length * 1.2 : 0)) + 2 * R + 14]
+    }))
   }, [events, fontTick])
 
   const lanes = useMemo(() => {
@@ -125,7 +131,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
           const w = widths.get(e.id)!
           return { e, x, bar, w, shift: Math.min(0, worldW - 4 - x - w) }
         })
-        const boxes = items.map((i) => ({ id: i.e.id, x0: i.x + i.shift, x1: Math.max(i.x + i.bar, i.x + i.shift + i.w) })).sort((a, b) => a.x0 - b.x0)
+        const boxes = items.map((i) => ({ id: i.e.id, x0: i.x + i.shift - R, x1: Math.max(i.x + i.bar, i.x + i.shift - R + i.w) })).sort((a, b) => a.x0 - b.x0)
         return { id, items, ...pack(boxes, 8) }
       })
       .filter((l) => l.items.length)
@@ -140,7 +146,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
     const step = [1, 3, 6].find((s) => s * ppm >= 40)
     for (let m = FIRST; m < LAST; m++) {
       if (m % 12 === 0) out.push({ m, text: `${m / 12}`, year: true })
-      else if (step && m % step === 0) out.push({ m, text: monthName(m).slice(0, 3), year: false })
+      else if (step && m % step === 0 && (m % 12) * ppm > 72) out.push({ m, text: monthName(m).slice(0, 3), year: false })
     }
     return out
   }, [ppm])
@@ -199,7 +205,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
           </div>
           {lanes.map((l) => (
             <section key={l.id} className="lane" aria-label={LANES[l.id]}>
-              <h2 style={{ width: SIDE }}>{LANES[l.id]}</h2>
+              <h2 style={{ width: SIDE }}><Mark lane={l.id} size={34} />{LANES[l.id]}</h2>
               <div className="relative" style={{ width: SPAN * ppm, height: l.count * row }}>
                 {l.items.map(({ e, x, bar, w, shift }) => (
                   <button
@@ -210,10 +216,11 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
                     aria-pressed={selected === e.id}
                     title={`${e.name}, ${dateLabel(e)}`}
                     aria-label={`${e.name}, ${dateLabel(e)}`}
-                    style={{ left: x + shift, top: l.rows.get(e.id)! * row, width: w }}
+                    style={{ left: x + shift - R, top: l.rows.get(e.id)! * row, width: w }}
                     onClick={() => onSelect(e.id)}
                   >
-                    <i className={e.startBasis === 'year' ? 'loose' : ''} style={{ left: -shift, width: bar }} />
+                    <i className={e.startBasis === 'year' ? 'loose' : ''} style={{ left: R - 1 - shift, width: bar }} />
+                    <b />
                     <span>{e.name}</span>
                   </button>
                 ))}
@@ -234,7 +241,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
       >
         {busy.map((n, i) => (
           <div key={i} style={{ width: `${1200 / SPAN}%` }}>
-            <b style={{ height: `${(n / most) * 100}%` }} />
+            {n > 0 && <b style={{ width: 6 + Math.sqrt(n / most) * 20, height: 6 + Math.sqrt(n / most) * 20 }} />}
             {(1982 + i) % 10 === 0 && <span>{1982 + i}</span>}
           </div>
         ))}
