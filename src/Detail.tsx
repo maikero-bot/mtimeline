@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import rawCovers from './covers.json'
 import { Dial } from './Dial'
+import { hasReader, openInReader, wanted } from './reader'
 import { byId, dateLabel, dateNote, events as all, LANES, laneOf, TIER_ONE, UNIVERSES } from './timeline'
 import type { MarvelEvent } from './types'
 
@@ -35,7 +36,7 @@ export function Detail({ event: e, events, onSelect, onClose }: Props) {
         <button type="button" className="btn square" onClick={onClose} aria-label="Close details">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" strokeWidth="2.5" /></svg>
         </button>
-        <h2>{e.name}</h2>
+        <h2>{hasReader() ? <button type="button" className="open" onClick={() => openInReader(wanted(e))}>{e.name}</button> : e.name}</h2>
         <p>{dateLabel(e)}</p>
         <Dial event={e} />
         <p className="key">The red arc is when it ran, with January at the top.</p>

@@ -115,6 +115,14 @@ option, optgroup { background: var(--paper); color: var(--ink); }
 .tray ol { display: flex; flex-wrap: wrap; gap: 4px; padding: 5px 0 2px; }
 .tray ol li { min-width: 28px; padding: 0 6px; font-size: 14px; line-height: 24px; text-align: center; border: 1px solid var(--ink); border-radius: 12px; }
 .tray .core ol li { background: var(--ink); color: var(--paper); }
+/* Only inside a comic reader app. */
+.open { text-align: inherit; letter-spacing: inherit; text-transform: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; }
+.open:hover { color: var(--red); }
+.plate .open:hover { color: inherit; text-decoration-thickness: 3px; }
+.tray .title { display: block; margin-top: 12px; font-size: 20px; }
+.tray ol li:has(button) { padding: 0; }
+.tray ol button { width: 100%; padding: 0 6px; cursor: pointer; }
+.tray ol li:has(button):hover { background: var(--red); border-color: var(--red); color: var(--paper); }
 .tray .note { margin-top: 14px; }
 
 .map { position: relative; flex: none; display: flex; height: 62px; overflow: hidden; cursor: pointer; touch-action: none; background: linear-gradient(var(--ink), var(--ink)) 0 40px / 100% 1px no-repeat var(--paper); border-top: 2px solid var(--ink); }
