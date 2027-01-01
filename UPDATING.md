@@ -4,6 +4,10 @@ How to bring the timeline up to date with new events, newly connected issues and
 
 You need `COMIC_VINE_KEY` in the environment, and access to this repository, marvel.fandom.com, comicvine.gamespot.com and Cloudflare. Never print the key or write it to a file. Behind a proxy, put `NODE_USE_ENV_PROXY=1` before the `node` commands.
 
+## Paused: the Marvel and DC Database wikis
+
+Don't send automated requests to marvel.fandom.com or dc.fandom.com, through a script, the API or a page fetch. Fandom's [terms of use](https://www.fandom.com/terms-of-use) bar that without its written permission. Until there is another source for connected issues, skip every step below that uses a wiki or `scripts/issues.mjs`, and leave the issue lists that are already here as they are.
+
 ## Steps
 
 1. Start from the latest `main` in a clean copy, on a new branch such as `update-2027-02`. Run `npm ci`.
