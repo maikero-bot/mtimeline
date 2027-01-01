@@ -1,6 +1,6 @@
 # mtimeline
 
-Interactive timelines of Marvel and DC comics events and crossovers from 1982 to today. Years run sideways on a computer and down the page on a phone. Marvel is the front page, DC is at `/dc/`, and a switch in the header goes from one to the other. `/dc/vertigo/` breaks out every title published under DC's Vertigo imprint.
+Interactive timelines of Marvel and DC comics events and crossovers from 1982 to today, and of every comic both have published. Years run sideways on a computer and down the page on a phone. Marvel is the front page, DC is at `/dc/`, and a switch in the header goes from one to the other. `/dc/vertigo/` breaks out every title published under DC's Vertigo imprint.
 
 ## Run it
 
@@ -11,7 +11,7 @@ npm run dev:dc     # the DC page, locally
 npm run dev:vertigo
 npm test           # data and filter tests
 npm run build      # static site in dist/
-npm run deploy     # build, then publish to Cloudflare with wrangler
+npm run deploy     # scripts/deploy.sh: builds the latest main and puts it live (needs CLOUDFLARE_API_TOKEN)
 ```
 
 [UPDATING.md](UPDATING.md) has the steps of the monthly data update.
@@ -59,3 +59,20 @@ Left out on purpose: the yearly JLA and JSA team-ups before 1982, relaunches tha
 - Announced titles without a date have the basis `none`. They sit in the middle of 2027 only so that they can be found.
 
 Left out on purpose: collected editions, softcover, deluxe or omnibus reissues of Vertigo's own books, and The Sandman Universe titles published by DC Black Label.
+
+## Every comic
+
+"All Marvel" and "All DC" live on the Marvel and DC pages (`src/comics/`), at `#titles` (a bar per title), `#az` (every title from A to Z, with each run and its years), `#all` (every month in a row) and `#date` (everything from one year, or one month of it). `#date-1991`, `#date-1991-04`, `#all-1991-04`, `#title-<id>`, `#character-<id>` and `#creator-<id>` open one thing.
+
+The data comes from the [Grand Comics Database™](https://www.comics.org/) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Both must stay named and linked on the page. The packed files are too big for this repository, so they are made by three scripts and kept in a Cloudflare D1 database, which the Worker hands out under `/data/`:
+
+```
+python3 scripts/comics/extract.py <database dump> comics.sqlite <date of the dump>
+python3 scripts/comics/pack.py comics.sqlite data/out     # npm run dev reads this folder too
+python3 scripts/comics/upload.py data/out                 # sends only what changed
+```
+
+- US editions in English. Collected editions, books other than graphic novels, and variant covers are left out.
+- A comic sits in its cover month, or only in its year when that is all the source has.
+- An appearance is a story that lists the character. Covers and reprints don't count. About a fifth of the comics have no character list.
+- Characters that share a name stay apart. Where the source gives a bare name such as "Batman", it goes to the character who has at least 95% of the identified uses of it in the three years either side, and the page says how many were placed that way. Otherwise it counts for nobody in particular.

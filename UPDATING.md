@@ -46,6 +46,10 @@ The DC page isn't part of the automatic monthly update. When the owner asks for 
 - `scripts/issues.mjs` only knows the Marvel wiki, so fill in DC issues by hand from the event's wiki page.
 - Fetch covers with `node scripts/covers.mjs --dc`. It shares the hourly limit with Marvel's covers.
 
+## Every comic
+
+Not part of the automatic monthly update. A new dump of the Grand Comics Database comes out every two weeks at <https://www.comics.org/download/>, and needs a free account. The owner downloads it. Then run the three scripts under "Every comic" in the [README](README.md). The upload goes live at once, without a deploy. Look at the counts that `extract.py` prints, and stop if they went down.
+
 ## Adding another timeline
 
 `scripts/check-update.mjs` has a `TIMELINES` list. Add an entry with the new timeline's files and sources, and it gets the same checks.
