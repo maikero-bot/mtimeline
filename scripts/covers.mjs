@@ -34,27 +34,62 @@ async function get(resource, params) {
   const body = await res.json()
   if (body.status_code === 107) throw new Limit()
   if (body.status_code !== 1) throw new Error(`Comic Vine: ${body.error} (${resource})`)
-  return body.results
+  return body
 }
 
-const seen = new Map()
-async function volumes(series) {
-  if (!seen.has(series)) {
-    // A filter splits on commas, colons and bars, so search by the longest plain part of the name.
-    const plain = series.split(/[,:|]/).map((s) => s.trim().replace(/^The /, '')).sort((a, b) => b.length - a.length)[0]
-    seen.set(series, await get('volumes', { filter: `name:${plain}`, sort: 'date_added:asc', field_list: 'id,name,start_year,publisher' }))
+// Names that Comic Vine spells differently.
+const ALIAS = {
+  'Marvel Zombies vs. The Army of Darkness': 'Marvel Zombies/Army of Darkness',
+  'Timestorm 2009-2099': 'Timestorm 2009/2099',
+}
+
+/** What Comic Vine shows for an issue with no cover. */
+const BLANK = /6373148-blank\.png$/
+
+const searches = new Map()
+async function search(name) {
+  if (!searches.has(name)) {
+    // Common names such as Spider-Man match over a thousand volumes, 100 to a page.
+    const all = []
+    for (let page = 0; page < 20; page++) {
+      const body = await get('volumes', { filter: `name:${name}`, sort: 'date_added:asc', offset: String(page * 100), field_list: 'id,name,start_year,publisher' })
+      all.push(...body.results)
+      if (!body.results.length || all.length >= body.number_of_total_results) break
+    }
+    searches.set(name, all)
   }
-  return seen.get(series).filter((v) => norm(v.name) === norm(series) && /marvel|epic|icon/i.test(v.publisher?.name ?? ''))
+  return searches.get(name)
 }
 
-async function find([series, number, ym]) {
+async function volumes(series) {
+  // A filter splits on commas, colons and bars, so search by the longest plain part of the name.
+  const parts = series.split(/[,:|]/).map((s) => s.trim()).sort((a, b) => b.length - a.length)
+  const bare = parts[0].replace(/^The /, '')
+  const same = (list) => list.filter((v) => norm(v.name) === norm(series) && /marvel|epic|icon/i.test(v.publisher?.name ?? ''))
+  const found = same(await search(bare.length < 5 ? parts[0] : bare))
+  // Comic Vine may put the colon elsewhere, so try the other part too.
+  return found.length || parts.length < 2 ? found : same(await search(parts[1]))
+}
+
+async function find([name, number, ym]) {
+  const series = ALIAS[name] ?? name
   const year = Number(ym.slice(0, 4))
-  const ids = (await volumes(series)).filter((v) => !(Number(v.start_year) > year + 1)).map((v) => v.id)
+  const ids = (await volumes(series))
+    .filter((v) => !(Number(v.start_year) > year + 1))
+    .sort((a, b) => Number(b.start_year) - Number(a.start_year))
+    .map((v) => v.id)
   if (!ids.length) return null
-  const list = await get('issues', { filter: `volume:${ids.slice(0, 20).join('|')},issue_number:${number}`, field_list: 'image,issue_number,cover_date,site_detail_url,volume' })
+  // "5 (printed as #4)" and "22.NOW" can be listed under either number.
+  const numbers = [...new Set([number, number.match(/printed as #(\S+?)\)/)?.[1], number.match(/^\d+/)?.[0]].filter(Boolean))]
   const far = (i) => (i.cover_date ? Math.abs(month(i.cover_date) - month(ym)) : 99)
-  const best = list.filter((i) => i.issue_number === number && i.image?.medium_url && far(i) <= 3).sort((a, b) => far(a) - far(b))[0]
-  return best && { issue: `${series} #${number}`, image: best.image.medium_url, page: best.site_detail_url }
+  // Annuals are often dated only by year, which the wanted list stores as January.
+  const near = (i) => far(i) <= (number === '1' ? 5 : 3) || (/Annual/.test(series) && ym.endsWith('-01') && i.cover_date?.startsWith(ym.slice(0, 4)))
+  for (const n of numbers) {
+    const { results } = await get('issues', { filter: `volume:${ids.slice(0, 60).join('|')},issue_number:${n}`, field_list: 'image,issue_number,cover_date,site_detail_url,volume' })
+    const best = results.filter((i) => i.issue_number === n && i.image?.medium_url && !BLANK.test(i.image.medium_url) && near(i)).sort((a, b) => far(a) - far(b))[0]
+    if (best) return { issue: `${name} #${n}`, image: best.image.medium_url, page: best.site_detail_url }
+  }
+  return null
 }
 
 const missed = []
