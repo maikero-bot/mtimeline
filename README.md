@@ -1,6 +1,6 @@
 # mtimeline
 
-Interactive timelines of Marvel and DC comics events and crossovers from 1982 to today, and of every comic both have published. Years run sideways on a computer and down the page on a phone. Marvel is the front page, DC is at `/dc/`, and a switch in the header goes from one to the other. `/dc/vertigo/` breaks out every title published under DC's Vertigo imprint.
+Interactive timelines of Marvel and DC comics events and crossovers from 1982 to today, and of every comic that Marvel, DC and Image have published. Years run sideways on a computer and down the page on a phone. Marvel is the front page, DC is at `/dc/`, and a switch in the header goes from one to the other. Image is at `/image/` and has comics only, no events. `/dc/vertigo/` breaks out every title published under DC's Vertigo imprint.
 
 ## Run it
 
@@ -9,6 +9,7 @@ npm install
 npm run dev        # the Marvel page, locally
 npm run dev:dc     # the DC page, locally
 npm run dev:vertigo
+npm run dev:image
 npm test           # data and filter tests
 npm run build      # static site in dist/
 npm run deploy     # scripts/deploy.sh: builds the latest main and puts it live (needs CLOUDFLARE_API_TOKEN)
@@ -18,9 +19,9 @@ npm run deploy     # scripts/deploy.sh: builds the latest main and puts it live 
 
 `npm run preview:file` also writes each page to one file, such as `preview/dc/index.html`.
 
-## Three pages, one design
+## Four pages, one design
 
-The pages are built from the same components. What differs is in the `site.ts` of `src/marvel`, `src/dc` and `src/vertigo`: names, wording, lanes, marks, universes, sources and data. The build picks one of them through the `site` import (see `vite.config.ts`). To change the design, change the shared code, and every page follows.
+The pages are built from the same components. What differs is in the `site.ts` of `src/marvel`, `src/dc`, `src/image` and `src/vertigo`: names, wording, lanes, marks, universes, sources and data. The build picks one of them through the `site` import (see `vite.config.ts`). To change the design, change the shared code, and every page follows.
 
 ## Colors
 
@@ -66,7 +67,7 @@ Left out on purpose: collected editions, softcover, deluxe or omnibus reissues o
 
 ## Every comic
 
-"All Marvel" and "All DC" live on the Marvel and DC pages (`src/comics/`), at `#titles` (a bar per title), `#az` (every title from A to Z, with each run and its years), `#all` (every month in a row), `#date` (everything from one year, or one month of it) and `#authors` (everyone who wrote a comic). `#date-1991`, `#date-1991-04`, `#all-1991-04`, `#title-<id>`, `#character-<id>` and `#creator-<id>` open one thing. `#author-<id>` is what one person wrote as a timeline, and `#author-<id>-list` the same by title.
+"All Marvel", "All DC" and "Image" live on the Marvel, DC and Image pages (`src/comics/`), at `#titles` (a bar per title), `#az` (every title from A to Z, with each run and its years), `#all` (every month in a row), `#date` (everything from one year, or one month of it) and `#authors` (everyone who wrote a comic). `#date-1991`, `#date-1991-04`, `#all-1991-04`, `#title-<id>`, `#character-<id>` and `#creator-<id>` open one thing. `#author-<id>` is what one person wrote as a timeline, and `#author-<id>-list` the same by title.
 
 The data comes from the [Grand Comics Database™](https://www.comics.org/) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Both must stay named and linked on the page. The packed files are too big for this repository, so they are made by three scripts and kept in a Cloudflare D1 database, which the Worker hands out under `/data/`:
 
@@ -79,6 +80,8 @@ python3 scripts/comics/upload.py data/out                 # sends only what chan
 
 - Comics newer than the dump come from [Metron](https://metron.cloud), which is also under CC BY-SA 4.0 and must be named and linked. `metron.py` matches its series, characters and creators to the older ones. It learns from comics that both have, and otherwise goes by name: a bare name is the best known character who has it. About nine in ten names match correctly by name alone.
 - US editions in English. Collected editions, books other than graphic novels, and variant covers are left out.
+- Image counts everything it published, whichever studio made it. Studios and partners with a name of their own, such as Top Cow, Skybound and Shadowline, are imprints when that name is on at least half of a series. A few specials that Top Cow, WildStorm, Homage and Extreme put out under their own names in those years are in too. The database has no such mark for WildStorm's or Extreme's ordinary series, so those have no imprint. What they published after leaving Image is not here, except WildStorm's with DC.
+- Image's records often don't say whether a book is a collected edition, so `extract.py` has two short lists of books sorted by hand. About 600 Image comics have no date in the source. They sit, without a month, in the year of the issue before or after them in their series.
 - A comic sits in its cover month, or only in its year when that is all the source has.
 - An appearance is a story that lists the character. Covers and reprints don't count. About a fifth of the comics have no character list.
 - An author is anyone credited as writer of a story. A story that the source links to an earlier comic on these lists is a reprint, and the author pages leave it out unless asked. Other creator pages include reprints.

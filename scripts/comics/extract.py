@@ -43,7 +43,7 @@ IMAGE_NEW = {5164, 10774, 13105, 31540, 30697, 63045, 73595, 78838, 92311, 98682
              203376, 204703, 207811}
 # Then, collected and second editions that would be taken for comics.
 IMAGE_OLD = {42197, 67308, 7243, 76742, 97169, 30348, 51924, 118510, 64942, 72290, 80246, 27481, 29974, 229365, 224381, 181570, 30457, 168529, 133185, 133192, 153283, 229835, 177484, 73675,
-             88539, 115525, 105487, 126877, 86837, 115523, 200353, 137367}
+             88539, 115525, 105487, 126877, 86837, 115523, 200353, 137367, 160419, 50349}
 RENAMED = {'Max Comics': 'MAX', 'Impact Comics': '!mpact', 'Piranha': 'Piranha Press', 'Paradox': 'Paradox Press', 'Epic': 'Epic Comics'}
 PARTS = {1: ['Writer'], 2: ['Penciler'], 3: ['Inker'], 4: ['Colorist'], 5: ['Letterer'], 6: ['Editor'], 7: ['Penciler', 'Inker'], 8: ['Penciler', 'Inker', 'Colorist'], 9: ['Painter'],
          10: ['Writer', 'Penciler', 'Inker'], 11: ['Writer', 'Penciler', 'Inker', 'Colorist'], 12: ['Writer', 'Penciler', 'Inker', 'Letterer'],
