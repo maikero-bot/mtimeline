@@ -1,4 +1,4 @@
-import { Fragment, type KeyboardEvent, type PointerEvent, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref } from 'react'
+import { type CSSProperties, Fragment, type KeyboardEvent, type PointerEvent, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type Ref } from 'react'
 import { flushSync } from 'react-dom'
 import { site } from 'site'
 import { Issues } from './Issues'
@@ -400,7 +400,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
           if (drag.current?.moved) ev.stopPropagation()
         }}
       >
-        <div className="world" style={{ width: SPAN * ppm + SIDE, minHeight: '100%' }}>
+        <div className="world" style={{ width: SPAN * ppm + SIDE, minHeight: '100%', '--side': `${SIDE}px` } as CSSProperties}>
           <div className="axis" style={{ height: AXIS }}>
             <div className="corner" style={{ width: SIDE }}>
               <button type="button" aria-expanded={!slim} title={slim ? 'Show lane names' : 'Hide lane names'} aria-label="Lane names" onClick={() => setSide((s) => ({ ...s, slim: !s.slim }))}>
@@ -445,7 +445,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
               <div className="rows" inert={shut} style={{ width: SPAN * ppm, height: l.count * row + (at ? trayH : 0) }}>
                 {l.items.map(({ e, x, bar, w, shift }) => {
                   const status = statusOf(e)
-                  const label = <><span>{e.name}</span>{status && <em className="tag">{STATUS[status]}</em>}</>
+                  const label = <span className="label"><span>{e.name}</span>{status && <em className="tag">{STATUS[status]}</em>}</span>
                   const about = `${e.name}, ${dateLabel(e)}${status ? `, ${STATUS[status].toLowerCase()}` : ''}`
                   const left = x + shift
                   const full = Math.max(w, bar - shift)
@@ -463,7 +463,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
                   >
                     {label}
                     {/* The months it ran are filled in. The name is drawn again there, in the color that shows on the filling. */}
-                    <i className={e.startBasis === 'year' || e.startBasis === 'none' || status === 'announced' ? 'loose' : ''} style={{ left: -shift, width: bar }} aria-hidden="true"><u style={{ left: shift }}>{label}</u></i>
+                    <i className={e.startBasis === 'year' || e.startBasis === 'none' || status === 'announced' ? 'loose' : ''} style={{ left: -shift, width: bar }} aria-hidden="true"><u style={{ left: shift, width: full - 2 }}>{label}</u></i>
                   </button>
                   <button
                     type="button"
