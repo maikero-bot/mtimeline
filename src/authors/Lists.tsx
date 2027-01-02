@@ -90,7 +90,7 @@ function Rows({ list, letters, narrow, range: [from, to] }: { list: Writer[]; le
                 <span className="when">{when}</span>
                 <span className="many">{plural(count)}</span>
                 {!narrow && <span className="many">{titles} {titles === 1 ? 'title' : 'titles'}</span>}
-                {!narrow && <span className="many">{pubs.map(nameOf).join(', ')}</span>}
+                {!narrow && <span className="many cut" title={pubs.map(nameOf).join(', ')}>{pubs.map(nameOf).join(', ')}</span>}
                 <span className="track">
                   {decades.map((y) => <u key={y} style={{ left: at(y) }} />)}
                   <svg viewBox={`0 0 ${span} 1`} preserveAspectRatio="none" aria-hidden="true"><path d={years.map(([y, n]) => `M${y - from} 1V${(1 - Math.max(0.12, Math.sqrt(n) / top)).toFixed(3)}h.85V1Z`).join('')} /></svg>

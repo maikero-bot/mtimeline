@@ -596,10 +596,12 @@ textarea { display: block; width: 100%; padding: 8px 10px; font: inherit; color:
 .pubs button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
 .pubs button[aria-pressed='true'] small { color: inherit; }
 .shelf li em { flex: none; margin-left: auto; padding-left: 8px; font-size: 14px; font-style: normal; color: var(--soft); }
+.author-row .cut { overflow: hidden; padding-right: 12px; white-space: nowrap; text-overflow: ellipsis; }
 .works h2 { position: sticky; top: 0; z-index: 1; padding: 6px 20px; font-size: 18px; background: var(--ink); color: var(--paper); }
 @media (max-width: 760px) {
-  .pubs { order: 1; }
+  .pubs { order: 1; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .pubs button { flex: none; }
   .pubs button { padding: 0 9px; font-size: 15px; }
-  .person .jump { gap: 4px 14px; }
+  .person .jump { gap: 4px 14px; min-width: 0; max-width: 100%; }
   .works h2 { padding-inline: 16px; }
 }
