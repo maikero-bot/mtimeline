@@ -10,17 +10,18 @@ const comics: Plugin = {
   name: 'comics',
   configureServer(server) {
     server.middlewares.use('/data', async (req, res) => {
-      const body = /^\/[\p{L}\p{N}/_-]+\.json$/u.test(decodeURIComponent(req.url ?? '')) && (await readFile(`data/out${decodeURIComponent(req.url!)}`).catch(() => null))
+      const path = decodeURIComponent((req.url ?? '').split('?')[0])
+      const body = /^\/[\p{L}\p{N}/_-]+\.json$/u.test(path) && (await readFile(`data/out${path}`).catch(() => null))
       res.statusCode = body ? 200 : 404
       res.end(body || '')
     })
   },
 }
 
-// One set of components, three pages. `--mode dc` and `--mode vertigo` build or test those, anything else the Marvel one.
+// One set of components, four pages. `--mode dc`, `--mode image` and `--mode vertigo` build or test those, anything else the Marvel one.
 export default defineConfig(({ mode }) => {
-  const page = mode === 'dc' || mode === 'vertigo' ? mode : 'marvel'
-  const html = { marvel: 'index.html', dc: 'dc/index.html', vertigo: 'dc/vertigo/index.html' }[page]
+  const page = mode === 'dc' || mode === 'image' || mode === 'vertigo' ? mode : 'marvel'
+  const html = { marvel: 'index.html', dc: 'dc/index.html', image: 'image/index.html', vertigo: 'dc/vertigo/index.html' }[page]
   return {
     base: './',
     plugins: [react(), tailwindcss(), comics],

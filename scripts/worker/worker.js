@@ -1,10 +1,11 @@
 import dc from './dc.html'
+import image from './image.html'
 import marvel from './page.html'
 import vertigo from './vertigo.html'
 
-const PAGES = { '/': marvel, '/dc/': dc, '/dc/vertigo/': vertigo }
+const PAGES = { '/': marvel, '/dc/': dc, '/image/': image, '/dc/vertigo/': vertigo }
 // The files that scripts/comics/pack.py makes, kept in a database by scripts/comics/upload.py.
-const DATA = /^\/data\/((?:marvel|dc)\/.{1,80})\.json$/
+const DATA = /^\/data\/((?:marvel|dc|image)\/.{1,80})\.json$/
 const JSON_TYPE = { 'content-type': 'application/json; charset=utf-8', 'x-content-type-options': 'nosniff' }
 
 async function data(path, db) {

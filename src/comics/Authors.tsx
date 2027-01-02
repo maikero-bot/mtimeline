@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { site } from 'site'
 import { pagesFrom } from '../pages'
 import { authorLink, byTitle, filed, groupBooks, linkTo, load, MONTHS, plural, stints, words, type Book, type Series, type Writer } from './data'
@@ -169,15 +169,21 @@ function Works({ narrow, at, books, series, selected, onOpen }: Pick<OneProps, '
   )
 }
 
-/** A link to the same author on the other publisher's page, if they wrote there too. */
+const PUBLISHERS: Record<string, string> = { marvel: 'Marvel', dc: 'DC', image: 'Image' }
+
+/** Links to the same author on the other publishers' pages, if they wrote there too. */
 export function Elsewhere({ id }: { id: string }) {
-  const [also, setAlso] = useState(false)
+  const [also, setAlso] = useState<string[]>([])
   useEffect(() => {
     let here = true
-    load<Writer[]>('writers').then((all) => here && setAlso(!!all?.find((w) => w[0] === id)?.[6]), () => {})
+    setAlso([])
+    // Lists from before there were three publishers have a number here.
+    load<Writer[]>('writers').then((all) => { const there = all?.find((w) => w[0] === id)?.[6]; if (here && Array.isArray(there)) setAlso(there) }, () => {})
     return () => { here = false }
   }, [id])
-  const other = site.publisher === 'DC' ? 'Marvel' : 'DC'
-  const href = pagesFrom(site.at, true).find((p) => p.name === `All ${other}`)!.href
-  return also && <a href={href.split('#')[0] + authorLink(id)}>Their {other} comics</a>
+  const pages = pagesFrom(site.at, true)
+  return also.map((c) => {
+    const page = pages.find((p) => p.name === PUBLISHERS[c] || p.name === `All ${PUBLISHERS[c]}`)
+    return page && <Fragment key={c}><a href={page.href.split('#')[0] + authorLink(id)}>Their {PUBLISHERS[c]} comics</a> </Fragment>
+  })
 }

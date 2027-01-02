@@ -3,12 +3,13 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "vite",
-    "test": "vitest run && vitest run --mode dc && vitest run --mode vertigo",
+    "test": "vitest run && vitest run --mode dc && vitest run --mode image && vitest run --mode vertigo",
     "typecheck": "tsc",
-    "build": "tsc && vite build && vite build --mode dc && vite build --mode vertigo",
+    "build": "tsc && vite build && vite build --mode dc && vite build --mode image && vite build --mode vertigo",
     "preview:file": "npm run build && node scripts/inline.mjs",
     "deploy": "bash scripts/deploy.sh",
     "dev:dc": "vite --mode dc",
+    "dev:image": "vite --mode image",
     "dev:vertigo": "vite --mode vertigo"
   },
   "dependencies": {

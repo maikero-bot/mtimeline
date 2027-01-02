@@ -41,6 +41,6 @@ window.comicsFile = async (key) => {
 // Start with the comics, as the events are already on the site.
 if (!location.hash) try { location.replace('#titles') } catch {}
 }</script>'''.replace('LINKS', json.dumps(json.loads(links))).replace('FILES', str(FILES))
-page = Path({'marvel': 'preview/index.html', 'dc': 'preview/dc/index.html'}[company]).read_text()
+page = Path({'marvel': 'preview/index.html', 'dc': 'preview/dc/index.html', 'image': 'preview/image/index.html'}[company]).read_text()
 (out / 'index.html').write_text(page.replace('<div id="root">', loader + '<div id="root">', 1))
 print(len(packs), 'files,', round(sum(p.stat().st_size for p in (out / 'p').iterdir()) / 1e6, 1), 'MB')
