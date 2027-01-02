@@ -46,7 +46,7 @@ export function Home() {
         </div>
       </main>
       <footer>
-        <span>Every Marvel and DC comic, and their events. Unofficial fan project.</span>
+        <span>Every Marvel, DC and Image comic, and Marvel’s and DC’s events. Unofficial fan project.</span>
         <span>Data from the <a href="https://www.comics.org/">Grand Comics Database™</a> and <a href="https://metron.cloud/">Metron</a>, both under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span>
       </footer>
     </div>

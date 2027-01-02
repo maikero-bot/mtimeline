@@ -28,3 +28,7 @@ test('one publisher that does not load leaves the rest', async () => {
   expect(missing).toEqual(['DC'])
   expect(groups[0].rows[0].name).toBe('Civil War')
 })
+test('Image comics are searched too', async () => {
+  given(async (key) => key === 'image/find/spa' ? [['title', '4611', 'Spawn', '1992', 375, 1992, 2026]] : undefined)
+  expect((await search('spawn')).groups.find((g) => g.head === 'Titles')!.rows[0]).toMatchObject({ href: './image/#title-4611', side: expect.stringMatching(/^Image/) })
+})

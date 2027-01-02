@@ -11,17 +11,17 @@ name apart with a word in brackets, and a bare name is the best known one.
 import json, re, sqlite3, sys
 from collections import Counter, defaultdict
 from datetime import date
-from extract import made_up, norm
+from extract import COMPANY, made_up, norm
 
 OWN = 50_000_000  # Added to Metron's ids, far above those of the Grand Comics Database.
 BOOKS = re.compile('paperback|hardcover|omnibus|digital|collection', re.I)
 REPRINT = re.compile(r'facsimile|true believers', re.I)
 FORMAT = {'Single Issue': 'ongoing series', 'Ongoing Series': 'ongoing series', 'Annual': 'ongoing series', 'Limited Series': 'limited series', 'One-Shot': 'one-shot', 'Graphic Novel': 'graphic novel'}
-IMPRINT = {'Vertigo Comics': 'Vertigo', 'DC Black Label': 'Black Label', 'Milestone Media': 'Milestone', 'Ultimate Comics': 'Ultimate'}
+IMPRINT = {'Vertigo Comics': 'Vertigo', 'DC Black Label': 'Black Label', 'Milestone Media': 'Milestone', 'Ultimate Comics': 'Ultimate', 'Top Cow': 'Top Cow', 'Ghost Machine': 'Ghost Machine'}
 PART = {'Writer': ['Writer'], 'Script': ['Writer'], 'Story': ['Writer'], 'Plot': ['Writer'], 'Artist': ['Penciler', 'Inker'], 'Penciller': ['Penciler'], 'Breakdowns': ['Penciler'],
         'Layouts': ['Penciler'], 'Illustrator': ['Penciler', 'Inker'], 'Painter': ['Painter'], 'Inker': ['Inker'], 'Finishes': ['Inker'], 'Embellisher': ['Inker'], 'Colorist': ['Colorist'],
         'Letterer': ['Letterer'], 'Editor': ['Editor'], 'Senior Editor': ['Editor'], 'Cover': ['Cover artist']}
-NO_HINT = {'marvel', 'dc', 'comics', 'earth', 'of', 'the'}
+NO_HINT = {'marvel', 'dc', 'image', 'comics', 'earth', 'of', 'the'}
 
 
 class People:
@@ -97,6 +97,9 @@ def main(path, source, day):
         key = i['company'], i['series']['id']
         if key not in series_of:
             near = [s for s, began in by_name[i['company'], norm(i['series']['name'])] if began and abs(began - i['series']['began']) <= 1]
+            if len(near) > 1:
+                # Savage Dragon had a short series in 1992 and the long one from 1993.
+                near = [s for s, began in by_name[i['company'], norm(i['series']['name'])] if began == i['series']['began']]
             series_of[key] = votes[key].most_common(1)[0][0] if votes[key] else near[0] if len(near) == 1 else None
     same = {}
     for i in issues:
@@ -109,7 +112,7 @@ def main(path, source, day):
     has_cast = {r[0] for r in db.execute('SELECT DISTINCT issue FROM "cast"')}
     has_credit = {r[0] for r in db.execute('SELECT DISTINCT issue FROM credit')}
     cast, makers = {}, People(db.execute('SELECT who, min(name), \'\', count(DISTINCT issue) FROM credit GROUP BY who').fetchall())
-    for company in ('marvel', 'dc'):
+    for company in COMPANY.values():
         cast[company] = People(db.execute('''SELECT c.who, c.name, c.note, sum(c.shown AND NOT c.again) FROM "cast" c JOIN issue i ON i.id = c.issue
             WHERE i.company = ? GROUP BY c.who''', [company]).fetchall())
     there, made = defaultdict(set), defaultdict(set)

@@ -13,7 +13,9 @@ import type { Tier } from './types'
 const TIER_IDS = Object.keys(TIERS) as Tier[]
 /** The Vertigo page is part of DC, whose page has every comic. */
 const EVERY = !site.titles
-const here = () => (EVERY ? routeOf(location.hash) : null)
+/** A page without events, such as Image's, opens on the titles. */
+const here = () => (EVERY ? routeOf(location.hash) ?? (all.length ? null : { view: 'titles' as const }) : null)
+const FINDS = all.length ? 'Character, author, title or event' : 'Character, author or title'
 const fromHash = () => {
   const id = location.hash.slice(1)
   return byId.has(id) ? id : null
@@ -109,8 +111,8 @@ export function App() {
 
   const search = (
     <form ref={box} className="search" role="search" onSubmit={(ev) => { ev.preventDefault(); if (route) box.current?.querySelector<HTMLElement>('.found a')?.click(); else if (first) { select(first.id); setFinding(false) } }}>
-      <label htmlFor="q" className="sr-only">Search: {EVERY ? 'character, author, title or event' : WORDS.search}</label>
-      <input id="q" type="search" placeholder={EVERY ? 'Character, author, title or event' : WORDS.search} autoComplete="off" value={query} onFocus={() => setFinding(true)} onChange={(ev) => { setQuery(ev.target.value); setFinding(true) }} />
+      <label htmlFor="q" className="sr-only">Search: {EVERY ? FINDS.toLowerCase() : WORDS.search}</label>
+      <input id="q" type="search" placeholder={EVERY ? FINDS : WORDS.search} autoComplete="off" value={query} onFocus={() => setFinding(true)} onChange={(ev) => { setQuery(ev.target.value); setFinding(true) }} />
       {EVERY && finding && query.trim() && (
         <div className="found">
           {found.length > 0 && found.length < all.length && (

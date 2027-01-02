@@ -5,8 +5,8 @@ import type { Cover } from '../types'
 export type Book = [id: number, series: number, number: string, year: number, month: number, parts?: string]
 /** Added to a part that someone only has in a comic because it reprints their work. Keep in step with scripts/comics/pack.py. */
 const REPRINT = ' (reprint)'
-/** Someone who wrote comics. `filed` is the name as in a card index, `years` how many comics a year, and `also` is 1 if the other publisher has some too. Reprints don't count. */
-export type Writer = [id: string, name: string, filed: string, count: number, titles: number, years: [year: number, count: number][], also: 0 | 1]
+/** Someone who wrote comics. `filed` is the name as in a card index, `years` how many comics a year, and `also` names the other publishers that have some too. Reprints don't count. */
+export type Writer = [id: string, name: string, filed: string, count: number, titles: number, years: [year: number, count: number][], also: string[]]
 /** Name, year of the first issue, and the imprint if it isn't the main company. */
 export type Series = [name: string, began: number, imprint?: string]
 export type Kind = 'character' | 'creator' | 'title'
@@ -18,6 +18,8 @@ export type Sort = 'ongoing' | 'limited' | 'one'
 /** One series: id, name, year and month of its first and last comic, how many there are, kind and imprint. */
 export type Title = [id: number, name: string, y1: number, m1: number, y2: number, m2: number, count: number, sort: Sort, imprint: string]
 export interface Index {
+  /** How many comics have no date in the source and sit in the year of those around them in their series. */
+  placed?: string
   /** The day the source's copy was made. */
   asOf: string
   /** The day the newer comics were last read from Metron. */
