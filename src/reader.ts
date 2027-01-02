@@ -1,4 +1,5 @@
 import { site } from 'site'
+import { coreRuns, issuesOf } from './issues'
 import type { Theme } from './themes'
 import type { ComicEvent } from './types'
 
@@ -29,6 +30,11 @@ export function wanted(e: ComicEvent, from?: { series: string; issue?: string; y
   // On a page of titles, a name is always a series and never an event.
   if (!from && site.titles) from = { series: e.core[0]?.replace(/ #.*$/, '') ?? e.name }
   if (from && site.titles) from = { ...from, year: e.began ?? Number(e.start.slice(0, 4)) }
+  // Most events are a story and not a series of that name, so an event means its first main issue.
+  if (!from) {
+    const first = [...issuesOf(e).runs.filter((r) => r.role === 'core'), ...coreRuns(e)].find((r) => r.numbers.length)
+    if (first) from = { ...first, issue: first.numbers[0] }
+  }
   const eventStart = Number(e.start.slice(0, 4))
   const eventEnd = Number(e.end.slice(0, 4))
   return {
