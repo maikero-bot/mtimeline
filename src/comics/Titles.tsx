@@ -5,7 +5,7 @@ import { Flow, Years, type FlowHandle } from './Flow'
 import { openComic } from './reading'
 
 const SORTS: Record<Sort, string> = { ongoing: 'Ongoing series', limited: 'Limited series', one: 'One-shots' }
-const ROW = 24
+const ROW = 28
 
 const open = (t: Title) => {
   openComic([t[1], t[2]])
@@ -75,7 +75,7 @@ export function Bars({ ref, list, groups, range, until = range[1], onOpen }: { r
       const end = (monthAt(t[4], t[5]) + 1 / 12 - first) * year
       let row = free.findIndex((f) => f <= x)
       if (row < 0) row = free.length
-      free[row] = Math.max(end, x + 26 + t[1].length * 7.6) + 14
+      free[row] = Math.max(end, x + 20 + t[1].length * 7.8) + 6
       return { t, x, end, row, until: free[row] }
     })
     return { placed, rows: free.length }
@@ -109,8 +109,8 @@ export function Bars({ ref, list, groups, range, until = range[1], onOpen }: { r
             {Array.from({ length: last - first }, (_, i) => first + i).filter((y) => y % step === 0).map((y) => <span key={y} style={{ left: (y - first) * year }}>{y}</span>)}
           </div>
           {seen.map(({ t, x, end, row }) => (
-            <button type="button" key={`${t[0]} ${x}`} className="title-bar" style={{ left: x, top: 46 + row * ROW }} onClick={() => onOpen(t)} title={`${t[1]}, ${t[2] === t[4] ? t[2] : `${t[2]} to ${t[4]}`}, ${plural(t[6])}${t[8] && `, ${t[8]}`}`}>
-              <i style={{ width: Math.max(3, end - x) }} /><b /><span>{t[1]}</span>
+            <button type="button" key={`${t[0]} ${x}`} className={`title-bar ${t[7]}`} style={{ left: x, top: 46 + row * ROW, minWidth: end - x }} onClick={() => onOpen(t)} title={`${t[1]}, ${t[2] === t[4] ? t[2] : `${t[2]} to ${t[4]}`}, ${plural(t[6])}${t[8] && `, ${t[8]}`}`}>
+              <i style={{ width: Math.max(3, end - x) }} /><span>{t[1]}</span>
             </button>
           ))}
         </div>
