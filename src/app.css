@@ -424,3 +424,14 @@ footer [role='status'] { font-weight: 600; }
   .tight .jump .pages { overflow-x: auto; scrollbar-width: none; }
   .tight .jump .pages a { flex: none; }
 }
+
+/* The first issue's cover, beside a title's comics. On a phone it is small, next to the name. */
+.first-cover { flex: none; width: 300px; margin: 0; padding: 24px; overflow-y: auto; border: solid var(--ink); border-width: 2px 0 0 2px; }
+.first-cover img { display: block; width: 100%; border: 1px solid var(--ink); }
+.first-cover figcaption { margin-top: 10px; font-size: 14px; }
+@media (max-width: 760px) {
+  .about:has(.first-cover) { display: block; }
+  .first-cover { float: right; width: 92px; margin-left: 12px; padding: 0; border: 0; }
+  .first-cover figcaption { margin-top: 4px; line-height: 1.25; }
+  .first-cover figcaption span { display: none; }
+}
