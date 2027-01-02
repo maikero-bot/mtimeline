@@ -153,13 +153,13 @@ const second = new Map()
 const firstsThere = metron ? read(metron) : []
 for (const m of Array.isArray(firstsThere) ? firstsThere : Object.values(firstsThere).find(Array.isArray)) {
   if (!m.image) continue
-  const k = `${m.company} ${tight(m.series)}`
-  second.set(k, [...(second.get(k) ?? []), m])
+  for (const k of [`${m.company} ${tight(m.series)}`, `${m.company} ~${loose(m.series)}`]) second.set(k, [...(second.get(k) ?? []), m])
 }
 /** Metron's first issue of a title. Its list has collected editions too, so the month has to be close. */
 function fromMetron(publisher, t) {
   const far = (m) => (t.month ? Math.abs(months(m.cover) - t.year * 12 - t.month) : Math.abs(Number(m.cover.slice(0, 4)) - t.year) * 12)
-  const m = (second.get(`${publisher} ${tight(t.name)}`) ?? []).filter((m) => Math.abs(m.began - t.year) <= 1 && far(m) <= 3).sort((a, b) => far(a) - far(b))[0]
+  const same = second.get(`${publisher} ${tight(t.name)}`) ?? (loose(t.name) ? second.get(`${publisher} ~${loose(t.name)}`) : undefined) ?? []
+  const m = same.filter((m) => Math.abs(m.began - t.year) <= 1 && far(m) <= 3).sort((a, b) => far(a) - far(b))[0]
   return m && { issue: `${t.name} #${m.number}`, image: m.image, page: 'https://metron.cloud/' }
 }
 
