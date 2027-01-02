@@ -48,10 +48,10 @@ The DC page isn't part of the automatic monthly update. When the owner asks for 
 
 ## Every comic: weekly
 
-New Marvel and DC comics come from [Metron](https://metron.cloud) every week, and go live by themselves. The owner agreed to that on January 1, 2027. Metron's data is under CC BY-SA 4.0. Its cover images aren't.
+New Marvel, DC and Image comics come from [Metron](https://metron.cloud) every week, and go live by themselves. The owner agreed to that on January 1, 2027. Metron's data is under CC BY-SA 4.0. Its cover images aren't.
 
 1. Get `metron-issues.json`. A weekly workflow outside this repository makes it, because the Metron key is kept there. Check that its `updated` day is this week.
-2. Start from the output of `extract.py` for the newest copy of the Grand Comics Database. Use a fresh copy each time, as `metron.py` changes the file.
+2. Start from the output of `extract.py` for the newest copy of the Grand Comics Database, which holds Marvel, DC and Image. The owner's project keeps it as `all-comics/comics-with-image-2026-04-15.sqlite.gz`. Use a fresh copy each time, as `metron.py` changes the file.
 3. Run `python3 scripts/comics/metron.py comics.sqlite metron-issues.json`. Look at what it prints:
    - **names alone** should have at least ten right for each wrong.
    - **new comics** should be higher than last week's by roughly 20 to 40.

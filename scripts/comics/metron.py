@@ -17,7 +17,7 @@ OWN = 50_000_000  # Added to Metron's ids, far above those of the Grand Comics D
 BOOKS = re.compile('paperback|hardcover|omnibus|digital|collection', re.I)
 REPRINT = re.compile(r'facsimile|true believers', re.I)
 FORMAT = {'Single Issue': 'ongoing series', 'Ongoing Series': 'ongoing series', 'Annual': 'ongoing series', 'Limited Series': 'limited series', 'One-Shot': 'one-shot', 'Graphic Novel': 'graphic novel'}
-IMPRINT = {'Vertigo Comics': 'Vertigo', 'DC Black Label': 'Black Label', 'Milestone Media': 'Milestone', 'Ultimate Comics': 'Ultimate'}
+IMPRINT = {'Vertigo Comics': 'Vertigo', 'DC Black Label': 'Black Label', 'Milestone Media': 'Milestone', 'Ultimate Comics': 'Ultimate', 'Top Cow': 'Top Cow', 'Ghost Machine': 'Ghost Machine'}
 PART = {'Writer': ['Writer'], 'Script': ['Writer'], 'Story': ['Writer'], 'Plot': ['Writer'], 'Artist': ['Penciler', 'Inker'], 'Penciller': ['Penciler'], 'Breakdowns': ['Penciler'],
         'Layouts': ['Penciler'], 'Illustrator': ['Penciler', 'Inker'], 'Painter': ['Painter'], 'Inker': ['Inker'], 'Finishes': ['Inker'], 'Embellisher': ['Inker'], 'Colorist': ['Colorist'],
         'Letterer': ['Letterer'], 'Editor': ['Editor'], 'Senior Editor': ['Editor'], 'Cover': ['Cover artist']}
@@ -97,6 +97,9 @@ def main(path, source, day):
         key = i['company'], i['series']['id']
         if key not in series_of:
             near = [s for s, began in by_name[i['company'], norm(i['series']['name'])] if began and abs(began - i['series']['began']) <= 1]
+            if len(near) > 1:
+                # Savage Dragon had a short series in 1992 and the long one from 1993.
+                near = [s for s, began in by_name[i['company'], norm(i['series']['name'])] if began == i['series']['began']]
             series_of[key] = votes[key].most_common(1)[0][0] if votes[key] else near[0] if len(near) == 1 else None
     same = {}
     for i in issues:
