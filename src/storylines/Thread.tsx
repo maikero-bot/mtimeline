@@ -66,13 +66,16 @@ export function Thread({ story: s, selected, onOpen }: { story: Story; selected?
   // Months that are close together would print over each other.
   let free = 0
   const months = dates.filter((d) => { if (d.x < free && !d.year) return false; free = d.x + 34; return true })
+  // Years next to each other, where cover dates step back a month, have room for two digits only.
+  const turns = months.filter((d) => d.year)
+  const yearOf = (d: (typeof dates)[number]) => turns.some((o) => o !== d && Math.abs(o.x - d.x) < 46) ? `’${String(d.year).slice(2)}` : d.year
   return (
     <div className="thread" ref={box} tabIndex={0} role="region" aria-label="Issues in reading order">
       <div style={{ position: 'relative', width: SIDE + width, height }}>
         <div className="thread-head" style={{ height: HEAD }}>
           <div className="corner" style={{ width: SIDE }} />
           {parts.map((p, i) => <b key={i} style={{ left: SIDE + p.x, width: p.w }} title={p.name}><span style={{ left: SIDE + 8 }}>{p.name || `Part ${i + 1}`}</span></b>)}
-          {months.map((d) => <span key={d.x} className="date" style={{ left: SIDE + d.x }}>{d.year && <strong>{d.year}</strong>}<small>{d.month}</small></span>)}
+          {months.map((d) => <span key={d.x} className="date" style={{ left: SIDE + d.x }}>{d.year && <strong>{yearOf(d)}</strong>}<small>{d.month}</small></span>)}
         </div>
         {lanes.map((id, i) => (
           <div key={id} className="thread-lane" style={{ top: HEAD + i * LANE, height: LANE }}>
