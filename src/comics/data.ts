@@ -47,8 +47,8 @@ const get = (url: string, how?: RequestInit) => fetch(url, how).then((r) => {
 })
 
 /** One packed file, or undefined when there is none under that name. */
-export function load<T>(key: string): Promise<T | undefined> {
-  const path = `${company}/${key}`
+export function load<T>(key: string, of = company): Promise<T | undefined> {
+  const path = `${of}/${key}`
   let wait = kept.get(path)
   if (!wait) {
     wait = window.comicsFile
@@ -56,7 +56,7 @@ export function load<T>(key: string): Promise<T | undefined> {
       : key === 'index'
         ? get(`/data/${path}.json`, { cache: 'no-cache' })
         // Files are kept for a day, under an address that changes with every update.
-        : load<Index>('index').then((i) => get(`/data/${path}.json?v=${i?.made ?? ''}`))
+        : load<Index>('index', of).then((i) => get(`/data/${path}.json?v=${i?.made ?? ''}`))
     // A failed request may work the next time.
     wait.catch(() => kept.delete(path))
     kept.set(path, wait)
@@ -71,11 +71,11 @@ const SHARD = 3
 export const shardOf = (word: string) => [...word].slice(0, SHARD).join('')
 
 /** Names where every word that was typed starts a word of the name, most comics first. */
-export async function find(query: string): Promise<Hit[]> {
+export async function find(query: string, of?: string): Promise<Hit[]> {
   const asked = words(query)
   const longest = [...asked].sort((a, b) => b.length - a.length)[0]
   if (!longest) return []
-  const list = (await load<Hit[]>(`find/${shardOf(longest)}`)) ?? []
+  const list = (await load<Hit[]>(`find/${shardOf(longest)}`, of)) ?? []
   return rank(list, asked)
 }
 export function rank(list: Hit[], asked: string[]): Hit[] {

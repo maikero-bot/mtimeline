@@ -7,7 +7,7 @@ import { eventWords } from '../words'
 export const site: Site = {
   publisher: 'Marvel',
   words: eventWords('Marvel'),
-  at: '',
+  at: 'marvel/',
   universes: {
     main: 'Main Marvel universe',
     ultimate: 'Ultimate (2000 to 2015)',
