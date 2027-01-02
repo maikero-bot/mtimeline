@@ -54,7 +54,7 @@ export function Overview({ narrow }: { narrow: boolean }) {
       <section>
         <div className="lines-head">
           <h2>Acclaimed runs</h2>
-          <p>{STORIES.length} of the best, all from <a href={POLL.url}>{POLL.name}</a>.</p>
+          <p>{STORIES.length} of the best, {STORIES.filter((s) => s.rank).length} of them from <a href={POLL.url}>{POLL.name}</a>.</p>
         </div>
         {!narrow && <div className="line-scale" aria-hidden="true"><div className="track">{years.map((y) => <span key={y} style={{ left: `${((y - from) / (to - from)) * 100}%` }}>{y}</span>)}</div></div>}
         {rows(STORIES)}

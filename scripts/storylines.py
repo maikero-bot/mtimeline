@@ -59,6 +59,6 @@ for story in json.loads((here / 'storylines.json').read_text())['stories']:
             series.setdefault(b[1], list(db.execute('SELECT company, name, began FROM series WHERE id = ?', [b[1]]).fetchone()))
     ids = [b[0] for p in parts for b in p['books']]
     assert len(ids) == len(set(ids)), f"{story['id']} has an issue twice"
-    result.append({**{k: story[k] for k in ('id', 'name', 'by', 'summary', 'rank')}, 'series': series, 'parts': parts})
+    result.append({**{k: story[k] for k in ('id', 'name', 'by', 'summary', 'rank') if k in story}, 'series': series, 'parts': parts})
     print(story['id'], len(ids), 'issues,', len(series), 'series')
 out.write_text('[\n' + ',\n'.join(json.dumps(s, ensure_ascii=False, separators=(',', ':')) for s in result) + '\n]\n')

@@ -11,13 +11,12 @@ const none: Story = { id: 'my-1', name: 'Mine', by: '', summary: '', series: {},
 const two = add(add(none, 7, ['marvel', 'Nova', 2007], [book(1, 7, '1', 2007, 6), book(2, 7, '2', 2007, 7), book(3, 7, '3 (40)', 2007, 9)]), 8, ['dc', '52', 2006], [book(4, 8, '9', 2007, 7)])
 
 test('the built-in storylines are whole', () => {
-  expect(STORIES).toHaveLength(12)
   for (const s of STORIES) {
     expect({ ...clean(s), rank: s.rank }, s.id).toEqual(s)
     expect(routeOf(`#${s.id}`)).toEqual({ view: 'story', id: s.id, list: false })
     expect(s.parts.every((p) => p.name && p.books.length)).toBe(true)
   }
-  expect(Object.keys(COVERS).every((id) => STORIES.some((s) => s.id === id))).toBe(true)
+  expect(Object.keys(COVERS).sort()).toEqual(STORIES.map((s) => s.id).sort())
 })
 test('every series keeps its own order, apart from a few numbered 0', () => {
   for (const s of STORIES) for (const series of Object.keys(s.series)) {
