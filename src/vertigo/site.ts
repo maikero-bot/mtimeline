@@ -1,4 +1,5 @@
 import type { ComicEvent, Site } from '../types'
+import covers from './covers.json'
 import titles from './titles.json'
 
 /** Every title published under the Vertigo imprint, as a break-out from the DC page. */
@@ -74,5 +75,5 @@ export const site: Site = {
   footnote: 'Collected editions and reissues are left out. Unofficial fan project.',
   events: titles as ComicEvent[],
   issues: {},
-  covers: {},
+  covers,
 }

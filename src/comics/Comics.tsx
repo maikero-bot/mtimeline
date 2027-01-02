@@ -7,6 +7,7 @@ import { Dates } from './Dates'
 import { Flow, type FlowHandle } from './Flow'
 import { openComic } from './reading'
 import { hasReader } from '../reader'
+import { TitleCover } from './TitleCover'
 import { Titles } from './Titles'
 
 /** Every title, every comic by month, or only those of one character, creator or title. */
@@ -87,6 +88,7 @@ export function Comics({ route, narrow, search }: { route: Route; narrow: boolea
     <>
       <div className={`comics ${narrow && (route.view === 'az' || route.view === 'date' || route.view === 'authors') ? 'tight' : ''}`}>
         <div className="about">
+          {narrow && route.view === 'title' && <TitleCover key={route.id} id={route.id} />}
           <h2>{one ? route.view === 'title' && hasReader() ? <button type="button" className="open" onClick={() => openComic([one.name, Object.values(one.series)[0][1]])}>{one.name}</button> : one.name : `All ${site.publisher} comics`}</h2>
           <p>
             {author
@@ -123,6 +125,7 @@ export function Comics({ route, narrow, search }: { route: Route; narrow: boolea
           {one || narrow ? 'Placed' : 'US editions, without collected editions and variant covers. Placed'} by cover date. Data from the <a href="https://www.comics.org/">Grand Comics Database™</a> as of {day(index.asOf)}{index.metron && <> and, for newer comics, from <a href="https://metron.cloud/">Metron</a> as of {day(index.metron)}</>}, {index.metron && 'both '}under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.{all && !narrow && index.placed && ` ${Number(index.placed).toLocaleString('en-US')} comics have no date there, and sit in the year of the issues around them.`}
         </p>
       </div>
+      {!open && !narrow && route.view === 'title' && <TitleCover key={route.id} id={route.id} />}
       {open && <BookPanel key={open[0]} book={open} series={seriesOf(open)} onClose={() => setOpen(undefined)} />}
     </>
   )

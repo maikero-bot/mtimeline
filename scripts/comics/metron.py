@@ -64,7 +64,8 @@ class People:
         if len(pool) == 1:
             return pool[0]
         total = sum(self.uses[w] for w in pool)
-        who = max(pool, key=self.uses.__getitem__, default=None)
+        # The id settles a tie, so that every run gives the same answer.
+        who = max(pool, key=lambda w: (self.uses[w], w), default=None)
         return who if total and 2 * self.uses[who] >= total else None
 
 
