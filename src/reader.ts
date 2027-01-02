@@ -1,4 +1,5 @@
 import { site } from 'site'
+import type { Theme } from './themes'
 import type { ComicEvent } from './types'
 
 /** What a comic reader app that shows this page inside it can be asked to open. */
@@ -17,7 +18,7 @@ export interface Wanted {
 
 declare global {
   interface Window {
-    comicReader?: { version: number; open(wanted: Wanted): unknown }
+    comicReader?: { version: number; open(wanted: Wanted): unknown; getTheme?(): Theme | null; onThemeChange?(changed: (theme: Theme | null) => void): unknown }
   }
 }
 
