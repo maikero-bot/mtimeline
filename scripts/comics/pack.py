@@ -12,6 +12,7 @@ Every file is fetched whole, so each holds one thing a reader can ask for:
     marvel/find/spi         names with a word that starts with "spi"
     marvel/character/12     lists for 64 neighbouring ids, or 1 where a long list has its own file
     marvel/character/one-9  that file
+    marvel/cover/12         first covers for 64 neighbouring series, from covers/marvel.json next to this script
     marvel/issue/12         credits and characters for 64 neighbouring comics
 
 src/comics/data.ts reads them. Keep the two in step.
@@ -118,6 +119,14 @@ def pack(db, company, write):
         ([sid, name, e['books'][0][3], e['books'][0][4], e['books'][-1][3], e['books'][-1][4], len(e['books']), kind_of(form, len(e['books'])), imprint or '']
          for sid, name, form, imprint in db.execute('SELECT id, name, format, imprint FROM series WHERE company = ?', [company])
          for e in [people['title'][str(sid)]]), key=lambda t: (t[2], t[3], t[1])))
+
+    found = Path(__file__).parent / 'covers' / f'{company}.json'
+    covers = defaultdict(dict)
+    for sid, cover in (json.loads(found.read_text()) if found.exists() else {}).items():
+        if sid in people['title']:
+            covers[group(sid)][sid] = cover
+    for g, cs in covers.items():
+        write(f'{company}/cover/{g}', cs)
 
     years = defaultdict(lambda: {'months': [0] * 13, 'cast': 0})
     shelf = defaultdict(lambda: {'series': {}, 'books': []})
