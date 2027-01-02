@@ -165,8 +165,10 @@ function fromMetron(publisher, t) {
 
 const missing = []
 for (const [name, s] of Object.entries(SETS)) {
+  const path = join(root, s.out)
+  const before = read(path, {})
   const out = {}
-  const n = { 'no volume': 0, 'not asked yet': 0, 'no image': 0, 'wrong date': 0, 'from events': 0, 'from Metron': 0 }
+  const n = { 'no volume': 0, 'not asked yet': 0, 'no image': 0, 'wrong date': 0, 'from events': 0, 'from Metron': 0, kept: 0 }
   /** A cover from Comic Vine, or why there is none. */
   const look = (t) => {
     if (!t.volume) return 'no volume'
@@ -179,6 +181,8 @@ for (const [name, s] of Object.entries(SETS)) {
     return { issue: i.number ? `${t.name} #${i.number}` : t.name, image: i.image, page: i.page }
   }
   for (const t of s.titles) {
+    // A cover that is already out stays. To replace a wrong one, delete its line first.
+    if (before[t.id]) { out[t.id] = before[t.id]; n.kept++; continue }
     const found = look(t)
     if (typeof found === 'object') { out[t.id] = found; continue }
     const other = Number(t.from) > 1 ? undefined : fromMetron(s.publisher, t)
@@ -186,7 +190,6 @@ for (const [name, s] of Object.entries(SETS)) {
     n[found]++
     missing.push([name, t.id, t.name, t.year, t.could.length, found])
   }
-  const path = join(root, s.out)
   mkdirSync(join(path, '..'), { recursive: true })
   writeFileSync(path, `{\n${Object.entries(out).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`)
   console.log(`${name}: ${Object.keys(out).length} of ${s.titles.length} covers.`, n)
