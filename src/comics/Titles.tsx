@@ -6,6 +6,7 @@ import { openComic } from './reading'
 
 const SORTS: Record<Sort, string> = { ongoing: 'Ongoing series', limited: 'Limited series', one: 'One-shots' }
 const ROW = 28
+const HEAD = 40
 
 const open = (t: Title) => {
   openComic([t[1], t[2]])
@@ -54,32 +55,43 @@ export function Titles({ az, narrow, range }: { az: boolean; narrow: boolean; ra
       {!list.length ? <p className="empty">No titles match. Try another kind, imprint or name.</p>
         : az ? <Alphabet list={list} narrow={narrow} range={range} onOpen={open} key={`${sort} ${imprint} ${text}`} />
         : narrow ? <Flow ref={flow} groups={groups} seriesOf={(b) => { const t = byId.get(b[1]); return t && [t[1], t[2]] }} narrow label="Titles by the year they began" onYears={none} onOpen={(b) => open(byId.get(b[0])!)} range={range} />
-          : <Bars ref={flow} onOpen={open} list={list} groups={groups} range={range} key={`${sort} ${imprint} ${text}`} />}
+          : <Bars ref={flow} onOpen={open} sections={[{ list }]} groups={groups} range={range} key={`${sort} ${imprint} ${text}`} />}
     </>
   )
 }
 const none = () => {}
 
 /** Titles side by side in time. `until` is the last year to leave room for, if that isn't the end of the range. */
-export function Bars({ ref, list, groups, range, until = range[1], onOpen }: { ref?: Ref<FlowHandle>; list: Title[]; groups: Group[]; range: [number, number]; until?: number; onOpen(t: Title): void }) {
+export function Bars({ ref, sections, groups, range, until = range[1], onOpen }: { ref?: Ref<FlowHandle>; /** One below the other, on the same years. A name gives a section a heading that folds it. */ sections: { name?: string; note?: string; list: Title[] }[]; groups: Group[]; range: [number, number]; until?: number; onOpen(t: Title): void }) {
   const box = useRef<HTMLDivElement>(null)
   const [view, setView] = useState({ x: 0, y: 0, w: 0, h: 0 })
   const [year, setYear] = useState(110)
   const first = groups[0].year
   const last = until + 1
-  const { placed, rows } = useMemo(() => {
+  const [shut, setShut] = useState<string[]>([])
+  const { placed, parts, height } = useMemo(() => {
+    let height = 46
+    const parts: { name?: string; note?: string; top: number; height: number }[] = []
+    const placed = sections.flatMap(({ name, note, list }) => {
+    const top = height
+    if (name) height += HEAD
+    const from = height
     // Each title goes in the first row where its line and its name are free.
     const free: number[] = []
-    const placed = list.map((t) => {
+    const out = name && shut.includes(name) ? [] : list.map((t) => {
       const x = (monthAt(t[2], t[3]) - first) * year
       const end = (monthAt(t[4], t[5]) + 1 / 12 - first) * year
       let row = free.findIndex((f) => f <= x)
       if (row < 0) row = free.length
       free[row] = Math.max(end, x + 20 + t[1].length * 7.8) + 6
-      return { t, x, end, row, until: free[row] }
+      return { t, x, end, top: from + row * ROW, until: free[row] }
     })
-    return { placed, rows: free.length }
-  }, [list, year, first])
+    height += free.length * ROW + (name ? 10 : 0)
+    parts.push({ name, note, top, height: height - top })
+    return out
+    })
+    return { placed, parts, height }
+  }, [sections, shut, year, first])
 
   useLayoutEffect(() => {
     const el = box.current!
@@ -97,19 +109,22 @@ export function Bars({ ref, list, groups, range, until = range[1], onOpen }: { r
   const go = (y: number) => box.current!.scrollTo({ left: (y - first) * year })
   useImperativeHandle(ref, () => ({ go }))
 
-  const top = Math.floor(view.y / ROW) - 4
-  const bottom = (view.y + view.h) / ROW + 4
-  const seen = placed.filter((p) => p.row >= top && p.row <= bottom && p.until > view.x - 200 && p.x < view.x + view.w + 200)
+  const seen = placed.filter((p) => p.top > view.y - 100 && p.top < view.y + view.h + 100 && p.until > view.x - 200 && p.x < view.x + view.w + 200)
   const step = year < 50 ? 5 : 1
   return (
     <div className="flow">
       <div ref={box} className="shelf bars" tabIndex={0} role="region" aria-label="Titles by date">
-        <div style={{ position: 'relative', width: (last - first) * year + 260, height: rows * ROW + 60 }}>
+        <div style={{ position: 'relative', width: (last - first) * year + 260, height: height + 14 }}>
           <div className="axis" style={{ height: 38 }}>
             {Array.from({ length: last - first }, (_, i) => first + i).filter((y) => y % step === 0).map((y) => <span key={y} style={{ left: (y - first) * year }}>{y}</span>)}
           </div>
-          {seen.map(({ t, x, end, row }) => (
-            <button type="button" key={`${t[0]} ${x}`} className={`title-bar ${t[7]}`} style={{ left: x, top: 46 + row * ROW, minWidth: end - x }} onClick={() => onOpen(t)} title={`${t[1]}, ${t[2] === t[4] ? t[2] : `${t[2]} to ${t[4]}`}, ${plural(t[6])}${t[8] && `, ${t[8]}`}`}>
+          {parts.map(({ name, note, top, height }) => name && (
+            <section key={name} className="part" style={{ top, height }} aria-label={name}>
+              <h2><button type="button" aria-expanded={!shut.includes(name)} onClick={() => setShut((now) => (now.includes(name) ? now.filter((n) => n !== name) : [...now, name]))}>{name} <small>{note}</small></button></h2>
+            </section>
+          ))}
+          {seen.map(({ t, x, end, top }) => (
+            <button type="button" key={`${t[0]} ${x}`} className={`title-bar ${t[7]}`} style={{ left: x, top, minWidth: end - x }} onClick={() => onOpen(t)} title={`${t[1]}, ${t[2] === t[4] ? t[2] : `${t[2]} to ${t[4]}`}, ${plural(t[6])}${t[8] && `, ${t[8]}`}`}>
               <i style={{ width: Math.max(3, end - x) }} /><span>{t[1]}</span>
             </button>
           ))}

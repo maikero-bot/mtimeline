@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { site } from 'site'
 import { Comics } from './comics/Comics'
-import { routeOf } from './comics/data'
+import { routeOf, type ComicsRoute } from './comics/data'
 import { Find } from './comics/Find'
 import { Across, type TimelineHandle } from './Across'
 import { Detail } from './Detail'
@@ -15,7 +15,13 @@ const TIER_IDS = Object.keys(TIERS) as Tier[]
 /** The Vertigo page is part of DC, whose page has every comic. */
 const EVERY = !site.titles
 /** A page without events, such as Image's, opens on the titles. */
-const here = () => (EVERY ? routeOf(location.hash) ?? (all.length ? null : { view: 'titles' as const }) : null)
+const here = (): ComicsRoute | null => {
+  const route = EVERY ? routeOf(location.hash) ?? (all.length ? null : { view: 'titles' as const }) : null
+  if (route?.view !== 'authors' && route?.view !== 'author') return route
+  // Authors were on each publisher's page before. Links to them from then still work.
+  location.replace(`../authors/${route.view === 'author' ? location.hash : ''}`)
+  return { view: 'titles' }
+}
 const FINDS = all.length ? 'Character, author, title or event' : 'Character, author or title'
 const fromHash = () => {
   const id = location.hash.slice(1)

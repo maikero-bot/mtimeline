@@ -11,6 +11,8 @@ interface Props {
   ref: Ref<FlowHandle>
   groups: Group[]
   seriesOf(b: Book): Series | undefined
+  /** What stands at the end of a line, such as the publisher. */
+  tagOf?(b: Book): string
   narrow: boolean
   label: string
   selected?: number
@@ -24,7 +26,7 @@ interface Props {
  * Comics in the order they came out. On a computer each month takes as many columns as it needs and time runs
  * sideways, on a phone it runs down. Only what is on screen is drawn: there can be seventy thousand of them.
  */
-export function Flow({ ref, groups, seriesOf, narrow, label, selected, onYears, onOpen, range }: Props) {
+export function Flow({ ref, groups, seriesOf, tagOf, narrow, label, selected, onYears, onOpen, range }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const [view, setView] = useState({ at: 0, w: 0, h: 0 })
   const rows = Math.max(4, Math.floor((view.h - HEAD - 24) / ROW))
@@ -113,7 +115,7 @@ export function Flow({ ref, groups, seriesOf, narrow, label, selected, onYears, 
                         <li key={b[0]}>
                           <button type="button" aria-pressed={selected === b[0]} onClick={() => onOpen(b)} title={`${s?.[0]} ${b[2]}`}>
                             {g.month === undefined && g.books!.some((x) => x[4]) && <i>{b[4] ? MONTHS[b[4] - 1].slice(0, 3) : ''}</i>}
-                            <span>{s?.[0]}</span><b>{b[2]}</b>
+                            <span>{s?.[0]}</span><b>{b[2]}</b>{tagOf && <em>{tagOf(b)}</em>}
                           </button>
                         </li>
                       )

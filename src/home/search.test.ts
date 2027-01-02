@@ -16,10 +16,10 @@ test('events of both publishers and Vertigo titles are found, by name first', as
   expect(sandman[0].head).toBe('On the Vertigo timeline')
   expect(sandman[0].rows[0].name).toBe('The Sandman')
 })
-test('comics come from every publisher, most first, and an exact name leads', async () => {
+test('comics come from every publisher, a person once for all, and an exact name leads', async () => {
   given(async (key) => shard[key])
   const people = (await search('wolfman')).groups.find((g) => g.head === 'Authors and artists')!
-  expect(people.rows.map((r) => r.href)).toEqual(['./dc/#creator-7', './marvel/#creator-7'])
+  expect(people.rows.map((r) => r.href)).toEqual(['./authors/#author-7'])
   expect((await search('wolverine')).groups[0].head).toBe('Characters')
 })
 test('one publisher that does not load leaves the rest', async () => {
