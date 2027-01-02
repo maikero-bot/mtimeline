@@ -46,9 +46,19 @@ The DC page isn't part of the automatic monthly update. When the owner asks for 
 - `scripts/issues.mjs` only knows the Marvel wiki, so fill in DC issues by hand from the event's wiki page.
 - Fetch covers with `node scripts/covers.mjs --dc`. It shares the hourly limit with Marvel's covers.
 
-## Every comic
+## Every comic: weekly
 
-Not part of the automatic monthly update. A new dump of the Grand Comics Database comes out every two weeks at <https://www.comics.org/download/>, and needs a free account. The owner downloads it. Then run the three scripts under "Every comic" in the [README](README.md). The upload goes live at once, without a deploy. Look at the counts that `extract.py` prints, and stop if they went down.
+New Marvel and DC comics come from [Metron](https://metron.cloud) every week, and go live by themselves. The owner agreed to that on January 1, 2027. Metron's data is under CC BY-SA 4.0. Its cover images aren't.
+
+1. Get `metron-issues.json`. A weekly workflow outside this repository makes it, because the Metron key is kept there. Check that its `updated` day is this week.
+2. Start from the output of `extract.py` for the newest copy of the Grand Comics Database. Use a fresh copy each time, as `metron.py` changes the file.
+3. Run `python3 scripts/comics/metron.py comics.sqlite metron-issues.json`. Look at what it prints:
+   - **names alone** should have at least ten right for each wrong.
+   - **new comics** should be higher than last week's by roughly 20 to 40.
+4. `python3 scripts/comics/pack.py comics.sqlite data/out`, then `python3 scripts/comics/upload.py data/out`. The upload is live at once, without a deploy.
+5. If a count fell or looks wrong, don't upload. Say so in the report.
+
+A newer copy of the Grand Comics Database replaces Metron for the months it covers. It comes from <https://www.comics.org/download/> with a free account, or from the Library of Congress without one, though later. Run `extract.py` on it, then the steps above.
 
 ## Adding another timeline
 
