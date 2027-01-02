@@ -41,6 +41,9 @@ async function get(resource, params) {
 // Names that Comic Vine spells differently.
 const ALIAS = {
   'Marvel Zombies vs. The Army of Darkness': 'Marvel Zombies/Army of Darkness',
+  'Invasion!': 'Invasion',
+  'JSA Returns: Adventure Comics': 'Adventure Comics',
+  'Final Crisis: Legion of 3 Worlds': 'Final Crisis: Legion of Three Worlds',
   'Timestorm 2009-2099': 'Timestorm 2009/2099',
 }
 
