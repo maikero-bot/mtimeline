@@ -1,12 +1,13 @@
 # mtimeline
 
-Interactive timelines of Marvel and DC comics events and crossovers from 1982 to today, and of every comic both have published. Years run sideways on a computer and down the page on a phone. Marvel is the front page, DC is at `/dc/`, and a switch in the header goes from one to the other. `/dc/vertigo/` breaks out every title published under DC's Vertigo imprint.
+Interactive timelines of Marvel and DC comics events and crossovers from 1982 to today, and of every comic both have published. Years run sideways on a computer and down the page on a phone. The front page, "All", is one search box for everything. Marvel is at `/marvel/`, DC at `/dc/`, and a switch in the header goes from one to the other. Old links such as `/#titles` lead to the Marvel page. `/dc/vertigo/` breaks out every title published under DC's Vertigo imprint.
 
 ## Run it
 
 ```
 npm install
 npm run dev        # the Marvel page, locally
+npm run dev:home   # the front page
 npm run dev:dc     # the DC page, locally
 npm run dev:vertigo
 npm test           # data and filter tests
@@ -18,9 +19,11 @@ npm run deploy     # scripts/deploy.sh: builds the latest main and puts it live 
 
 `npm run preview:file` also writes each page to one file, such as `preview/dc/index.html`.
 
-## Three pages, one design
+## One design
 
 The pages are built from the same components. What differs is in the `site.ts` of `src/marvel`, `src/dc` and `src/vertigo`: names, wording, lanes, marks, universes, sources and data. The build picks one of them through the `site` import (see `vite.config.ts`). To change the design, change the shared code, and every page follows.
+
+The front page is in `src/home/`. It searches the events of both publishers, the Vertigo titles, and the comics of every publisher that `src/pages.ts` marks with `all`. That list is also the switch in the header.
 
 ## Colors
 
@@ -68,7 +71,7 @@ Left out on purpose: collected editions, softcover, deluxe or omnibus reissues o
 
 ## Every comic
 
-"All Marvel" and "All DC" live on the Marvel and DC pages (`src/comics/`), at `#titles` (a bar per title), `#az` (every title from A to Z, with each run and its years), `#all` (every month in a row), `#date` (everything from one year, or one month of it) and `#authors` (everyone who wrote a comic). `#date-1991`, `#date-1991-04`, `#all-1991-04`, `#title-<id>`, `#character-<id>` and `#creator-<id>` open one thing. `#author-<id>` is what one person wrote as a timeline, and `#author-<id>-list` the same by title.
+"Marvel" and "DC" in the header are the lists of every comic. They live on the same pages as the events (`src/comics/`), at `#titles` (a bar per title), `#az` (every title from A to Z, with each run and its years), `#all` (every month in a row), `#date` (everything from one year, or one month of it) and `#authors` (everyone who wrote a comic). `#date-1991`, `#date-1991-04`, `#all-1991-04`, `#title-<id>`, `#character-<id>` and `#creator-<id>` open one thing. `#author-<id>` is what one person wrote as a timeline, and `#author-<id>-list` the same by title.
 
 The data comes from the [Grand Comics Database™](https://www.comics.org/) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Both must stay named and linked on the page. The packed files are too big for this repository, so they are made by three scripts and kept in a Cloudflare D1 database, which the Worker hands out under `/data/`:
 

@@ -2,7 +2,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
-for (const page of ['index.html', 'dc/index.html', 'dc/vertigo/index.html']) {
+for (const page of ['index.html', 'marvel/index.html', 'dc/index.html', 'dc/vertigo/index.html']) {
   const read = (p) => readFileSync(join('dist', dirname(page), p), 'utf8')
   let js = ''
   const html = readFileSync(join('dist', page), 'utf8')
