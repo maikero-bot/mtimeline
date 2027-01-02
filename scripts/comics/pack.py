@@ -1,6 +1,6 @@
 """Packs the comics in a small SQLite file into the JSON files that the page reads.
 
-    python3 scripts/comics/pack.py comics.sqlite data/out
+    python3 scripts/comics/pack.py comics.sqlite data/out          # or only some: data/out image
 
 The SQLite file is what extract.py makes: tables series, issue, credit, creator and cast (see SCHEMA there).
 Every file is fetched whole, so each holds one thing a reader can ask for:
@@ -20,6 +20,7 @@ import json, re, sqlite3, sys, unicodedata, time
 from collections import Counter, defaultdict
 from pathlib import Path
 
+COMPANIES = ('marvel', 'dc', 'image')
 GROUP = 64
 OWN_FILE = 250
 SHARD = 3
@@ -49,13 +50,15 @@ def kind_of(form, count):
 def writers(db, company, creators):
     """Everyone with a story that was new in one of these comics, by last name."""
     filed = dict(db.execute('SELECT who, filed FROM creator'))
-    elsewhere = {w for w, in db.execute("SELECT DISTINCT c.who FROM credit c JOIN issue i ON i.id = c.issue WHERE i.company != ? AND c.part = 'Writer' AND NOT c.again", [company])}
+    elsewhere = defaultdict(list)
+    for who, other in db.execute("SELECT DISTINCT c.who, i.company FROM credit c JOIN issue i ON i.id = c.issue WHERE i.company != ? AND c.part = 'Writer' AND NOT c.again ORDER BY i.company DESC", [company]):
+        elsewhere[str(who)].append(other)
     out = []
     for key, e in creators.items():
         mine = [b for b in e['books'] if 'Writer' in b[5].split(', ')]
         if mine:
             by_year = sorted(Counter(b[3] for b in mine).items())
-            out.append([key, e['name'], filed.get(key) or last_first(e['name']), len(mine), len({b[1] for b in mine}), by_year, int(key in elsewhere)])
+            out.append([key, e['name'], filed.get(key) or last_first(e['name']), len(mine), len({b[1] for b in mine}), by_year, elsewhere.get(key, [])])
     return sorted(out, key=lambda w: (words(w[2]), w[0]))
 
 
@@ -128,7 +131,7 @@ def pack(db, company, write):
         shelf[b[3]]['books'].append(b)
         shelf[b[3]]['series'][b[1]] = series[b[1]]
     about = dict(db.execute('SELECT key, value FROM about'))
-    write(f'{company}/index', {'asOf': about['asOf'], 'made': int(time.time()), **({'metron': about['metron']} if 'metron' in about else {}), 'years': {y: years[y] for y in sorted(years)}})
+    write(f'{company}/index', {'asOf': about['asOf'], 'made': int(time.time()), **({'placed': about[f'placed {company}']} if about.get(f'placed {company}') else {}), **({'metron': about['metron']} if 'metron' in about else {}), 'years': {y: years[y] for y in sorted(years)}})
     for y, s in shelf.items():
         s['books'].sort(key=lambda b: (b[4] or 13, words(series[b[1]][0]), b[1], b[0]))
         write(f'{company}/year/{y}', s)
@@ -170,6 +173,6 @@ if __name__ == '__main__':
         files[0] += 1
         files[1] += len(text.encode())
     db = sqlite3.connect(source)
-    for company in ('marvel', 'dc'):
+    for company in sys.argv[3:] or COMPANIES:
         print(company, pack(db, company, write), 'comics')
     print(files[0], 'files,', round(files[1] / 1e6, 1), 'MB')
