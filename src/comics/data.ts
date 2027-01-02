@@ -5,8 +5,8 @@ import type { Cover } from '../types'
 export type Book = [id: number, series: number, number: string, year: number, month: number, parts?: string]
 /** Added to a part that someone only has in a comic because it reprints their work. Keep in step with scripts/comics/pack.py. */
 const REPRINT = ' (reprint)'
-/** Someone who wrote comics. `filed` is the name as in a card index, `years` how many comics a year, and `also` names the other publishers that have some too. Reprints don't count. */
-export type Writer = [id: string, name: string, filed: string, count: number, titles: number, years: [year: number, count: number][], also: string[]]
+/** Someone who wrote comics. `filed` is the name as in a card index, `years` how many comics a year, `also` names the other publishers that have some too, and `twice` is what an earlier publisher's list has as well. Reprints don't count. */
+export type Writer = [id: string, name: string, filed: string, count: number, titles: number, years: [year: number, count: number][], also: string[], twice?: [titles: number, years: [year: number, count: number][]]]
 /** Name, year of the first issue, and the imprint if it isn't the main company. */
 export type Series = [name: string, began: number, imprint?: string]
 export type Kind = 'character' | 'creator' | 'title'
@@ -138,6 +138,8 @@ export const written = (books: Book[], reprints: boolean) => books.filter((b) =>
   const parts = b[5]?.split(', ') ?? []
   return parts.includes('Writer') || (reprints && parts.includes(`Writer${REPRINT}`))
 })
+/** What someone did that was new in these comics, whatever part they had. */
+export const worked = (books: Book[]) => books.filter((b) => b[5]?.split(', ').some((p) => !p.endsWith(REPRINT)))
 /** One author's books by title, in the order they began. */
 export function byTitle(books: Book[]): Book[][] {
   const by = new Map<number, Book[]>()
@@ -161,6 +163,8 @@ export function stints(books: Book[], series: Record<string, Series>): Title[] {
 }
 
 export type Route = { view: 'authors' } | { view: 'author'; id: string; list: boolean; at?: number } | { view: 'titles' | 'az' } | { view: 'all' | 'date'; at?: string } | { view: Kind; id: string }
+/** The routes of a publisher's page. Authors have a page of their own. */
+export type ComicsRoute = Exclude<Route, { view: 'authors' | 'author' }>
 /** The addresses of the comics views. Any other one names an event. */
 export function routeOf(hash: string): Route | null {
   if (/^#(titles|az|all|date)$/.test(hash)) return { view: hash.slice(1) as 'titles' | 'az' | 'all' | 'date' }

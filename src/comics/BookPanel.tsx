@@ -3,7 +3,8 @@ import { hasReader } from '../reader'
 import { day } from './Comics'
 import { openComic } from './reading'
 import { addLink, company, storylines } from '../storylines/links'
-import { authorLink, fromMetron, issue, linkTo, MONTHS, type Book as TBook, type Issue, type Series } from './data'
+import { personAt } from '../authors/people'
+import { fromMetron, issue, linkTo, MONTHS, type Book as TBook, type Issue, type Series } from './data'
 
 /** One comic: when it came out, who made it and who is in it. Every name leads to its own timeline. */
 export function Book({ book: [id, sid, number, year, month], series, of, page = '', onClose }: { book: TBook; series?: Series; /** On a page of no one publisher: whose comic it is, and the address of their page. */ of?: string; page?: string; onClose(): void }) {
@@ -33,7 +34,7 @@ export function Book({ book: [id, sid, number, year, month], series, of, page = 
           <>
             <h3>Characters</h3>
             {about.cast.length ? <Names page={page} kind="character" list={about.cast} /> : <p>The database doesn’t list any for this comic.</p>}
-            {about.credits.map(([part, who]) => <div key={part}><h3>{part}</h3><Names page={page} kind={part === 'Writer' ? 'author' : 'creator'} list={who} /></div>)}
+            {about.credits.map(([part, who]) => <div key={part}><h3>{part}</h3><Names page={page} kind="creator" list={who} /></div>)}
           </>
         )}
         <p className="mt-4"><a href={page + linkTo('title', String(sid))}>Every issue of {title}</a></p>
@@ -44,6 +45,6 @@ export function Book({ book: [id, sid, number, year, month], series, of, page = 
   )
 }
 
-const Names = ({ page, kind, list }: { page: string; kind: 'character' | 'creator' | 'author'; list: [id: string, name: string][] }) => (
-  <ul className="names">{list.map(([id, name]) => <li key={id || name}>{id ? <a href={page + (kind === 'author' ? authorLink(id) : linkTo(kind, id))}>{name}</a> : name}</li>)}</ul>
+const Names = ({ page, kind, list }: { page: string; kind: 'character' | 'creator'; list: [id: string, name: string][] }) => (
+  <ul className="names">{list.map(([id, name]) => <li key={id || name}>{id ? <a href={kind === 'character' ? page + linkTo(kind, id) : personAt(id)}>{name}</a> : name}</li>)}</ul>
 )

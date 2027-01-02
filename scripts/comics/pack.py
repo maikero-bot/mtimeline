@@ -54,12 +54,18 @@ def writers(db, company, creators):
     elsewhere = defaultdict(list)
     for who, other in db.execute("SELECT DISTINCT c.who, i.company FROM credit c JOIN issue i ON i.id = c.issue WHERE i.company != ? AND c.part = 'Writer' AND NOT c.again ORDER BY i.company DESC", [company]):
         elsewhere[str(who)].append(other)
+    # Some comics are by two publishers. Each has them in its list, so the later one says which the page shouldn't count again.
+    earlier = COMPANIES[:COMPANIES.index(company)]
+    shared = {i for i, in db.execute(f"SELECT a.id FROM issue a JOIN issue b ON a.id = b.id WHERE a.company = ? AND b.company IN ({', '.join('?' * len(earlier))})", [company, *earlier])}
     out = []
     for key, e in creators.items():
         mine = [b for b in e['books'] if 'Writer' in b[5].split(', ')]
         if mine:
             by_year = sorted(Counter(b[3] for b in mine).items())
             out.append([key, e['name'], filed.get(key) or last_first(e['name']), len(mine), len({b[1] for b in mine}), by_year, elsewhere.get(key, [])])
+            twice = [b for b in mine if b[0] in shared]
+            if twice:
+                out[-1].append([len({b[1] for b in twice}), sorted(Counter(b[3] for b in twice).items())])
     return sorted(out, key=lambda w: (words(w[2]), w[0]))
 
 

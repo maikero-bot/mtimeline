@@ -9,6 +9,7 @@ const PAGES = [
   { name: 'DC', at: 'dc/', all: true },
   { name: 'Image', at: 'image/', all: true },
   { name: 'Vertigo', at: 'dc/vertigo/' },
+  { name: 'Authors', at: 'authors/' },
   { name: 'Iconic Storylines', at: 'storylines/' },
   { name: 'Marvel Events', at: 'marvel/' },
   { name: 'DC Events', at: 'dc/' },
