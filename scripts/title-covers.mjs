@@ -1,8 +1,8 @@
-// Finds the cover of the first issue of every Vertigo, Marvel, DC and Image title on Comic Vine.
+// Finds the cover of the first issue of every Vertigo title and every title of the publishers below on Comic Vine.
 //
 //   COMIC_VINE_KEY=... node scripts/title-covers.mjs <titles folder> <cache folder> [most requests per resource] [Metron's first issues]
 //
-// The titles folder holds the site's own lists, marvel.json, dc.json and image.json (/data/marvel/titles.json and so on).
+// The titles folder holds the site's own lists, marvel.json and so on (/data/marvel/titles.json).
 // Metron's list fills the gaps: metron-first-issues.json, a list of {company, id, series, began, number, cover, image}.
 // Writes src/vertigo/covers.json and scripts/comics/covers/. Everything Comic Vine
 // answers is kept in the cache folder, so the script can be stopped and run again. It asks for 100 records at
@@ -71,7 +71,7 @@ const SETS = {
   vertigo: { publisher: 'dc', out: 'src/vertigo/covers.json', titles: read(join(root, 'src/vertigo/titles.json')).map((t) => ({ id: t.id, name: bare(t.name), year: Number(t.start.slice(0, 4)), month: Number(t.start.slice(5, 7)) || 0, count: 0, from: /#(\d+)/.exec(t.core[0] ?? '')?.[1] })) },
 }
 /** Comic Vine's publishers for each of ours: Top Cow and WildStorm, for one, have lists of their own. */
-const PUBLISHERS = { marvel: [31, 447], dc: [10, 708], image: [513, 606, 708, 9504] }
+const PUBLISHERS = { marvel: [31, 447], dc: [10, 708], image: [513, 606, 708, 9504], idw: [1190, 767], darkhorse: [364], boom: [1868, 1971], dynamite: [1859, 2708], titan: [4212] }
 for (const p of Object.keys(PUBLISHERS)) SETS[p] = { publisher: p, out: `scripts/comics/covers/${p}.json`, titles: read(join(folder, `${p}.json`)).map(([id, name, year, month, , , count]) => ({ id, name, year, month, count })) }
 
 mkdirSync(cache, { recursive: true })
