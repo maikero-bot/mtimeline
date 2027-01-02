@@ -2,12 +2,13 @@ import { joinHits, personAt, PUBS } from '../authors/people'
 import { useEffect, useState } from 'react'
 import { site } from 'site'
 import { Found } from '../Found'
+import { keyAt } from '../pages'
 import { find, linkTo, plural, words, type Hit, type Kind } from './data'
 
 export const HEADS: Record<Kind, string> = { character: 'Characters', creator: 'Authors and artists', title: 'Titles' }
 export const countOf = ([, , , , count, first, last]: Hit) => `${plural(count)}, ${first === last ? first : `${first} to ${last}`}`
 
-const own = site.publisher.toLowerCase()
+const own = keyAt(site.at)
 /** This publisher's characters and titles, and the people of every publisher. */
 async function everywhere(query: string): Promise<[pub: string, hit: Hit][]> {
   const mine = (await find(query)).map((h): [string, Hit] => [own, h])

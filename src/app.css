@@ -30,10 +30,13 @@ a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
 
 header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; padding: 14px 20px 10px; }
 .pages { display: flex; gap: 18px; }
-.pages a { display: flex; align-items: center; min-height: 44px; color: var(--soft); text-decoration: none; }
-.pages a:hover { color: var(--red); }
+.pages a, header > .pages button { display: flex; align-items: center; min-height: 44px; color: var(--soft); text-decoration: none; }
+header > .pages button { flex: none; gap: 7px; cursor: pointer; }
+.more-pages { position: fixed; inset: auto; width: 190px; margin: 0; padding: 6px 0; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-top: 3px solid var(--red); }
+.more-pages a { padding: 0 16px; }
+.pages button:hover, .pages a:hover { color: var(--red); }
 .theme { max-width: 190px; margin-left: auto; color: var(--soft); border: 0; }
-.pages a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.pages a[aria-current], .pages button[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
 .search { flex: 1 1 200px; max-width: 300px; margin-left: auto; }
 .search input { width: 100%; height: 44px; font-size: 16px; background: none; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; }
 .search input::placeholder { color: var(--soft); opacity: 1; }

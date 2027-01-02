@@ -86,7 +86,7 @@ function Finder({ onPick }: { onPick(p: Pick): void }) {
     if (!words(query).some((w) => w.length > 2)) return setHits(undefined)
     let here = true
     const t = setTimeout(() => {
-      Promise.all(PUBLISHERS.map(async ({ name }) => (await find(query, name.toLowerCase())).filter((h) => h[0] === 'title').map((hit) => ({ hit, of: name.toLowerCase() }))))
+      Promise.all(PUBLISHERS.map(async ({ key }) => (await find(query, key)).filter((h) => h[0] === 'title').map((hit) => ({ hit, of: key }))))
         .then((lists) => {
           const whole = words(query).join(' ')
           const exact = (f: Found) => Number(words(f.hit[2]).join(' ').replace(/^the /, '') === whole.replace(/^the /, ''))

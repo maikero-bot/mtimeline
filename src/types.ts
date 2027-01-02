@@ -76,6 +76,8 @@ export interface Words {
 /** Everything that differs between the pages. The build picks one as "site". */
 export interface Site {
   publisher: string
+  /** Which editions the lists of comics have, when not only those from the US. */
+  editions?: string
   words: Words
   /** Each bar is a comic of its own and not a story across several. */
   titles?: boolean

@@ -1,8 +1,9 @@
 // Folds each built page into one HTML file, for previews and Workers that cannot serve assets.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
+import { PAGES } from './pages.mjs'
 
-for (const page of ['index.html', 'marvel/index.html', 'dc/index.html', 'image/index.html', 'dc/vertigo/index.html', 'storylines/index.html', 'authors/index.html']) {
+for (const page of Object.values(PAGES)) {
   const read = (p) => readFileSync(join('dist', dirname(page), p), 'utf8')
   let js = ''
   const html = readFileSync(join('dist', page), 'utf8')

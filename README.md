@@ -1,6 +1,6 @@
 # mtimeline
 
-Interactive timelines of Marvel and DC comics events and crossovers from 1982 to today, and of every comic that Marvel, DC and Image have published. Years run sideways on a computer and down the page on a phone. The front page, "All", is one search box for everything. Marvel is at `/marvel/`, DC at `/dc/`, Image at `/image/` (comics only, no events), and a switch in the header goes from one to the other. Old links such as `/#titles` lead to the Marvel page. `/dc/vertigo/` breaks out every title published under DC's Vertigo imprint. `/storylines/` has acclaimed runs in reading order, and a maker for your own.
+Interactive timelines of Marvel and DC comics events and crossovers from 1982 to today, and of every comic that Marvel, DC, Image, IDW, Dark Horse, BOOM!, Dynamite and Titan have published. Years run sideways on a computer and down the page on a phone. The front page, "All", is one search box for everything. Marvel is at `/marvel/`, DC at `/dc/`, Image at `/image/`, the others at `/idw/`, `/darkhorse/`, `/boom/`, `/dynamite/` and `/titan/` (comics only, no events), and a switch in the header goes from one to the other. Old links such as `/#titles` lead to the Marvel page. `/dc/vertigo/` breaks out every title published under DC's Vertigo imprint. `/storylines/` has acclaimed runs in reading order, and a maker for your own.
 
 ## Run it
 
@@ -10,7 +10,7 @@ npm run dev        # the Marvel page, locally
 npm run dev:home   # the front page
 npm run dev:dc     # the DC page, locally
 npm run dev:vertigo
-npm run dev:image
+npm run dev:image  # or any other page: npx vite --mode idw
 npm run dev:storylines
 npm run dev:authors
 npm test           # data and filter tests
@@ -24,7 +24,7 @@ npm run deploy     # scripts/deploy.sh: builds the latest main and puts it live 
 
 ## One design
 
-The pages are built from the same components. What differs is in the `site.ts` of `src/marvel`, `src/dc`, `src/image` and `src/vertigo`: names, wording, lanes, marks, universes, sources and data. The build picks one of them through the `site` import (see `vite.config.ts`). To change the design, change the shared code, and every page follows.
+The pages are built from the same components. What differs is in the `site.ts` of `src/marvel`, `src/dc`, `src/vertigo` and `src/lists` (every publisher without events): names, wording, lanes, marks, universes, sources and data. The build picks one of them through the `site` import (see `vite.config.ts`). To change the design, change the shared code, and every page follows.
 
 The front page is in `src/home/`. It searches the events of both publishers, the Vertigo titles, and the comics of every publisher that `src/pages.ts` marks with `all`. That list is also the switch in the header.
 
@@ -83,7 +83,7 @@ Left out on purpose: collected editions, softcover, deluxe or omnibus reissues o
 
 ## Every comic
 
-"Marvel", "DC" and "Image" in the header are the lists of every comic. The first two live on the same pages as the events (`src/comics/`), at `#titles` (a bar per title), `#az` (every title from A to Z, with each run and its years), `#all` (every month in a row), and `#date` (everything from one year, or one month of it). `#date-1991`, `#date-1991-04`, `#all-1991-04`, `#title-<id>`, `#character-<id>` and `#creator-<id>` open one thing.
+"Marvel", "DC", "Image" and the names under "More publishers" in the header are the lists of every comic. The first two live on the same pages as the events (`src/comics/`), at `#titles` (a bar per title), `#az` (every title from A to Z, with each run and its years), `#all` (every month in a row), and `#date` (everything from one year, or one month of it). `#date-1991`, `#date-1991-04`, `#all-1991-04`, `#title-<id>`, `#character-<id>` and `#creator-<id>` open one thing.
 
 Authors have a page of their own at `/authors/` (`src/authors/`), for all publishers at once: everyone who wrote a comic, `#author-<id>` for one person's timeline with a section per publisher, and `#author-<id>-list` for the same by title. Every author link and search result leads there, and so do the older addresses on the publishers' pages. People who never wrote, such as artists, have a page there with all their work. A comic by two publishers is in both sections and counts once.
 
@@ -97,9 +97,12 @@ python3 scripts/comics/upload.py data/out                 # sends only what chan
 ```
 
 - Comics newer than the dump come from [Metron](https://metron.cloud), which is also under CC BY-SA 4.0 and must be named and linked. `metron.py` matches its series, characters and creators to the older ones. It learns from comics that both have, and otherwise goes by name: a bare name is the best known character who has it. About nine in ten names match correctly by name alone.
-- US editions in English. Collected editions, books other than graphic novels, and variant covers are left out.
+- US editions in English, and British ones for Titan, which is a British publisher. Collected editions, books other than graphic novels, and variant covers are left out.
 - Image counts everything it published, whichever studio made it. Studios and partners with a name of their own, such as Top Cow, Skybound and Shadowline, are imprints when that name is on at least half of a series. A few specials that Top Cow, WildStorm, Homage and Extreme put out under their own names in those years are in too. The database has no such mark for WildStorm's or Extreme's ordinary series, so those have no imprint. What they published after leaving Image is not here, except WildStorm's with DC.
 - Image's records often don't say whether a book is a collected edition, so `extract.py` has two short lists of books sorted by hand. About 600 Image comics have no date in the source. They sit, without a month, in the year of the issue before or after them in their series.
+- The publishers after Image also have books that were the first edition in English, such as manga volumes. `old_books()` in `extract.py` tells them from collected editions: by the reprints that the database marks, or else by the title. It can be wrong either way for books that the database says little about. Archaia's and Top Shelf's books from before BOOM! and IDW bought them are not here. Titan's include its British magazines with reprints of The Simpsons, Star Wars and DC comics.
+- Comics without a date sit in the year of their neighbours for these publishers too.
+- To add a publisher: `COMPANY`, `TOO` and `LINES` in `extract.py`, `COMPANIES` in `pack.py`, `src/pages.ts`, `src/lists/site.ts`, `scripts/pages.mjs`, `scripts/worker/worker.js`, a folder with its `index.html`, and the tests in `package.json`. Upload its data before the deploy.
 - A comic sits in its cover month, or only in its year when that is all the source has.
 - An appearance is a story that lists the character. Covers and reprints don't count. About a fifth of the comics have no character list.
 - An author is anyone credited as writer of a story. A story that the source links to an earlier comic on these lists is a reprint, and the author pages leave it out unless asked. Other creator pages include reprints.

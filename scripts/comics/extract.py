@@ -1,12 +1,13 @@
-"""Takes the Marvel, DC and Image comics out of the Grand Comics Database's SQLite download.
+"""Takes the comics of the publishers below (COMPANY) out of the Grand Comics Database's SQLite download.
 
     python3 scripts/comics/extract.py 2026-04-15.db comics.sqlite 2026-04-15
 
 The download comes from https://www.comics.org/download/ (free account) or, a little older and with no
 account, from the Library of Congress (https://www.loc.gov/item/2018487926/). Takes a few minutes.
 
-What counts as a comic: every issue Marvel, DC or Image published in the US in English, once, whatever number of
-covers it had. Collected editions and books are left out, except original graphic novels.
+What counts as a comic: every issue one of them published in the US in English, once, whatever number of covers it
+had. Titan is British, so its British comics count. Collected editions and books are left out, except original
+graphic novels, and for the publishers after Image also first editions in English such as manga volumes.
 """
 import hashlib, json, re, sqlite3, sys, unicodedata
 from collections import Counter, defaultdict
@@ -22,7 +23,9 @@ CREATE TABLE "cast" (issue INTEGER, who TEXT, name TEXT, note TEXT, shown INTEGE
 CREATE TABLE creator (who TEXT, filed TEXT);
 '''
 US, ENGLISH = 225, 25
-COMPANY = {54: 'dc', 78: 'marvel', 709: 'image'}
+COMPANY = {54: 'dc', 78: 'marvel', 709: 'image', 1977: 'idw', 512: 'darkhorse', 2547: 'boom', 2550: 'dynamite', 543: 'titan'}
+BIG_TWO = {'marvel', 'dc'}
+BRITAIN = 75
 COVER, STORIES = 6, (13, 19, 21)
 ALIAS = 2
 # Lines with a name of their own. Other brands are only logos or groups of ordinary books.
@@ -44,6 +47,20 @@ IMAGE_NEW = {5164, 10774, 13105, 31540, 30697, 63045, 73595, 78838, 92311, 98682
 # Then, collected and second editions that would be taken for comics.
 IMAGE_OLD = {42197, 67308, 7243, 76742, 97169, 30348, 51924, 118510, 64942, 72290, 80246, 27481, 29974, 229365, 224381, 181570, 30457, 168529, 133185, 133192, 153283, 229835, 177484, 73675,
              88539, 115525, 105487, 126877, 86837, 115523, 200353, 137367, 160419, 50349}
+# Publisher records for what the others made together with someone.
+TOO = {18842: 'idw', 18886: 'idw', 18594: 'idw', 674: 'darkhorse', 703: 'darkhorse', 722: 'darkhorse', 766: 'darkhorse', 2505: 'darkhorse', 2578: 'darkhorse', 2652: 'darkhorse', 2807: 'darkhorse',
+       4855: 'dynamite', 18488: 'titan'}
+# Their lines, by the name in the database.
+LINES = {
+    'idw': {'The Library of American Comics': 'Library of American Comics', 'Top Shelf Productions': 'Top Shelf', 'Yoe': 'Yoe Books', 'IDW; Yoe Books': 'Yoe Books', 'Black Crown': 'Black Crown',
+            'Darby Pop': 'Darby Pop', 'IDW Dark': 'IDW Dark', 'ComicMix': 'ComicMix', 'EA Comics': 'EA Comics', 'Desperado': 'Desperado'},
+    'darkhorse': {'Maverick': 'Maverick', 'Legend': 'Legend', "Comics' Greatest World": "Comics' Greatest World", 'Rocket Comics': 'Rocket Comics', 'Project Black Sky': 'Project Black Sky',
+                  'Studio Proteus': 'Studio Proteus', 'Dark Horse; Flux House': 'Flux House'},
+    'boom': {'kaboom!': 'KaBOOM!', 'Archaia': 'Archaia', 'Evil Ink Comics': 'Evil Ink Comics'},
+    'dynamite': {'Dynamite; Gold Key': 'Gold Key', 'Dynamite; Chaos!': 'Chaos!', 'King; Dynamite': 'King'},
+    'titan': {'Titan Comics / Hard Case Crime': 'Hard Case Crime'},
+}
+AGAIN = re.compile(r"\b(omnibus|library edition|deluxe|definitive|collection|complete|best of|tpb|hc|treasury|original art|artist'?s edition|oversized|art of)\b", re.I)
 RENAMED = {'Max Comics': 'MAX', 'Impact Comics': '!mpact', 'Piranha': 'Piranha Press', 'Paradox': 'Paradox Press', 'Epic': 'Epic Comics'}
 PARTS = {1: ['Writer'], 2: ['Penciler'], 3: ['Inker'], 4: ['Colorist'], 5: ['Letterer'], 6: ['Editor'], 7: ['Penciler', 'Inker'], 8: ['Penciler', 'Inker', 'Colorist'], 9: ['Painter'],
          10: ['Writer', 'Penciler', 'Inker'], 11: ['Writer', 'Penciler', 'Inker', 'Colorist'], 12: ['Writer', 'Penciler', 'Inker', 'Letterer'],
@@ -115,6 +132,34 @@ def good_name(s):
     return 1 < len(s) <= 48 and re.match(r"[A-ZÀ-Þ]", s) and not re.match(r'(Un(known|named|identified)|Various|None|Others?|Narrator|Cameos?|Villains?|Introduction)\b', s)
 
 
+def old_books(db, series):
+    """Books of the publishers after Image that only collect what was already out in English. The database often doesn't say.
+
+    A book is old when half of its pages are marked as reprints of comics in English. With no list of its stories, it is
+    old when its title says so or is that of a comic book series. Titan's are all taken for old then, as it mostly
+    collected others' comics. Graphic novels keep the benefit of the doubt."""
+    books = {s for s, x in series.items() if x['kind'] != 2}
+    issue = {i: s for i, s in db.execute('SELECT id, series_id FROM gcd_issue WHERE deleted = 0 AND variant_of_id IS NULL') if s in books}
+    pages = {r[0]: (issue[r[1]], float(r[2] or 1)) for r in rows('gcd_story', 'id, issue_id, page_count', 'issue_id', issue.keys(), f'AND type_id = {STORIES[1]}')}
+    english = {t for t, in db.execute('''SELECT r.target_id FROM gcd_reprint r LEFT JOIN gcd_story o ON o.id = r.origin_id JOIN gcd_issue i ON i.id = coalesce(r.origin_issue_id, o.issue_id)
+            JOIN gcd_series s ON s.id = i.series_id WHERE r.target_id IS NOT NULL AND s.language_id = ?''', [ENGLISH])}
+    every, again = Counter(), Counter()
+    for story, (s, n) in pages.items():
+        every[s] += n
+        again[s] += n * (story in english)
+    comics = {(x['companies'][-1], norm(x['name'])) for x in series.values() if x['kind'] == 2 and 'one-shot' not in x['format']}
+    def old(s, x):
+        if every[s]:
+            return 2 * again[s] >= every[s]
+        if AGAIN.search(x['name']):
+            return True
+        if 'graphic novel' in x['format']:
+            return False
+        names = {norm(x['name']), norm(re.split(r'[:–]| - ', x['name'])[0])}
+        return x['companies'][-1] == 'titan' or any((x['companies'][-1], n) in comics for n in names)
+    return {s for s in books if old(s, series[s])}
+
+
 def years_beside(db, wanted, series):
     """A year for each comic without one: that of the comic before it in the series, or after it, or when the series began."""
     runs, out = defaultdict(list), {}
@@ -136,17 +181,29 @@ def main(path, out, as_of):
     source = path
     db = connect()
     series, imprints = {}, {}
-    for sid, name, began, ended, fmt, kind, pub, pid in db.execute(f'''SELECT s.id, s.name, s.year_began, s.year_ended, lower(s.publishing_format), s.publication_type_id, p.name, p.id
-            FROM gcd_series s JOIN gcd_publisher p ON p.id = s.publisher_id WHERE s.deleted = 0 AND s.country_id = ? AND s.language_id = ? AND s.is_comics_publication = 1
-            AND (p.id IN ({', '.join(map(str, [*COMPANY, *IMAGE_TOO]))}) OR p.name LIKE 'Marvel;%' OR p.name LIKE '%; Marvel' OR p.name LIKE 'DC;%' OR p.name LIKE '%; DC')''', [US, ENGLISH]):
-        if sid in IMAGE_OLD or sid not in IMAGE_NEW and ('collected' in fmt or (kind == 1 and 'graphic novel' not in fmt) or 'graphic novel' in fmt and 'reprint' in fmt):
+    ours = [*COMPANY, *IMAGE_TOO, *TOO]
+    for sid, name, began, ended, fmt, kind, country, pub, pid in db.execute(f'''SELECT s.id, s.name, s.year_began, s.year_ended, lower(s.publishing_format), s.publication_type_id, s.country_id, p.name, p.id
+            FROM gcd_series s JOIN gcd_publisher p ON p.id = s.publisher_id WHERE s.deleted = 0 AND s.country_id IN (?, ?) AND s.language_id = ? AND s.is_comics_publication = 1
+            AND (p.id IN ({', '.join(map(str, ours))}) OR p.name LIKE 'Marvel;%' OR p.name LIKE '%; Marvel' OR p.name LIKE 'DC;%' OR p.name LIKE '%; DC')''', [US, BRITAIN, ENGLISH]):
+        later = TOO.get(pid) or (COMPANY[pid] if pid in COMPANY and pid not in (54, 78, 709) else None)
+        if country != US and later != 'titan':
             continue
-        houses = [c for c, n in (('marvel', 'Marvel'), ('dc', 'DC')) if n in [x.strip() for x in pub.split(';')]] + ['image'] * (pid == 709 or pid in IMAGE_TOO)
-        series[sid] = {'companies': houses, 'name': re.sub(r'\s*\[.*\]$', '', name) or name, 'began': began, 'ended': ended, 'format': fmt, 'line': IMAGE_TOO.get(pid)}
+        big = [c for c, n in (('marvel', 'Marvel'), ('dc', 'DC')) if n in [x.strip() for x in pub.split(';')]]
+        if later and not big:
+            if 'collected' in fmt or 'graphic novel' in fmt and 'reprint' in fmt:
+                continue
+        elif sid in IMAGE_OLD or sid not in IMAGE_NEW and ('collected' in fmt or (kind == 1 and 'graphic novel' not in fmt) or 'graphic novel' in fmt and 'reprint' in fmt):
+            continue
+        houses = big + ['image'] * (pid == 709 or pid in IMAGE_TOO) + [later] * bool(later)
+        series[sid] = {'companies': houses, 'name': re.sub(r'\s*\[.*\]$', '', name) or name, 'began': began, 'ended': ended, 'format': fmt, 'kind': kind, 'line': IMAGE_TOO.get(pid)}
+    gone = old_books(db, {s: x for s, x in series.items() if x['companies'][0] not in ('marvel', 'dc', 'image')})
+    for s in gone:
+        del series[s]
+    print(len(gone), 'series of books left out as collected editions')
 
     issues, first_of, twice = {}, {}, set()
-    undated = placed = 0
-    beside = years_beside(db, [s for s, x in series.items() if x['companies'] == ['image']], series)
+    undated, placed = 0, Counter()
+    beside = years_beside(db, [s for s, x in series.items() if not BIG_TWO & {*x['companies']}], series)
     for i, number, sid, key_date, sale, title in db.execute('SELECT id, number, series_id, key_date, on_sale_date, title FROM gcd_issue WHERE deleted = 0 AND variant_of_id IS NULL'):
         if sid not in series:
             continue
@@ -157,9 +214,9 @@ def main(path, out, as_of):
             year = series[sid]['began']
         if not year and i in beside:
             year, month = beside[i], 0
-            placed += 1
+            placed[series[sid]['companies'][-1]] += 1
         # One comic from 1997 is down as 1987.
-        if series[sid]['companies'] == ['image'] and year < (series[sid]['began'] or 0):
+        if not BIG_TWO & {*series[sid]['companies']} and year < (series[sid]['began'] or 0):
             year = series[sid]['began']
         if not year:
             undated += 1
@@ -174,18 +231,26 @@ def main(path, out, as_of):
             continue
         first_of[same] = i
         issues[i] = {'series': sid, 'number': number, 'year': year, 'month': month, 'sale': re.sub(r'(-00)+$', '', sale or ''), 'title': title or '', 'names': [], 'cast': {}, 'credits': defaultdict(dict)}
-    print(len(issues) - len(twice), 'comics;', undated, 'left out with no year;', placed, 'Image comics put in the year of their neighbours')
+    print(len(issues) - len(twice), 'comics;', undated, 'left out with no year;', 'put in the year of their neighbours:', dict(placed))
 
+    # Marvel and DC share a list of lines. The others have one each.
     brand = defaultdict(set)
     for emblem, name, parent in db.execute('SELECT e.brand_id, g.name, g.parent_id FROM gcd_brand_emblem_group e JOIN gcd_brand_group g ON g.id = e.brandgroup_id WHERE g.parent_id IS NOT NULL'):
-        if name in (IMPRINTS if parent in (54, 78) else IMAGE_LINES):
-            brand[emblem].add((parent in (54, 78), RENAMED.get(name, name)))
+        if parent in (54, 78):
+            if name in IMPRINTS:
+                brand[emblem].add(('marvel and dc', RENAMED.get(name, name)))
+            continue
+        if name in IMAGE_LINES:
+            brand[emblem].add(('image', RENAMED.get(name, name)))
+        if name in LINES.get(COMPANY.get(parent), {}):
+            brand[emblem].add((COMPANY[parent], LINES[COMPANY[parent]][name]))
     votes = defaultdict(Counter)
     size = Counter(x['series'] for x in issues.values())
     for i, emblem in db.execute('SELECT issue_id, brand_id FROM gcd_issue_brand_emblem'):
         if i in issues:
-            ours = series[issues[i]['series']]['companies'] != ['image']
-            votes[issues[i]['series']].update(line for big_two, line in sorted(brand.get(emblem, ())) if big_two == ours)
+            house = series[issues[i]['series']]['companies'][0]
+            house = 'marvel and dc' if house in BIG_TWO else house
+            votes[issues[i]['series']].update(line for whose, line in sorted(brand.get(emblem, ())) if whose == house)
     # A series belongs to a line that is on at least half of its issues.
     imprints = {s: v.most_common(1)[0][0] for s, v in votes.items() if v and v.most_common(1)[0][1] * 2 >= size[s]}
 
@@ -321,7 +386,7 @@ def main(path, out, as_of):
     to = sqlite3.connect(out)
     to.executescript(SCHEMA)
     to.execute("INSERT INTO about VALUES ('asOf', ?)", [as_of])
-    to.execute("INSERT INTO about VALUES ('placed image', ?)", [placed])
+    to.executemany('INSERT INTO about VALUES (?, ?)', [(f'placed {c}', n) for c, n in placed.items()])
     used = {x['series'] for x in issues.values()}
     for company in COMPANY.values():
         # A comic by two of them companies is on both their lists, under the same id.

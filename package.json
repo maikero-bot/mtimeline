@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "vite",
-    "test": "vitest run && vitest run --mode dc && vitest run --mode image && vitest run --mode vertigo",
+    "test": "vitest run && vitest run --mode dc && vitest run --mode image && vitest run --mode idw && vitest run --mode darkhorse && vitest run --mode boom && vitest run --mode dynamite && vitest run --mode titan && vitest run --mode vertigo",
     "typecheck": "tsc",
-    "build": "tsc && vite build --mode home && vite build && vite build --mode dc && vite build --mode image && vite build --mode vertigo && vite build --mode storylines && vite build --mode authors",
+    "build": "tsc && node scripts/build.mjs",
     "preview:file": "npm run build && node scripts/inline.mjs",
     "deploy": "bash scripts/deploy.sh",
     "dev:home": "vite --mode home",
