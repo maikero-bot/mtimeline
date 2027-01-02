@@ -163,7 +163,7 @@ export function App() {
       </main>
       {!route && <footer>
         <span role="status">{found.length === 0 ? `No ${WORDS.many} match. Try another name or fewer filters.` : found.length === all.length ? `${all.length} ${WORDS.many}` : `${found.length} of ${all.length} ${WORDS.many}`}</span>
-        <span>{narrow ? `Placed by cover date. ${site.footnote}` : `Placed by cover date. The filled part of a bar is when it ran. Scroll or drag to move, Ctrl and scroll to zoom, Shift and scroll for lower lanes. ${site.footnote}`}</span>
+        <span>{narrow ? `Placed by cover date. ${site.footnote}` : `Placed by cover date. The filled part of a bar is when it ran. Scroll or drag to move, Shift and scroll to go straight sideways, Ctrl and scroll to zoom. ${site.footnote}`}</span>
       </footer>}
     </div>
   )

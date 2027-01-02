@@ -194,18 +194,10 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
     })
     watch.observe(el)
     const wheel = (ev: WheelEvent) => {
-      const list = (ev.target as Element).closest('.tray')
-      if (list && !ev.ctrlKey && !ev.metaKey && list.scrollHeight > list.clientHeight) return
-      if (ev.ctrlKey || ev.metaKey) {
-        ev.preventDefault()
-        zoomTo(ppmRef.current * Math.exp(-ev.deltaY * (ev.deltaMode ? 0.05 : 0.004)), ev.clientX - el.getBoundingClientRect().left)
-      } else if (!ev.shiftKey && Math.abs(ev.deltaY) > Math.abs(ev.deltaX)) {
-        ev.preventDefault()
-        el.scrollLeft += ev.deltaY * (ev.deltaMode ? 32 : 1)
-      } else if (ev.shiftKey) {
-        ev.preventDefault()
-        el.scrollTop += ev.deltaY || ev.deltaX
-      }
+      // Without Ctrl it scrolls, see wheel.ts.
+      if (!ev.ctrlKey && !ev.metaKey) return
+      ev.preventDefault()
+      zoomTo(ppmRef.current * Math.exp(-ev.deltaY * (ev.deltaMode ? 0.05 : 0.004)), ev.clientX - el.getBoundingClientRect().left)
     }
     el.addEventListener('wheel', wheel, { passive: false })
     return () => {
