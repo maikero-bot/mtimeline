@@ -8,6 +8,7 @@ import { Detail } from './Detail'
 import { Down } from './Down'
 import { byId, events as all, LANES, matches, shown, TIERS, UNIVERSES, WORDS } from './timeline'
 import { pagesFrom } from './pages'
+import { appChooses, pickTheme, savedTheme, THEMES } from './themes'
 import type { Tier } from './types'
 
 const TIER_IDS = Object.keys(TIERS) as Tier[]
@@ -42,6 +43,7 @@ export function App() {
   const [route, setRoute] = useState(here)
   const [finding, setFinding] = useState(false)
   const box = useRef<HTMLFormElement>(null)
+  const [theme, setTheme] = useState(savedTheme)
 
   const events = useMemo(() => all.filter((e) => shown(e, { tiers, place })), [tiers, place])
   const found = useMemo(() => events.filter((e) => matches(e, query, decade)), [events, query, decade])
@@ -116,6 +118,12 @@ export function App() {
             <a key={p.name} href={p.href} aria-current={p.current ? 'page' : undefined}
               onClick={p.href === '#' ? (ev) => { ev.preventDefault(); close(); setRoute(null) } : undefined}>{p.name}</a>
           ))}
+          {!appChooses() && (
+            <select className="btn theme" aria-label="Colors" value={theme} onChange={(ev) => { setTheme(ev.target.value); pickTheme(ev.target.value) }}>
+              <option value="">Black, white and red</option>
+              {THEMES.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
+            </select>
+          )}
         </nav>
         <form ref={box} className="search" role="search" onSubmit={(ev) => { ev.preventDefault(); if (route) box.current?.querySelector<HTMLElement>('.found a')?.click(); else if (first) { select(first.id); setFinding(false) } }}>
           <label htmlFor="q" className="sr-only">Search: {EVERY ? 'character, creator, title or event' : WORDS.search}</label>
@@ -166,7 +174,7 @@ export function App() {
       </main>
       {!route && <footer>
         <span role="status">{found.length === 0 ? `No ${WORDS.many} match. Try another name or fewer filters.` : found.length === all.length ? `${all.length} ${WORDS.many}` : `${found.length} of ${all.length} ${WORDS.many}`}</span>
-        <span>{narrow ? `Placed by cover date. ${site.footnote}` : `Placed by cover date. Scroll or drag to move, Ctrl and scroll to zoom, Shift and scroll for lower lanes. ${site.footnote}`}</span>
+        <span>{narrow ? `Placed by cover date. ${site.footnote}` : `Placed by cover date. The filled part of a bar is when it ran. Scroll or drag to move, Ctrl and scroll to zoom, Shift and scroll for lower lanes. ${site.footnote}`}</span>
       </footer>}
     </div>
   )

@@ -22,6 +22,10 @@ npm run deploy     # scripts/deploy.sh: builds the latest main and puts it live 
 
 The pages are built from the same components. What differs is in the `site.ts` of `src/marvel`, `src/dc` and `src/vertigo`: names, wording, lanes, marks, universes, sources and data. The build picks one of them through the `site` import (see `vite.config.ts`). To change the design, change the shared code, and every page follows.
 
+## Colors
+
+The default is black, white and red, and follows the device. The other themes are in `src/themes.ts`, and a test checks that their text can be read. New parts of a page should use only the color variables at the top of `src/app.css`. A reader app that shows the site can choose the theme through `window.comicReader.getTheme()`, and the site's own list is then hidden.
+
 ## The Marvel data
 
 Everything on the timeline comes from `src/events.json`. To add or fix an event, edit that file, keep it sorted by start month, and run `npm test`. `src/types.ts` describes each field.

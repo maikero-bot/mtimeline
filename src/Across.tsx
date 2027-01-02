@@ -38,8 +38,8 @@ const TRAY = 940
 /** Same as .event in app.css, to measure labels before they are drawn. */
 const FONTS = { company: '600 15px Jost, Futura, sans-serif', line: '500 15px Jost, Futura, sans-serif', minor: '400 15px Jost, Futura, sans-serif' }
 const TAG_FONT = '600 11px Jost, Futura, sans-serif'
-/** Half the circle that marks an event's first month. */
-const R = 8
+/** Room before an event's name, inside its bar. */
+const INSET = 8
 const smooth = (): ScrollBehavior => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth')
 
 interface Saved {
@@ -252,7 +252,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
       const status = statusOf(e)
       ctx.font = TAG_FONT
       const tag = status ? ctx.measureText(STATUS[status]).width + 18 : 0
-      return [e.id, Math.ceil(name + tag) + 2 * R + 14 + PLUS]
+      return [e.id, Math.ceil(name + tag) + INSET + 6 + PLUS]
     }))
   }, [events, fontTick])
 
@@ -266,7 +266,7 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
           const w = widths.get(e.id)!
           return { e, x, bar, w, shift: Math.min(0, worldW - 4 - x - w) }
         })
-        const boxes = items.map((i) => ({ id: i.e.id, x0: i.x + i.shift - R, x1: Math.max(i.x + i.bar, i.x + i.shift - R + i.w) })).sort((a, b) => a.x0 - b.x0)
+        const boxes = items.map((i) => ({ id: i.e.id, x0: i.x + i.shift, x1: Math.max(i.x + i.bar, i.x + i.shift + i.w) })).sort((a, b) => a.x0 - b.x0)
         return { id, items, ...pack(boxes, 8) }
       })
       .filter((l) => l.items.length)
@@ -451,30 +451,35 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
                 </button>
               </h2>
               <div className="rows" inert={shut} style={{ width: SPAN * ppm, height: l.count * row + (at ? trayH : 0) }}>
-                {l.items.map(({ e, x, bar, w, shift }) => (
+                {l.items.map(({ e, x, bar, w, shift }) => {
+                  const status = statusOf(e)
+                  const label = <><span>{e.name}</span>{status && <em className="tag">{STATUS[status]}</em>}</>
+                  const about = `${e.name}, ${dateLabel(e)}${status ? `, ${STATUS[status].toLowerCase()}` : ''}`
+                  const left = x + shift
+                  const full = Math.max(w, bar - shift)
+                  return (
                   <Fragment key={e.id}>
                   <button
                     type="button"
                     data-id={e.id}
                     className={`event ${e.tier}${hits.has(e.id) ? '' : ' dim'}`}
                     aria-pressed={selected === e.id}
-                    title={`${e.name}, ${dateLabel(e)}${statusOf(e) ? `, ${STATUS[statusOf(e)!].toLowerCase()}` : ''}`}
-                    aria-label={`${e.name}, ${dateLabel(e)}${statusOf(e) ? `, ${STATUS[statusOf(e)!].toLowerCase()}` : ''}`}
-                    style={{ left: x + shift - R, top: topIn(l, e.id), width: w - PLUS }}
+                    title={about}
+                    aria-label={about}
+                    style={{ left, top: topIn(l, e.id), width: full }}
                     onClick={() => onSelect(e.id)}
                   >
-                    <i className={e.startBasis === 'year' || e.startBasis === 'none' || statusOf(e) === 'announced' ? 'loose' : ''} style={{ left: R - 1 - shift, width: bar }} />
-                    <b />
-                    <span>{e.name}</span>
-                    {statusOf(e) && <em className="tag">{STATUS[statusOf(e)!]}</em>}
+                    {label}
+                    {/* The months it ran are filled in. The name is drawn again there, in the color that shows on the filling. */}
+                    <i className={e.startBasis === 'year' || e.startBasis === 'none' || status === 'announced' ? 'loose' : ''} style={{ left: -shift, width: bar }} aria-hidden="true"><u style={{ left: shift }}>{label}</u></i>
                   </button>
                   <button
                     type="button"
-                    className={`plus${hits.has(e.id) ? '' : ' dim'}`}
+                    className={`plus${hits.has(e.id) ? '' : ' dim'}${bar - shift >= full - 6 ? ` on ${e.tier}` : ''}${selected === e.id ? ' picked' : ''}`}
                     aria-expanded={at?.e === e}
                     aria-label={`Issues of ${e.name}`}
                     title={at?.e === e ? 'Hide issues' : 'Show issues'}
-                    style={{ left: x + shift - R + w - PLUS, top: topIn(l, e.id) }}
+                    style={{ left: left + full - PLUS, top: topIn(l, e.id) }}
                     onClick={() => setOpened(at?.e === e ? null : e.id)}
                   >
                     <svg width="9" height="9" viewBox="0 0 9 9" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d={at?.e === e ? 'M0 4.5h9' : 'M0 4.5h9M4.5 0v9'} /></svg>
@@ -485,7 +490,8 @@ export function Across({ ref, events, hits, selected, onSelect }: Props) {
                     </div>
                   )}
                   </Fragment>
-                ))}
+                  )
+                })}
               </div>
             </section>
             )

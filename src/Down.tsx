@@ -35,7 +35,7 @@ export function Down({ ref, events, selected, onSelect }: Props) {
             {list.map((e) => (
               <li key={e.id}>
                 <button type="button" data-id={e.id} className={`stop ${e.tier}`} aria-pressed={selected === e.id} onClick={() => onSelect(e.id)}>
-                  <Mark lane={laneOf(e)} size={e.tier === 'company' ? 38 : 28} />
+                  <Mark lane={laneOf(e)} size={28} />
                   <strong>{e.name}</strong>
                   {statusOf(e) && <b className="tag">{STATUS[statusOf(e)!]}</b>}
                   <span>{dateLabel(e)}</span>
