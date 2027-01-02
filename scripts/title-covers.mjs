@@ -1,8 +1,9 @@
 // Finds the cover of the first issue of every Vertigo, Marvel and DC title on Comic Vine.
 //
-//   COMIC_VINE_KEY=... node scripts/title-covers.mjs <titles folder> <cache folder> [most requests per resource]
+//   COMIC_VINE_KEY=... node scripts/title-covers.mjs <titles folder> <cache folder> [most requests per resource] [Metron's first issues]
 //
 // The titles folder holds the site's own lists, marvel.json and dc.json (/data/marvel/titles.json and so on).
+// Metron's list fills the gaps: metron-first-issues.json, a list of {company, id, series, began, number, cover, image}.
 // Writes src/vertigo/covers.json and scripts/comics/covers/marvel.json and dc.json. Everything Comic Vine
 // answers is kept in the cache folder, so the script can be stopped and run again. It asks for 100 records at
 // a time, and Comic Vine allows 200 requests per resource an hour. The key is never printed or saved.
@@ -10,7 +11,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 
 const key = process.env.COMIC_VINE_KEY
-const [folder, cache, most = '190'] = process.argv.slice(2)
+const [folder, cache, most = '190', metron] = process.argv.slice(2)
 if (!key || !folder || !cache) {
   console.error('Set COMIC_VINE_KEY, and give the titles folder and a cache folder.')
   process.exit(1)
@@ -67,7 +68,7 @@ const bare = (s) => s.replace(/\s*\((\d{4}|\w+ series|prose novella)\)$/, '')
 const months = (ym) => Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5, 7))
 
 const SETS = {
-  vertigo: { publisher: 'dc', out: 'src/vertigo/covers.json', titles: read(join(root, 'src/vertigo/titles.json')).map((t) => ({ id: t.id, name: bare(t.name), year: Number(t.start.slice(0, 4)), month: Number(t.start.slice(5, 7)) || 0, count: 0 })) },
+  vertigo: { publisher: 'dc', out: 'src/vertigo/covers.json', titles: read(join(root, 'src/vertigo/titles.json')).map((t) => ({ id: t.id, name: bare(t.name), year: Number(t.start.slice(0, 4)), month: Number(t.start.slice(5, 7)) || 0, count: 0, from: /#(\d+)/.exec(t.core[0] ?? '')?.[1] })) },
 }
 for (const p of ['marvel', 'dc']) SETS[p] = { publisher: p, out: `scripts/comics/covers/${p}.json`, titles: read(join(folder, `${p}.json`)).map(([id, name, year, month, , , count]) => ({ id, name, year, month, count })) }
 
@@ -114,22 +115,74 @@ const firsts = Object.values(SETS).flatMap((s) => s.titles.flatMap((t) => (t.vol
 const issues = await records('issues', firsts.filter((id) => !known.has(id)), 'id,image,issue_number,cover_date,site_detail_url',
   (i) => ({ number: i.issue_number, date: i.cover_date, image: i.image?.medium_url, page: i.site_detail_url }))
 
+// A series that joined Vertigo in the middle needs the first issue it had there, not its first ever. Some Marvel
+// and DC titles are also only part of a longer volume on Comic Vine: starts.json gives their first number.
+const starts = read(join(folder, 'starts.json'), {})
+for (const p of ['marvel', 'dc']) for (const t of SETS[p].titles) if (!t.volume) t.from = starts[t.id]
+const midway = join(cache, 'midway.json')
+const middles = read(midway, {})
+try {
+  for (const t of Object.values(SETS).flatMap((s) => s.titles)) {
+    if (!(Number(t.from) > 1)) continue
+    t.volume = undefined
+    if (!(t.id in middles)) {
+      const could = t.could.filter((id) => volumes[id] && volumes[id].year <= t.year && volumes[id].count >= (t.count || 5))
+      if (!could.length) continue
+      const got = await get('issues', { filter: `volume:${could.join('|')},issue_number:${t.from}`, field_list: 'id,image,issue_number,cover_date,site_detail_url', limit: '100' })
+      const far = (i) => (i.cover_date ? Math.abs(months(i.cover_date) - t.year * 12 - t.month) : 99)
+      const i = got.filter((i) => far(i) <= 4).sort((a, b) => far(a) - far(b))[0]
+      middles[t.id] = i ? i.id : null
+      if (i) issues[i.id] = { number: i.issue_number, date: i.cover_date, image: i.image?.medium_url, page: i.site_detail_url }
+      writeFileSync(midway, JSON.stringify(middles))
+      writeFileSync(join(cache, 'issues.json'), JSON.stringify(issues))
+    }
+    if (middles[t.id]) t.volume = { first: middles[t.id] }
+  }
+} catch (err) {
+  console.log(err instanceof Limit ? 'midway: reached the hourly limit.' : err.message)
+}
+
 const BLANK = /6373148-blank\.png$/
+const second = new Map()
+const firstsThere = metron ? read(metron) : []
+for (const m of Array.isArray(firstsThere) ? firstsThere : Object.values(firstsThere).find(Array.isArray)) {
+  if (!m.image) continue
+  const k = `${m.company} ${tight(m.series)}`
+  second.set(k, [...(second.get(k) ?? []), m])
+}
+/** Metron's first issue of a title. Its list has collected editions too, so the month has to be close. */
+function fromMetron(publisher, t) {
+  const far = (m) => (t.month ? Math.abs(months(m.cover) - t.year * 12 - t.month) : Math.abs(Number(m.cover.slice(0, 4)) - t.year) * 12)
+  const m = (second.get(`${publisher} ${tight(t.name)}`) ?? []).filter((m) => Math.abs(m.began - t.year) <= 1 && far(m) <= 3).sort((a, b) => far(a) - far(b))[0]
+  return m && { issue: `${t.name} #${m.number}`, image: m.image, page: 'https://metron.cloud/' }
+}
+
+const missing = []
 for (const [name, s] of Object.entries(SETS)) {
   const out = {}
-  const n = { 'no volume': 0, 'not asked yet': 0, 'no image': 0, 'wrong date': 0, 'from events': 0 }
-  for (const t of s.titles) {
-    if (!t.volume) { n['no volume']++; continue }
+  const n = { 'no volume': 0, 'not asked yet': 0, 'no image': 0, 'wrong date': 0, 'from events': 0, 'from Metron': 0 }
+  /** A cover from Comic Vine, or why there is none. */
+  const look = (t) => {
+    if (!t.volume) return 'no volume'
     const had = known.get(t.volume.first)
-    if (had) { out[t.id] = { issue: had.issue, image: had.image, page: had.page }; n['from events']++; continue }
+    if (had) { n['from events']++; return { issue: had.issue, image: had.image, page: had.page } }
     const i = issues[t.volume.first]
-    if (i === undefined) { n['not asked yet']++; continue }
-    if (!i?.image || BLANK.test(i.image)) { n['no image']++; continue }
-    if (i.date && t.month && Math.abs(months(i.date) - (t.year * 12 + t.month)) > 6) { n['wrong date']++; continue }
-    out[t.id] = { issue: i.number ? `${t.name} #${i.number}` : t.name, image: i.image, page: i.page }
+    if (i === undefined) return 'not asked yet'
+    if (!i?.image || BLANK.test(i.image)) return 'no image'
+    if (i.date && t.month && Number(i.date.slice(0, 4)) !== t.year && Math.abs(months(i.date) - (t.year * 12 + t.month)) > 6) return 'wrong date'
+    return { issue: i.number ? `${t.name} #${i.number}` : t.name, image: i.image, page: i.page }
+  }
+  for (const t of s.titles) {
+    const found = look(t)
+    if (typeof found === 'object') { out[t.id] = found; continue }
+    const other = Number(t.from) > 1 ? undefined : fromMetron(s.publisher, t)
+    if (other) { out[t.id] = other; n['from Metron']++; continue }
+    n[found]++
+    missing.push([name, t.id, t.name, t.year, t.could.length, found])
   }
   const path = join(root, s.out)
   mkdirSync(join(path, '..'), { recursive: true })
   writeFileSync(path, `{\n${Object.entries(out).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`)
   console.log(`${name}: ${Object.keys(out).length} of ${s.titles.length} covers.`, n)
 }
+writeFileSync(join(cache, 'missing.json'), JSON.stringify(missing))
