@@ -13,10 +13,10 @@ export interface Theme {
 /** Next to the default, which is black, white and red and follows the device. Text has a contrast of at least 7 to 1, soft text and accent 4.5. */
 export const THEMES: Theme[] = [
   { id: 'classic', name: 'Classic', dark: true, paper: '#10131b', ink: '#e6e8ef', soft: '#9aa3ba', hair: '#30374c', accent: '#f2d35c' },
-  { id: 'navy-gold', name: 'Navy and gold', dark: true, paper: '#0d1b3d', ink: '#f4c95d', soft: '#bd9f55', hair: '#474645', accent: '#fff6dc' },
-  { id: 'forest-cream', name: 'Forest and cream', dark: true, paper: '#12372a', ink: '#fbf0d3', soft: '#c3c4aa', hair: '#4c6554', accent: '#f0c35e' },
-  { id: 'plum-peach', name: 'Plum and peach', dark: true, paper: '#35142f', ink: '#ffc9a8', soft: '#cf9e8b', hair: '#68414d', accent: '#fff1e6' },
-  { id: 'teal-coral', name: 'Teal and coral', dark: true, paper: '#04292e', ink: '#ff9d84', soft: '#c3816f', hair: '#434644', accent: '#ffe3da' },
+  { id: 'navy-gold', name: 'Navy and gold', dark: true, paper: '#0d1b3d', ink: '#f4c95d', soft: '#bd9f55', hair: '#4a546e', accent: '#fff6dc' },
+  { id: 'forest-cream', name: 'Forest and cream', dark: true, paper: '#12372a', ink: '#fbf0d3', soft: '#c3c4aa', hair: '#4d695f', accent: '#f0c35e' },
+  { id: 'plum-peach', name: 'Plum and peach', dark: true, paper: '#35142f', ink: '#ffc9a8', soft: '#cf9e8b', hair: '#684f63', accent: '#fff1e6' },
+  { id: 'teal-coral', name: 'Teal and coral', dark: true, paper: '#04292e', ink: '#ffb09c', soft: '#c39082', hair: '#435e62', accent: '#ffe3da' },
   { id: 'cream-oxblood', name: 'Cream and oxblood', dark: false, paper: '#fbf1e0', ink: '#6d1220', soft: '#8f484e', hair: '#d8b9b0', accent: '#c4263a' },
   { id: 'mint-pine', name: 'Mint and pine', dark: false, paper: '#e2f3e8', ink: '#0f3d3a', soft: '#426964', hair: '#adc6bc', accent: '#0b7a5c' },
 ]
@@ -30,7 +30,9 @@ export function wear(theme: Theme | null, root = document.documentElement) {
     if (color && /^#[0-9a-f]{6}$/i.test(color)) root.style.setProperty(name, color)
     else root.style.removeProperty(name)
   }
-  root.style.colorScheme = theme ? (theme.dark ? 'dark' : 'light') : ''
+  // The build turns light-dark() into something that follows color-scheme in app.css, but not one set here.
+  if (theme) root.dataset.paper = theme.dark ? 'dark' : 'light'
+  else delete root.dataset.paper
 }
 
 /** A reader app that shows this page can choose the theme. Older versions of it can't. */
