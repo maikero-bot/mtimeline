@@ -85,19 +85,6 @@ export function Flow({ ref, groups, seriesOf, tagOf, narrow, label, selected, on
   }
   useImperativeHandle(ref, () => ({ go }))
 
-  // The wheel moves through time, as on the events timeline.
-  useEffect(() => {
-    const el = box.current!
-    if (narrow) return
-    const on = (ev: WheelEvent) => {
-      if (ev.ctrlKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return
-      ev.preventDefault()
-      el.scrollLeft += ev.deltaMode === 1 ? ev.deltaY * 30 : ev.deltaY
-    }
-    el.addEventListener('wheel', on, { passive: false })
-    return () => el.removeEventListener('wheel', on)
-  }, [narrow])
-
   return (
     <div className="flow">
       <div ref={box} className={`shelf ${narrow ? 'tall' : 'wide'}`} tabIndex={0} role="region" aria-label={label}>

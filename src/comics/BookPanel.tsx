@@ -20,11 +20,11 @@ export function Book({ book: [id, sid, number, year, month], series, of, page = 
         <button type="button" className="btn square" onClick={onClose} aria-label="Close details">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" strokeWidth="2.5" /></svg>
         </button>
-        <h2>{hasReader() ? <button type="button" className="open" onClick={() => openComic(series, number)}>{name}</button> : name}</h2>
+        <h2>{hasReader() ? <button type="button" className="open" onClick={() => openComic(series, number, year)}>{name}</button> : name}</h2>
         <p>{month ? `${MONTHS[month - 1]} ` : ''}{year}</p>
       </div>
       <div className="data">
-        {hasReader() && <p className="mb-3"><button type="button" className="btn" onClick={() => openComic(series, number)}>Read this comic</button></p>}
+        {hasReader() && <p className="mb-3"><button type="button" className="btn" onClick={() => openComic(series, number, year)}>Read this comic</button></p>}
         {imprint && <p className="kind">{imprint}</p>}
         {about?.names.map((n) => <p key={n} className="summary">{n}</p>)}
         {about?.sale && <p className="kind">On sale {/-\d\d-\d\d$/.test(about.sale) ? day(about.sale) : about.sale}</p>}

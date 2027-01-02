@@ -95,7 +95,7 @@ function One({ id, list, at, narrow, range, source }: OneProps) {
   if (!person) return <p className="empty">{failed || <>No author is at this address. <a href="#">See all authors</a>.</>}</p>
   const titles = new Set(picked.map((b) => b[1])).size
   const [first, last] = [picked[0][3], picked.at(-1)![3]]
-  const show = (b: Book) => { setOpen(b); openComic(person.series[b[1]], b[2]) }
+  const show = (b: Book) => { setOpen(b); openComic(person.series[b[1]], b[2], b[3]) }
   return (
     <>
       <div className="comics person">

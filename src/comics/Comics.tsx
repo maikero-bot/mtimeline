@@ -76,7 +76,7 @@ export function Comics({ route, narrow, search }: { route: ComicsRoute; narrow: 
   const have = [...new Set(groups.map((g) => g.year))]
   const first = have[0]
   const last = have.at(-1)
-  const show = (b: Book) => { setOpen(b); openComic(seriesOf(b), b[2]) }
+  const show = (b: Book) => { setOpen(b); openComic(seriesOf(b), b[2], b[3]) }
   const [year, month] = route.view === 'date' && route.at ? route.at.split('-').map(Number) : [range[1]]
   return (
     <>

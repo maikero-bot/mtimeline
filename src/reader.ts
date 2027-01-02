@@ -9,6 +9,8 @@ export interface Wanted {
   issue?: string
   /** The year of the series' first issue, or of this issue if that isn't known. */
   year?: number
+  /** When this issue came out, which tells apart series with one name. */
+  issueYear?: number
   /** The event it belongs to. Left out for a comic from the list of every comic. */
   eventName?: string
   eventStart?: number
