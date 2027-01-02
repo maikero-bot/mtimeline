@@ -77,7 +77,7 @@ Left out on purpose: collected editions, softcover, deluxe or omnibus reissues o
 `src/storylines/` is the page of acclaimed runs. Each is a list of chapters, and each chapter a list of issues in reading order, across any number of series. `#<id>` shows a storyline as a timeline, `#<id>-list` as a list.
 
 - To add or change one, edit `scripts/storylines.json` and run `python3 scripts/storylines.py comics.sqlite` (the file that `extract.py` makes). It writes `src/storylines/stories.json` and stops when an issue doesn't exist. Issue facts come from the [Grand Comics Database](https://www.comics.org/), and the order of series that ran side by side is the order they went on sale.
-- The 12 runs were picked from [CBR's 2024 reader poll](https://www.cbr.com/2024-top-comic-books-runs-of-all-time-the-master-list/), which gives each its rank. The summaries are our own. Issues by other writers in the middle of a run are left out.
+- The runs with a `rank` were picked from [CBR's 2024 reader poll](https://www.cbr.com/2024-top-comic-books-runs-of-all-time-the-master-list/), which gives each its rank. The others were asked for. The summaries are our own. Issues by other writers in the middle of a run are left out.
 - Covers: `node scripts/covers.mjs --storylines`, with the wanted issues in `scripts/covers-wanted-storylines.json`.
 - Storylines that a reader makes are kept in their browser only (`localStorage`, key `timeline-storylines`). Share turns one into a link that holds all of it, and nothing is sent to a server. `#add-<publisher>-<series>[-<issue>]` puts a comic into one, which is what "Add to a storyline" on the other pages does.
 

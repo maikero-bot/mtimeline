@@ -1,5 +1,5 @@
 {
-  "about": "The Iconic Storylines. Each link is [series id in the Grand Comics Database, issues]. Links in a chapter marked byDate are mixed by the day they went on sale, each keeping its own order; on the same day, the first link goes first. Run scripts/storylines.py after a change. rank is the place in the poll that the page names.",
+  "about": "The Iconic Storylines. Each link is [series id in the Grand Comics Database, issues]. Links in a chapter marked byDate are mixed by the day they went on sale, each keeping its own order; on the same day, the first link goes first. Run scripts/storylines.py after a change. rank is the place in the poll that the page names, for a run that is in it.",
   "stories": [
     {
       "id": "hickman-fantastic-four",
@@ -177,6 +177,84 @@
         { "name": "Blackest Night", "byDate": true, "links": [[35917, "0"], [37545, "1-8"], [13519, "39-52"]] },
         { "name": "Brightest Day", "links": [[13519, "53-67"]] },
         { "name": "The New 52", "byDate": true, "links": [[60924, "1-12 0 13-20"], [68233, "1"]] }
+      ]
+    },
+    {
+      "id": "claremont-miller-wolverine",
+      "name": "Claremont and Miller’s Wolverine",
+      "by": "Chris Claremont and Frank Miller with Joe Rubinstein",
+      "summary": "Logan goes to Japan to win back Mariko, and is beaten and shamed by Mariko’s father. What follows, with ninja, an assassin named Yukio and a question of honor, is Wolverine’s first series alone.",
+      "chapters": [
+        { "name": "Japan", "links": [[2671, "1-4"]] }
+      ]
+    },
+    {
+      "id": "daredevil-born-again",
+      "name": "Daredevil: Born Again",
+      "by": "Frank Miller and David Mazzucchelli",
+      "summary": "Karen Page sells Daredevil’s name for a fix, and it reaches the Kingpin, who takes Matt Murdock’s life apart piece by piece. Then Matt gets up again.",
+      "chapters": [
+        { "name": "Born Again", "links": [[1636, "227-233"]] }
+      ]
+    },
+    {
+      "id": "batman-year-one",
+      "name": "Batman: Year One",
+      "by": "Frank Miller and David Mazzucchelli with Richmond Lewis",
+      "summary": "Bruce Wayne comes home to Gotham in the same month that Jim Gordon arrives to work for its crooked police. One year, told by both of them.",
+      "chapters": [
+        { "name": "Year One", "links": [[141, "404-407"]] }
+      ]
+    },
+    {
+      "id": "superman-for-all-seasons",
+      "name": "Superman for All Seasons",
+      "by": "Jeph Loeb and Tim Sale with Bjarne Hansen",
+      "summary": "Clark Kent leaves Smallville and becomes Superman over four seasons, each told by someone who knows him: Pa Kent, Lois Lane, Lex Luthor and Lana Lang.",
+      "chapters": [
+        { "name": "Spring to Winter", "links": [[6005, "1-4"]] }
+      ]
+    },
+    {
+      "id": "new-frontier",
+      "name": "DC: The New Frontier",
+      "by": "Darwyn Cooke with Dave Stewart",
+      "summary": "The heroes of the forties are gone, and the Cold War is on. Hal Jordan, J’onn J’onzz, Barry Allen and others find their way to one another as something old wakes up.",
+      "chapters": [
+        { "name": "The New Frontier", "links": [[11864, "1-6"]] }
+      ]
+    },
+    {
+      "id": "planet-hulk",
+      "name": "Planet Hulk to World War Hulk",
+      "by": "Greg Pak with Carlo Pagulayan, Aaron Lopresti, John Romita Jr., Gary Frank and others",
+      "summary": "Hulk’s friends shoot him into space. He lands on Sakaar as a slave, fights his way from the arena to the throne, loses everything, and comes back to Earth to make them pay.",
+      "chapters": [
+        { "name": "Planet Hulk", "byDate": true, "links": [[7053, "92-105"], [18653, "1"]] },
+        { "name": "World War Hulk", "byDate": true, "links": [[7053, "106-111"], [23801, "1"], [25238, "1-5"], [27809, "1"]] }
+      ]
+    },
+    {
+      "id": "fraction-hawkeye",
+      "name": "Fraction’s Hawkeye",
+      "by": "Matt Fraction with David Aja, Annie Wu, Javier Pulido, Francesco Francavilla and others",
+      "summary": "What Clint Barton does when not being an Avenger: buys the building to save the neighbors from the landlords in tracksuits, adopts a dog, and lets Kate Bishop down.",
+      "rank": 42,
+      "chapters": [
+        { "name": "My Life as a Weapon", "links": [[67545, "1-5"]] },
+        { "name": "Little Hits", "links": [[67545, "6-11"]] },
+        { "name": "L.A. Woman and Rio Bravo", "byDate": true, "links": [[67545, "12-22"], [75684, "1"]] }
+      ]
+    },
+    {
+      "id": "coates-black-panther",
+      "name": "Coates’s Black Panther",
+      "by": "Ta-Nehisi Coates with Brian Stelfreeze, Chris Sprouse, Leonard Kirk, Daniel Acuña and others",
+      "summary": "Wakanda rises against its own king, and T’Challa has to ask what a king is for. Then its gods go missing, and far away among the stars another Wakanda has built an empire.",
+      "chapters": [
+        { "name": "A Nation Under Our Feet", "links": [[99295, "1-12"]] },
+        { "name": "Avengers of the New World", "byDate": true, "links": [[99295, "13-18 166-172"], [113420, "1-6"]] },
+        { "name": "The Intergalactic Empire of Wakanda", "links": [[124623, "1-25"]] }
       ]
     }
   ]
