@@ -20,15 +20,15 @@ const comics: Plugin = {
 
 // One set of components, and a page for each mode. Tests without a mode use the Marvel one.
 export default defineConfig(({ mode }) => {
-  const page = mode === 'home' || mode === 'dc' || mode === 'image' || mode === 'vertigo' ? mode : 'marvel'
-  const html = { home: 'index.html', marvel: 'marvel/index.html', dc: 'dc/index.html', image: 'image/index.html', vertigo: 'dc/vertigo/index.html' }[page]
+  const page = mode === 'home' || mode === 'dc' || mode === 'image' || mode === 'vertigo' || mode === 'storylines' ? mode : 'marvel'
+  const html = { home: 'index.html', marvel: 'marvel/index.html', dc: 'dc/index.html', image: 'image/index.html', vertigo: 'dc/vertigo/index.html', storylines: 'storylines/index.html' }[page]
   return {
     base: './',
     plugins: [react(), tailwindcss(), comics],
-    resolve: { alias: { site: fileURLToPath(new URL(`./src/${page === 'home' ? 'marvel' : page}/site.ts`, import.meta.url)) } },
+    resolve: { alias: { site: fileURLToPath(new URL(`./src/${page === 'home' || page === 'storylines' ? 'marvel' : page}/site.ts`, import.meta.url)) } },
     // The home page is built first and clears dist. The others go next to it.
     build: { rollupOptions: { input: html }, emptyOutDir: page === 'home' },
     server: { open: `/${html.replace('index.html', '')}` },
-    test: { include: page === 'marvel' ? ['src/*.test.ts', 'src/comics/*.test.ts', 'src/home/*.test.ts'] : [`src/${page}/*.test.ts`] },
+    test: { include: page === 'marvel' ? ['src/*.test.ts', 'src/comics/*.test.ts', 'src/home/*.test.ts', 'src/storylines/*.test.ts'] : [`src/${page}/*.test.ts`] },
   }
 })
