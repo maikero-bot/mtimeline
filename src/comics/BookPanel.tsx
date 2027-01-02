@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react'
 import { hasReader } from '../reader'
 import { day } from './Comics'
 import { openComic } from './reading'
+import { addLink, company, storylines } from '../storylines/links'
 import { authorLink, fromMetron, issue, linkTo, MONTHS, type Book as TBook, type Issue, type Series } from './data'
 
 /** One comic: when it came out, who made it and who is in it. Every name leads to its own timeline. */
-export function Book({ book: [id, sid, number, year, month], series, onClose }: { book: TBook; series?: Series; onClose(): void }) {
+export function Book({ book: [id, sid, number, year, month], series, of, page = '', onClose }: { book: TBook; series?: Series; /** On a page of no one publisher: whose comic it is, and the address of their page. */ of?: string; page?: string; onClose(): void }) {
   const [about, setAbout] = useState<Issue | null>()
   useEffect(() => {
-    issue(id).then((i) => setAbout(i ?? null), () => setAbout(null))
+    issue(id, of).then((i) => setAbout(i ?? null), () => setAbout(null))
   }, [id])
   const [title, , imprint] = series ?? ['', 0]
   const name = `${title} ${/^\d/.test(number) ? '#' : ''}${number}`.trim()
@@ -31,17 +32,18 @@ export function Book({ book: [id, sid, number, year, month], series, onClose }: 
         {about && (
           <>
             <h3>Characters</h3>
-            {about.cast.length ? <Names kind="character" list={about.cast} /> : <p>The database doesn’t list any for this comic.</p>}
-            {about.credits.map(([part, who]) => <div key={part}><h3>{part}</h3><Names kind={part === 'Writer' ? 'author' : 'creator'} list={who} /></div>)}
+            {about.cast.length ? <Names page={page} kind="character" list={about.cast} /> : <p>The database doesn’t list any for this comic.</p>}
+            {about.credits.map(([part, who]) => <div key={part}><h3>{part}</h3><Names page={page} kind={part === 'Writer' ? 'author' : 'creator'} list={who} /></div>)}
           </>
         )}
-        <p className="mt-4"><a href={linkTo('title', String(sid))}>Every issue of {title}</a></p>
+        <p className="mt-4"><a href={page + linkTo('title', String(sid))}>Every issue of {title}</a></p>
+        <p className="mt-1"><a href={`${page ? '' : storylines()}${addLink(company(of), sid, id)}`}>Add to a storyline</a></p>
         <p className="mt-3">{fromMetron(id) ? <>From <a href="https://metron.cloud/">Metron</a>, under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</> : <a href={`https://www.comics.org/issue/${id}/`}>This comic in the Grand Comics Database</a>}</p>
       </div>
     </aside>
   )
 }
 
-const Names = ({ kind, list }: { kind: 'character' | 'creator' | 'author'; list: [id: string, name: string][] }) => (
-  <ul className="names">{list.map(([id, name]) => <li key={id || name}>{id ? <a href={kind === 'author' ? authorLink(id) : linkTo(kind, id)}>{name}</a> : name}</li>)}</ul>
+const Names = ({ page, kind, list }: { page: string; kind: 'character' | 'creator' | 'author'; list: [id: string, name: string][] }) => (
+  <ul className="names">{list.map(([id, name]) => <li key={id || name}>{id ? <a href={page + (kind === 'author' ? authorLink(id) : linkTo(kind, id))}>{name}</a> : name}</li>)}</ul>
 )

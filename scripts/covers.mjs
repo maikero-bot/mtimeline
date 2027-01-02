@@ -1,6 +1,7 @@
-// Finds one cover per event on Comic Vine and writes src/covers.json, or src/dc/covers.json with --dc.
+// Finds one cover per event on Comic Vine and writes src/covers.json, src/dc/covers.json with --dc, or
+// src/storylines/covers.json with --storylines.
 //
-//   COMIC_VINE_KEY=... node scripts/covers.mjs [--dc] [event-id ...]
+//   COMIC_VINE_KEY=... node scripts/covers.mjs [--dc | --storylines] [event-id ...]
 //
 // The key is read from the environment and never printed or saved. Found covers are kept, so the
 // script can be stopped and run again. Comic Vine allows 200 requests per resource an hour.
@@ -12,10 +13,11 @@ if (!key) {
   process.exit(1)
 }
 const dc = process.argv.includes('--dc')
-const OUT = new URL(dc ? '../src/dc/covers.json' : '../src/covers.json', import.meta.url)
-const wanted = JSON.parse(readFileSync(new URL(dc ? './covers-wanted-dc.json' : './covers-wanted.json', import.meta.url), 'utf8'))
+const lines = process.argv.includes('--storylines')
+const OUT = new URL(lines ? '../src/storylines/covers.json' : dc ? '../src/dc/covers.json' : '../src/covers.json', import.meta.url)
+const wanted = JSON.parse(readFileSync(new URL(lines ? './covers-wanted-storylines.json' : dc ? './covers-wanted-dc.json' : './covers-wanted.json', import.meta.url), 'utf8'))
 const covers = JSON.parse(readFileSync(OUT, 'utf8'))
-const only = process.argv.slice(2).filter((a) => a !== '--dc')
+const only = process.argv.slice(2).filter((a) => !a.startsWith('--'))
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 const norm = (s) => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^the /, '')
 const month = (ym) => Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5, 7))
@@ -69,7 +71,7 @@ async function volumes(series) {
   // A filter splits on commas, colons and bars, so search by the longest plain part of the name.
   const parts = series.split(/[,:|]/).map((s) => s.trim()).sort((a, b) => b.length - a.length)
   const bare = parts[0].replace(/^The /, '')
-  const same = (list) => list.filter((v) => norm(v.name) === norm(series) && (dc ? /dc comics|vertigo|wildstorm|milestone|impact|black label/i : /marvel|epic|icon/i).test(v.publisher?.name ?? ''))
+  const same = (list) => list.filter((v) => norm(v.name) === norm(series) && (lines ? /marvel|dc comics|vertigo/i : dc ? /dc comics|vertigo|wildstorm|milestone|impact|black label/i : /marvel|epic|icon/i).test(v.publisher?.name ?? ''))
   const found = same(await search(bare.length < 5 ? parts[0] : bare))
   // Comic Vine may put the colon elsewhere, so try the other part too.
   return found.length || parts.length < 2 ? found : same(await search(parts[1]))

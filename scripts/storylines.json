@@ -1,0 +1,183 @@
+{
+  "about": "The Iconic Storylines. Each link is [series id in the Grand Comics Database, issues]. Links in a chapter marked byDate are mixed by the day they went on sale, each keeping its own order; on the same day, the first link goes first. Run scripts/storylines.py after a change. rank is the place in the poll that the page names.",
+  "stories": [
+    {
+      "id": "hickman-fantastic-four",
+      "name": "Hickman’s Fantastic Four",
+      "by": "Jonathan Hickman with Dale Eaglesham, Steve Epting and others",
+      "summary": "Reed Richards sets out to solve everything, and finds a council of Reeds who already tried. The family loses one of its own, starts the Future Foundation and ends up in a war that runs through time. It also plants ideas that come back in Hickman’s Avengers.",
+      "rank": 13,
+      "chapters": [
+        { "name": "The Bridge", "links": [[34456, "1-5"]] },
+        { "name": "Solve Everything", "links": [[11218, "570-578"]] },
+        { "name": "Three", "links": [[11218, "579-588"]] },
+        { "name": "The Future Foundation", "links": [[56740, "1-11"]] },
+        { "name": "Forever", "byDate": true, "links": [[62349, "600-604"], [56740, "12-16"]] },
+        { "name": "All Hope Lies in Doom", "byDate": true, "links": [[62349, "605-611"], [56740, "17-23"]] }
+      ]
+    },
+    {
+      "id": "hickman-avengers",
+      "name": "Hickman’s Avengers to Secret Wars",
+      "by": "Jonathan Hickman with Jerome Opeña, Steve Epting, Mike Deodato, Stefano Caselli, Esad Ribić and others",
+      "summary": "The Avengers grow into a team the size of a world while the Illuminati secretly decide which other Earths have to die. Both books meet in Infinity, break apart in Time Runs Out, and end the Marvel Universe in Secret Wars.",
+      "rank": 26,
+      "chapters": [
+        { "name": "Avengers World and Everything Dies", "byDate": true, "links": [[70263, "1-13"], [70463, "1-6"]] },
+        { "name": "Infinity", "byDate": true, "links": [[70263, "14-23"], [75977, "1-6"], [70463, "7-12"]] },
+        { "name": "Rogue Planet and Other Worlds", "byDate": true, "links": [[70263, "24-34"], [70463, "13-23"]] },
+        { "name": "Time Runs Out", "byDate": true, "links": [[70463, "24-33"], [70263, "35-44"]] },
+        { "name": "Secret Wars", "links": [[88997, "1-9"]] }
+      ]
+    },
+    {
+      "id": "claremont-x-men",
+      "name": "Claremont’s X-Men",
+      "by": "Chris Claremont with Dave Cockrum, John Byrne, Paul Smith, John Romita Jr., Marc Silvestri, Jim Lee and others",
+      "summary": "Sixteen years with one writer. A new, international team turns a book of reprints into Marvel’s biggest, by way of the Dark Phoenix Saga, Days of Future Past, the Brood, the Mutant Massacre and Inferno.",
+      "rank": 10,
+      "chapters": [
+        { "name": "The New Team", "links": [[2249, "1"], [1576, "94-107"]] },
+        { "name": "Phoenix and Days of Future Past", "links": [[1576, "108-128"], [1951, "3"], [1576, "129-139"], [1951, "4"], [1576, "140-141"], [2605, "142-143"]] },
+        { "name": "The Brood and the Morlocks", "byDate": true, "links": [[2605, "144-175"], [1951, "5-7"], [2671, "1-4"]] },
+        { "name": "The Trial of Magneto", "byDate": true, "links": [[2605, "176-209"], [1951, "8-9"]] },
+        { "name": "Mutant Massacre to Inferno", "byDate": true, "links": [[2605, "210-243"], [1951, "10-12"]] },
+        { "name": "Scattered and Reunited", "byDate": true, "links": [[2605, "244-279"], [1951, "13-14"], [4254, "1-3"]] }
+      ]
+    },
+    {
+      "id": "morrison-new-x-men",
+      "name": "Morrison’s New X-Men",
+      "by": "Grant Morrison with Frank Quitely, Ethan Van Sciver, Igor Kordey, Phil Jimenez, Chris Bachalo, Marc Silvestri and others",
+      "summary": "Sixteen million mutants die in an afternoon, and Charles Xavier opens the school to the world. Cassandra Nova, a student riot, the secret of Weapon Plus and a last look at the future follow.",
+      "rank": 29,
+      "chapters": [
+        { "name": "E Is for Extinction", "links": [[9855, "114-116"], [16586, ""]] },
+        { "name": "Imperial", "links": [[9855, "117-126"]] },
+        { "name": "New Worlds", "links": [[9855, "127-133"]] },
+        { "name": "Riot at Xavier’s", "links": [[9855, "134-138"]] },
+        { "name": "Murder at the Mansion", "links": [[9855, "139-141"]] },
+        { "name": "Assault on Weapon Plus", "links": [[9855, "142-145"]] },
+        { "name": "Planet X", "links": [[9855, "146-150"]] },
+        { "name": "Here Comes Tomorrow", "links": [[9855, "151-154"]] }
+      ]
+    },
+    {
+      "id": "simonson-thor",
+      "name": "Simonson’s Thor",
+      "by": "Walter Simonson with Sal Buscema and others",
+      "summary": "An alien with a horse’s face picks up the hammer, and a fire giant forges a sword to end everything. Four years that put the myth back into Thor, with a frog along the way.",
+      "rank": 8,
+      "chapters": [
+        { "name": "Beta Ray Bill and Surtur", "links": [[1749, "337-353"]] },
+        { "name": "After the War", "byDate": true, "links": [[1749, "354-355 357-369 371-382"], [3007, "1-4"]] }
+      ]
+    },
+    {
+      "id": "miller-daredevil",
+      "name": "Miller’s Daredevil",
+      "by": "Frank Miller with Klaus Janson and David Mazzucchelli",
+      "summary": "Miller arrives as the artist, takes over the writing and turns Daredevil into a crime book, with Elektra, Bullseye, the Kingpin and the Hand. Born Again then takes everything away from Matt Murdock.",
+      "rank": 2,
+      "chapters": [
+        { "name": "Miller Draws", "links": [[1636, "158-161 163-167"]] },
+        { "name": "Elektra", "links": [[1636, "168-182"]] },
+        { "name": "After Elektra", "links": [[1636, "183-191"]] },
+        { "name": "Born Again", "links": [[1636, "226-233"]] }
+      ]
+    },
+    {
+      "id": "bendis-daredevil",
+      "name": "Bendis and Maleev’s Daredevil",
+      "by": "Brian Michael Bendis and Alex Maleev",
+      "summary": "A newspaper tells the world who Daredevil is. Matt Murdock denies it, sues, fights back and makes himself the new Kingpin of Hell’s Kitchen.",
+      "rank": 23,
+      "chapters": [
+        { "name": "Underboss and Out", "links": [[6026, "26-40"]] },
+        { "name": "Lowlife and Hardcore", "links": [[6026, "41-50"]] },
+        { "name": "The King of Hell’s Kitchen", "links": [[6026, "56-65"]] },
+        { "name": "Golden Age and Decalogue", "links": [[6026, "66-75"]] },
+        { "name": "The Murdock Papers", "links": [[6026, "76-81"]] }
+      ]
+    },
+    {
+      "id": "brubaker-captain-america",
+      "name": "Brubaker’s Captain America",
+      "by": "Ed Brubaker with Steve Epting, Mike Perkins, Butch Guice and others",
+      "summary": "A Soviet assassin turns out to be Bucky Barnes. Steve Rogers is shot on the courthouse steps, Bucky takes up the shield, and a spy story runs for eight years.",
+      "rank": 40,
+      "chapters": [
+        { "name": "The Winter Soldier", "links": [[12466, "1-14"]] },
+        { "name": "Red Menace and Civil War", "byDate": true, "links": [[12466, "15-24"], [17391, "1"], [21352, "1"]] },
+        { "name": "The Death of Captain America", "links": [[12466, "25-42"]] },
+        { "name": "Reborn", "byDate": true, "links": [[12466, "43-50 600-601"], [37907, "1-6"]] },
+        { "name": "Bucky Barnes, Captain America", "byDate": true, "links": [[40952, "1"], [12466, "602-615 615.1 616-619"]] },
+        { "name": "Two Soldiers", "byDate": true, "links": [[59241, "1-19"], [63067, "1-14"]] }
+      ]
+    },
+    {
+      "id": "moore-swamp-thing",
+      "name": "Moore’s Swamp Thing",
+      "by": "Alan Moore with Stephen Bissette, John Totleben, Rick Veitch and others",
+      "summary": "He was never a man turned into a plant, but a plant that thought it was a man. From there the book goes through American horror, love, hell and outer space, and introduces John Constantine.",
+      "rank": 4,
+      "chapters": [
+        { "name": "The Anatomy Lesson", "byDate": true, "links": [[2636, "20-36"], [3000, "2"]] },
+        { "name": "American Gothic", "links": [[2636, "37-38"], [2999, "39-50"]] },
+        { "name": "Gotham and the Stars", "links": [[2999, "51-61 63-64"]] }
+      ]
+    },
+    {
+      "id": "gaiman-sandman",
+      "name": "Gaiman’s The Sandman",
+      "by": "Neil Gaiman with Sam Kieth, Mike Dringenberg, Jill Thompson, Marc Hempel and others",
+      "summary": "Dream of the Endless escapes after seventy years in a glass cage and puts a kingdom back together. The story is also about everyone else’s stories, and about whether someone like Dream can change.",
+      "rank": 5,
+      "chapters": [
+        { "name": "Preludes and Nocturnes", "links": [[3817, "1-8"]] },
+        { "name": "The Doll’s House", "links": [[3817, "9-16"]] },
+        { "name": "Dream Country", "links": [[3817, "17-20"]] },
+        { "name": "Season of Mists", "links": [[3817, "21-28"]] },
+        { "name": "Distant Mirrors", "links": [[3817, "29-31"], [4209, "1"]] },
+        { "name": "A Game of You", "links": [[3817, "32-37"]] },
+        { "name": "Convergence", "links": [[3817, "38-40"]] },
+        { "name": "Brief Lives", "links": [[3817, "41-49"]] },
+        { "name": "Ramadan", "links": [[3817, "50"]] },
+        { "name": "Worlds’ End", "links": [[3817, "51-56"]] },
+        { "name": "The Kindly Ones", "links": [[3817, "57-69"]] },
+        { "name": "The Wake", "links": [[3817, "70-75"]] }
+      ]
+    },
+    {
+      "id": "morrison-batman",
+      "name": "Morrison’s Batman",
+      "by": "Grant Morrison with Andy Kubert, Tony S. Daniel, Frank Quitely, Cameron Stewart, Chris Burnham and others",
+      "summary": "Everything that ever happened to Batman counts, and a son named Damian comes with it. Batman falls in R.I.P., comes back through time, and builds an army against Leviathan.",
+      "rank": 11,
+      "chapters": [
+        { "name": "Batman and Son", "links": [[141, "655-658 663-669"]] },
+        { "name": "The Resurrection of Ra’s al Ghul", "links": [[141, "670-671"]] },
+        { "name": "Batman R.I.P.", "links": [[141, "672-683"]] },
+        { "name": "Batman and Robin", "byDate": true, "links": [[36683, "1-16"], [141, "700-702"], [48356, "1-6"]] },
+        { "name": "Batman Incorporated", "links": [[53347, "1"], [53178, "1-8"], [62576, "1"]] },
+        { "name": "Leviathan", "byDate": true, "links": [[65550, "1-3 0 4-10 12-13"]] }
+      ]
+    },
+    {
+      "id": "johns-green-lantern",
+      "name": "Johns’s Green Lantern",
+      "by": "Geoff Johns with Ethan Van Sciver, Ivan Reis, Doug Mahnke and others",
+      "summary": "Hal Jordan comes back, Sinestro raises an army of fear, and it turns out there is a corps for every color of the spectrum. Then the dead get up. Nine years that made Green Lantern the center of DC.",
+      "rank": 12,
+      "chapters": [
+        { "name": "Rebirth", "links": [[11336, "1-6"]] },
+        { "name": "No Fear", "links": [[13519, "1-20"]] },
+        { "name": "The Sinestro Corps War", "links": [[25360, "1"], [13519, "21-25"]] },
+        { "name": "Secret Origin and Rage of the Red Lanterns", "byDate": true, "links": [[13519, "26-38"], [32345, "1"]] },
+        { "name": "Blackest Night", "byDate": true, "links": [[35917, "0"], [37545, "1-8"], [13519, "39-52"]] },
+        { "name": "Brightest Day", "links": [[13519, "53-67"]] },
+        { "name": "The New 52", "byDate": true, "links": [[60924, "1-12 0 13-20"], [68233, "1"]] }
+      ]
+    }
+  ]
+}

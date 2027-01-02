@@ -6,8 +6,13 @@ import { byId } from './timeline'
 const secret = byId.get('secret-wars-2015')!
 const civil = byId.get('civil-war-2006')!
 
-test('an event asks for its own title', () => {
-  expect(wanted(civil)).toEqual({ title: 'Civil War', year: 2006, eventName: 'Civil War', eventStart: 2006, eventEnd: 2007, role: 'event' })
+test('an event asks for its first main issue', () => {
+  expect(wanted(civil)).toEqual({ title: 'Civil War', issue: '1', year: 2006, eventName: 'Civil War', eventStart: 2006, eventEnd: 2007, role: 'tie-in' })
+  expect(wanted(byId.get('mutant-massacre-1986')!)).toMatchObject({ issue: expect.any(String), eventName: 'Mutant Massacre', role: 'tie-in' })
+})
+
+test('an event without known issues asks for its own title', () => {
+  expect(wanted({ ...civil, id: 'x', core: ['Civil War'] })).toEqual({ title: 'Civil War', year: 2006, eventName: 'Civil War', eventStart: 2006, eventEnd: 2007, role: 'event' })
 })
 
 test('a tie-in asks for the series of its own time, not an older one with the same name', () => {

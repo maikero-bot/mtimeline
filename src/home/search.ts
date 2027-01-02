@@ -4,6 +4,7 @@ import dc from '../dc/events.json'
 import marvel from '../events.json'
 import type { Group, Row } from '../Found'
 import { PUBLISHERS } from '../pages'
+import { NAMED } from '../storylines/named'
 import type { ComicEvent } from '../types'
 import vertigo from '../vertigo/titles.json'
 
@@ -51,7 +52,8 @@ export async function search(query: string): Promise<{ groups: Group[]; missing:
     rows: hits.filter(({ h }) => h[0] === kind).map(({ h, p }: { h: Hit; p: { name: string; at: string } }) => (
       { href: `./${p.at}${linkTo(kind, h[1])}`, name: h[2], note: h[3], side: `${p.name}, ${countOf(h)}` })),
   })
-  const groups = [{ head: 'Events', rows: among(EVENTS, asked) }, of('character'), of('creator'), of('title'), { head: 'On the Vertigo timeline', rows: among(VERTIGO, asked) }]
+  const lines = NAMED.filter((s) => asked.every((a) => s.words.some((w) => w.startsWith(a)))).map((s): Row => ({ href: `./storylines/#${s.id}`, name: s.name, side: s.side }))
+  const groups = [{ head: 'Events', rows: among(EVENTS, asked) }, of('character'), of('creator'), of('title'), { head: 'Iconic Storylines', rows: lines }, { head: 'On the Vertigo timeline', rows: among(VERTIGO, asked) }]
   const first = (g: Group) => Number(g.rows.some((r) => exact(r.name)))
   return { groups: groups.filter((g) => g.rows.length).sort((a, b) => first(b) - first(a)), missing }
 }

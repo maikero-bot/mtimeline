@@ -466,3 +466,116 @@ footer [role='status'] { font-weight: 600; }
   .first-cover figcaption { margin-top: 4px; line-height: 1.25; }
   .first-cover figcaption span { display: none; }
 }
+
+/* Storylines: each on one scale of years, with a line for every series in it. */
+.lines-page { flex: 1; min-width: 0; overflow: hidden auto; border-top: 2px solid var(--ink); scrollbar-width: thin; }
+.lines-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding: 14px 20px 10px; }
+.lines-head h2 { font-size: 24px; }
+.lines-head p { flex: 1 1 300px; color: var(--soft); }
+.lines-page section + section { margin-top: 18px; }
+a.btn { display: inline-flex; align-items: center; text-decoration: none; }
+.line-scale { position: sticky; top: 0; z-index: 2; height: 30px; padding: 0 20px 0 598px; background: var(--paper); border-bottom: 1px solid var(--ink); }
+.line-scale .track { position: relative; height: 100%; }
+.line-scale span { position: absolute; padding-left: 5px; font-size: 14px; line-height: 30px; }
+.line-row { display: grid; grid-template-columns: 50px 370px 110px minmax(0, 1fr); column-gap: 16px; align-items: center; height: 84px; margin: 0 20px; text-decoration: none; border-bottom: 1px solid var(--hair); }
+.line-row:hover b { color: var(--red); }
+.line-row:focus-visible { outline-offset: -2px; }
+.line-row .thumb { width: 46px; height: 70px; background: var(--faint); border: 1px solid var(--ink); }
+.line-row img { width: 100%; height: 100%; object-fit: cover; }
+.line-row .who { min-width: 0; }
+.line-row b { display: block; font-size: 19px; font-weight: 500; line-height: 1.25; }
+.line-row .who span { display: -webkit-box; overflow: hidden; font-size: 14px; line-height: 1.3; color: var(--soft); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.line-row .when { font-size: 15px; line-height: 1.35; }
+.line-row .when span { display: block; }
+.line-row .track { position: relative; height: 100%; }
+.line-row u { position: absolute; inset-block: 0; border-left: 1px solid var(--hair); }
+.line-row i { position: absolute; min-width: 3px; max-height: 22px; background: var(--ink); }
+.line-row:hover i { background: var(--red); }
+.choose { display: grid; justify-items: start; gap: 10px; padding: 6px 20px 24px; }
+.choose small { margin-left: 8px; color: inherit; }
+.code { display: grid; justify-items: start; gap: 8px; max-width: 760px; margin-top: 10px; }
+.lines-page .code { padding: 0 20px 24px; }
+textarea { display: block; width: 100%; padding: 8px 10px; font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--ink); border-radius: 0; resize: vertical; }
+.code textarea { font-size: 14px; word-break: break-all; }
+
+.line-about { display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 24px; }
+.line-about figure { flex: none; width: 128px; margin: 4px 0 0; }
+.line-about figure img { display: block; width: 100%; border: 1px solid var(--ink); }
+.line-about figcaption { margin-top: 5px; font-size: 14px; line-height: 1.25; }
+.line-about > div { flex: 1; min-width: 0; }
+.line-about h2 { margin: 2px 0 4px; }
+.line-about .summary { margin: 4px 0; font-size: 17px; }
+
+.line-about .jump { margin-top: 8px; }
+
+/* One storyline: a lane per series, and a red thread from each issue to the next. */
+.thread { flex: 1; min-height: 0; overflow: auto; border-top: 1px solid var(--ink); scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
+.thread-head { position: sticky; top: 0; z-index: 4; background: var(--paper); border-bottom: 1px solid var(--ink); }
+.thread-head .corner { z-index: 2; border-right: 1px solid var(--ink); }
+.thread-head b { position: absolute; top: 0; height: 28px; font-size: 15px; font-weight: 600; line-height: 28px; white-space: nowrap; background: var(--faint); border-right: 1px solid var(--ink); }
+/* The name stays in sight while its chapter is. */
+.thread-head b span { position: sticky; display: inline-block; max-width: 100%; padding: 0 8px; overflow: hidden; text-overflow: ellipsis; vertical-align: top; }
+.thread-head .date { position: absolute; top: 30px; white-space: nowrap; }
+.thread-head strong { display: block; height: 22px; font-size: 18px; font-weight: 400; line-height: 22px; }
+.thread-head .date small { position: absolute; top: 21px; left: 0; font-size: 14px; line-height: 20px; color: var(--soft); }
+.thread-lane { position: absolute; inset-inline: 0; border-bottom: 1px solid var(--hair); }
+.thread-lane h3 { position: sticky; left: 0; z-index: 3; display: flex; flex-direction: column; justify-content: center; height: 100%; margin: 0; padding: 0 12px; font-size: 15px; font-weight: 500; line-height: 1.2; background: var(--ink); color: var(--paper); border: 0; }
+.thread-lane h3 span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.thread-lane h3 small { font-size: 14px; font-weight: 400; }
+.thread svg { position: absolute; top: 0; fill: none; stroke: var(--red); stroke-width: 3px; pointer-events: none; }
+.thread ol button { position: absolute; z-index: 1; font-size: 14px; font-weight: 500; text-align: center; white-space: nowrap; background: var(--paper); border: 1px solid var(--ink); cursor: pointer; }
+.thread ol button:is(:hover, [aria-pressed='true']) { color: var(--paper); background: var(--red); border-color: var(--red); }
+.links > li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.links > li + li { margin-top: 4px; }
+.links > li > span { flex: 0 0 200px; line-height: 1.25; }
+.links .numbers { flex: 1 1 200px; }
+
+.maker { flex: 1; min-width: 0; overflow: hidden auto; border-top: 2px solid var(--ink); }
+.maker-sides { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0 48px; padding: 0 20px 40px; }
+.maker h3 { margin-top: 12px; }
+.maker label { display: block; margin-top: 12px; font-size: 15px; }
+.maker :is(input.btn, select.btn) { padding: 0; font-size: 16px; border-width: 0 0 1px; }
+.maker input.btn { display: block; width: 100%; }
+.maker input.btn:hover { background: var(--paper); color: var(--ink); }
+.maker input::placeholder { color: var(--soft); opacity: 1; }
+.maker label textarea { margin-top: 4px; }
+.finder li { border-bottom: 1px solid var(--hair); }
+.finder li button { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; width: 100%; padding: 9px 0; line-height: 1.3; text-align: left; cursor: pointer; }
+.finder li button:hover { color: var(--red); }
+.finder li b { font-weight: 500; }
+.finder li span { font-size: 14px; color: var(--soft); }
+.finder .more { min-height: 44px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.range { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 14px; padding: 12px 14px 14px; border: 1px solid var(--ink); border-top: 3px solid var(--red); }
+.range p { flex: 1 0 100%; }
+.range label { margin: 0; }
+.range select { max-width: 190px; }
+.chapter { margin-top: 12px; }
+.chapter > div { display: flex; gap: 12px; }
+.chapter > p { padding: 10px 0; color: var(--soft); }
+.chapter li { display: flex; align-items: center; gap: 6px; padding: 7px 0; line-height: 1.3; border-bottom: 1px solid var(--hair); }
+.chapter li span { flex: 1; min-width: 0; }
+.chapter li small { display: block; font-size: 14px; color: var(--soft); }
+.chapter .square { width: 40px; min-height: 40px; font-size: 18px; }
+.chapter-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+@media (max-width: 1100px) {
+  .line-row { grid-template-columns: 50px 270px 110px minmax(0, 1fr); }
+  .line-scale { padding-left: 498px; }
+}
+@media (max-width: 760px) {
+  .lines-head { padding-inline: 16px; }
+  .lines-page .code, .choose { padding-inline: 16px; }
+  .line-row { grid-template: auto auto 26px / 50px 1fr; gap: 0 14px; height: auto; margin: 0 16px; padding: 12px 0; }
+  .line-row .thumb { grid-row: 1 / 4; align-self: start; }
+  .line-row .when { display: flex; gap: 10px; color: var(--soft); }
+  .line-row .track { height: 22px; margin-top: 4px; }
+  /* The page scrolls as one, with the story's own text at the top. */
+  .comics.scrolls { display: block; overflow: hidden auto; }
+  .scrolls .works { overflow: visible; }
+  .line-about { display: block; }
+  .line-about figure { float: right; width: 92px; margin-left: 12px; }
+  .line-about .jump { clear: both; padding-top: 6px; }
+  .links > li > span { flex-basis: 100%; margin-top: 6px; }
+  .maker-sides { grid-template-columns: minmax(0, 1fr); padding-inline: 16px; }
+  .chapter .square { width: 44px; min-height: 44px; }
+}

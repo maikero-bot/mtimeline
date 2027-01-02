@@ -7,6 +7,7 @@ import { Across, type TimelineHandle } from './Across'
 import { Detail } from './Detail'
 import { Down } from './Down'
 import { byId, events as all, LANES, matches, shown, TIERS, UNIVERSES, WORDS } from './timeline'
+import { useNarrow } from './narrow'
 import { Top } from './Top'
 import type { Tier } from './types'
 
@@ -19,17 +20,6 @@ const FINDS = all.length ? 'Character, author, title or event' : 'Character, aut
 const fromHash = () => {
   const id = location.hash.slice(1)
   return byId.has(id) ? id : null
-}
-
-function useNarrow() {
-  const q = useMemo(() => matchMedia('(max-width: 760px)'), [])
-  const [narrow, setNarrow] = useState(q.matches)
-  useEffect(() => {
-    const on = () => setNarrow(q.matches)
-    q.addEventListener('change', on)
-    return () => q.removeEventListener('change', on)
-  }, [q])
-  return narrow
 }
 
 export function App() {
