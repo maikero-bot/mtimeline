@@ -1,4 +1,5 @@
 import { site } from 'site'
+import type { Cover } from '../types'
 
 /** A published comic: database id, series id, number, year, month (0 if the source gives none), and for a creator's list, the parts they had. */
 export type Book = [id: number, series: number, number: string, year: number, month: number, parts?: string]
@@ -97,6 +98,9 @@ export async function entity(kind: Kind, id: string): Promise<Entity | undefined
 /** Comics that only Metron has carry its id plus this. Keep in step with OWN in scripts/comics/metron.py. */
 export const fromMetron = (id: number) => id >= 50_000_000
 export const issue = async (id: number) => (await load<Record<string, Issue>>(`issue/${groupOf(String(id))}`))?.[id]
+
+/** The cover of a title's first issue, where one was found. */
+export const coverOf = async (id: string) => (await load<Record<string, Cover>>(`cover/${groupOf(id)}`))?.[id]
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 /** Books in one stretch of time, such as a month. `books` is missing until its year has arrived. */

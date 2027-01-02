@@ -3,7 +3,9 @@ import { site } from 'site'
 import { coreRuns, issuesOf, type Run } from './issues'
 import { Mark } from './Mark'
 import { laneOf } from './timeline'
-import type { ComicEvent } from './types'
+import type { Cover as Art, ComicEvent } from './types'
+
+export const creditOf = (cover: Art) => (/^https:\/\/metron\.cloud\//.test(cover.page) ? 'Metron' : 'Comic Vine')
 
 /** A name with no numbers after it is one comic. */
 const count = (runs: Run[]) => runs.reduce((n, r) => n + Math.max(1, r.numbers.length), 0)
@@ -17,7 +19,7 @@ export function Cover({ event: e }: { event: ComicEvent }) {
   if (cover && !lost) return (
     <figure className="cover">
       <img src={cover.image} alt={`Cover of ${cover.issue}`} onError={() => setLost(true)} />
-      <figcaption>{cover.issue}. Cover from <a href={cover.page}>{/^https:\/\/metron\.cloud\//.test(cover.page) ? 'Metron' : 'Comic Vine'}</a>.</figcaption>
+      <figcaption>{cover.issue}. Cover from <a href={cover.page}>{creditOf(cover)}</a>.</figcaption>
     </figure>
   )
   const main = count(coreRuns(e))
