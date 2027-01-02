@@ -1,11 +1,16 @@
 import { expect, test } from 'vitest'
-import { pagesFrom } from './pages'
+import { pagesFrom, PUBLISHERS } from './pages'
 
 test('links climb out of the page they are on', () => {
-  expect(pagesFrom('', false).map((p) => p.href)).toEqual(['#', './dc/', '#titles', './dc/#titles', './image/#titles', './dc/vertigo/'])
-  expect(pagesFrom('dc/', true).map((p) => p.href)).toEqual(['../', '#', '../#titles', '#titles', '../image/#titles', '../dc/vertigo/'])
-  expect(pagesFrom('dc/vertigo/', false).map((p) => p.href)).toEqual(['../../', '../../dc/', '../../#titles', '../../dc/#titles', '../../image/#titles', '#'])
+  expect(pagesFrom('', false).map((p) => p.href)).toEqual(['#', './marvel/#titles', './dc/#titles', './image/#titles', './dc/vertigo/', './marvel/', './dc/'])
+  expect(pagesFrom('dc/', true).map((p) => p.href)).toEqual(['../', '../marvel/#titles', '#titles', '../image/#titles', '../dc/vertigo/', '../marvel/', '#'])
+  expect(pagesFrom('dc/vertigo/', false).map((p) => p.href)).toEqual(['../../', '../../marvel/#titles', '../../dc/#titles', '../../image/#titles', '#', '../../marvel/', '../../dc/'])
 })
 test('one page is the current one', () => {
-  expect(pagesFrom('dc/', true).filter((p) => p.current).map((p) => p.name)).toEqual(['All DC'])
+  expect(pagesFrom('', false).filter((p) => p.current).map((p) => p.name)).toEqual(['All'])
+  expect(pagesFrom('dc/', true).filter((p) => p.current).map((p) => p.name)).toEqual(['DC'])
+  expect(pagesFrom('marvel/', false).filter((p) => p.current).map((p) => p.name)).toEqual(['Marvel Events'])
+})
+test('the home page searches every publisher that has all its comics here', () => {
+  expect(PUBLISHERS.map((p) => p.at)).toEqual(['marvel/', 'dc/', 'image/'])
 })

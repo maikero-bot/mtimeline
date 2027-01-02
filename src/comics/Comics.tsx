@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { site } from 'site'
 import { Author, Authors, Elsewhere } from './Authors'
 import { Book as BookPanel } from './BookPanel'
@@ -10,7 +10,7 @@ import { hasReader } from '../reader'
 import { Titles } from './Titles'
 
 /** Every title, every comic by month, or only those of one character, creator or title. */
-export function Comics({ route, narrow }: { route: Route; narrow: boolean }) {
+export function Comics({ route, narrow, search }: { route: Route; narrow: boolean; search: ReactNode }) {
   const [index, setIndex] = useState<Index>()
   const [failed, setFailed] = useState(false)
   const [one, setOne] = useState<Entity | null>()
@@ -113,6 +113,7 @@ export function Comics({ route, narrow }: { route: Route; narrow: boolean }) {
             {route.view === 'creator' && one && written(one.books, true).length > 0 && <a className="aside" href={authorLink(route.id)}>Only what they wrote</a>}
             {!titles && !author && route.view !== 'authors' && route.view !== 'date' && <label>Year <select className="btn" value="" onChange={(ev) => flow.current?.go(Number(ev.target.value))}><option value="" disabled>Go to</option>{have.map((y) => <option key={y}>{y}</option>)}</select></label>}
             {route.view === 'all' && <MonthPick onPick={(m) => (location.hash = `all-${m}`)} years={have} />}
+            {search}
           </div>
         </div>
         {route.view === 'authors' ? <Authors narrow={narrow} range={range} /> : author && one ? <Author key={`${author.id} ${author.list} ${reprints}`} id={author.id} name={one.name} list={author.list} at={author.at} books={wrote} series={one.series} narrow={narrow} range={range} selected={open?.[0]} onOpen={show} />

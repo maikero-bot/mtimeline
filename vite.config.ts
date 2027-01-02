@@ -18,17 +18,17 @@ const comics: Plugin = {
   },
 }
 
-// One set of components, four pages. `--mode dc`, `--mode image` and `--mode vertigo` build or test those, anything else the Marvel one.
+// One set of components, and a page for each mode. Tests without a mode use the Marvel one.
 export default defineConfig(({ mode }) => {
-  const page = mode === 'dc' || mode === 'image' || mode === 'vertigo' ? mode : 'marvel'
-  const html = { marvel: 'index.html', dc: 'dc/index.html', image: 'image/index.html', vertigo: 'dc/vertigo/index.html' }[page]
+  const page = mode === 'home' || mode === 'dc' || mode === 'image' || mode === 'vertigo' ? mode : 'marvel'
+  const html = { home: 'index.html', marvel: 'marvel/index.html', dc: 'dc/index.html', image: 'image/index.html', vertigo: 'dc/vertigo/index.html' }[page]
   return {
     base: './',
     plugins: [react(), tailwindcss(), comics],
-    resolve: { alias: { site: fileURLToPath(new URL(`./src/${page}/site.ts`, import.meta.url)) } },
-    // Marvel is built first and clears dist. The others go next to it.
-    build: { rollupOptions: { input: html }, emptyOutDir: page === 'marvel' },
-    server: { open: page === 'marvel' ? undefined : `/${html.replace('index.html', '')}` },
-    test: { include: page === 'marvel' ? ['src/*.test.ts', 'src/comics/*.test.ts'] : [`src/${page}/*.test.ts`] },
+    resolve: { alias: { site: fileURLToPath(new URL(`./src/${page === 'home' ? 'marvel' : page}/site.ts`, import.meta.url)) } },
+    // The home page is built first and clears dist. The others go next to it.
+    build: { rollupOptions: { input: html }, emptyOutDir: page === 'home' },
+    server: { open: `/${html.replace('index.html', '')}` },
+    test: { include: page === 'marvel' ? ['src/*.test.ts', 'src/comics/*.test.ts', 'src/home/*.test.ts'] : [`src/${page}/*.test.ts`] },
   }
 })

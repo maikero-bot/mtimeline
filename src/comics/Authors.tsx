@@ -169,8 +169,6 @@ function Works({ narrow, at, books, series, selected, onOpen }: Pick<OneProps, '
   )
 }
 
-const PUBLISHERS: Record<string, string> = { marvel: 'Marvel', dc: 'DC', image: 'Image' }
-
 /** Links to the same author on the other publishers' pages, if they wrote there too. */
 export function Elsewhere({ id }: { id: string }) {
   const [also, setAlso] = useState<string[]>([])
@@ -183,7 +181,7 @@ export function Elsewhere({ id }: { id: string }) {
   }, [id])
   const pages = pagesFrom(site.at, true)
   return also.map((c) => {
-    const page = pages.find((p) => p.name === PUBLISHERS[c] || p.name === `All ${PUBLISHERS[c]}`)
-    return page && <Fragment key={c}><a href={page.href.split('#')[0] + authorLink(id)}>Their {PUBLISHERS[c]} comics</a> </Fragment>
+    const page = pages.find((p) => p.name.toLowerCase() === c)
+    return page && <Fragment key={c}><a href={page.href.split('#')[0] + authorLink(id)}>Their {page.name} comics</a> </Fragment>
   })
 }

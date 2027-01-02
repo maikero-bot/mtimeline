@@ -1,29 +1,25 @@
 /**
  * The switch at the top of every page. `all` is the part of a page that lists every comic, which opens
- * under an address of its own and needs no reload from the events of the same publisher.
+ * under an address of its own and needs no reload from the events of the same publisher. The home page
+ * searches the comics of each of those.
  */
 const PAGES = [
-  { name: 'Marvel Events', at: '' },
-  { name: 'DC Events', at: 'dc/' },
-  { name: 'All Marvel', at: '', all: true },
-  { name: 'All DC', at: 'dc/', all: true },
+  { name: 'All', at: '' },
+  { name: 'Marvel', at: 'marvel/', all: true },
+  { name: 'DC', at: 'dc/', all: true },
   { name: 'Image', at: 'image/', all: true },
   { name: 'Vertigo', at: 'dc/vertigo/' },
+  { name: 'Marvel Events', at: 'marvel/' },
+  { name: 'DC Events', at: 'dc/' },
 ]
-
-declare global {
-  interface Window {
-    /** Where the pages are in a preview, by name, since they aren't next to each other there. */
-    previewPages?: Record<string, string>
-  }
-}
+export const PUBLISHERS = PAGES.filter((p) => p.all).map(({ name, at }) => ({ name, at }))
 
 /** Links from the page at `here`, one of the addresses above. */
 export function pagesFrom(here: string, all: boolean) {
   const up = '../'.repeat(here.split('/').length - 1) || './'
   return PAGES.map((p) => ({
     name: p.name,
-    href: (p.at !== here && typeof window !== 'undefined' && window.previewPages?.[p.name]) || (p.at === here ? '' : up + p.at) + (p.all ? '#titles' : p.at === here ? '#' : ''),
+    href: (p.at === here ? '' : up + p.at) + (p.all ? '#titles' : p.at === here ? '#' : ''),
     current: p.at === here && !!p.all === all,
   }))
 }

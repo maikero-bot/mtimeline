@@ -7,8 +7,7 @@ import { Across, type TimelineHandle } from './Across'
 import { Detail } from './Detail'
 import { Down } from './Down'
 import { byId, events as all, LANES, matches, shown, TIERS, UNIVERSES, WORDS } from './timeline'
-import { pagesFrom } from './pages'
-import { appChooses, pickTheme, savedTheme, THEMES } from './themes'
+import { Top } from './Top'
 import type { Tier } from './types'
 
 const TIER_IDS = Object.keys(TIERS) as Tier[]
@@ -16,7 +15,7 @@ const TIER_IDS = Object.keys(TIERS) as Tier[]
 const EVERY = !site.titles
 /** A page without events, such as Image's, opens on the titles. */
 const here = () => (EVERY ? routeOf(location.hash) ?? (all.length ? null : { view: 'titles' as const }) : null)
-const FINDS = all.length ? 'Character, creator, title or event' : 'Character, creator or title'
+const FINDS = all.length ? 'Character, author, title or event' : 'Character, author or title'
 const fromHash = () => {
   const id = location.hash.slice(1)
   return byId.has(id) ? id : null
@@ -45,7 +44,6 @@ export function App() {
   const [route, setRoute] = useState(here)
   const [finding, setFinding] = useState(false)
   const box = useRef<HTMLFormElement>(null)
-  const [theme, setTheme] = useState(savedTheme)
 
   const events = useMemo(() => all.filter((e) => shown(e, { tiers, place })), [tiers, place])
   const found = useMemo(() => events.filter((e) => matches(e, query, decade)), [events, query, decade])
@@ -111,34 +109,26 @@ export function App() {
   }
   const flip = (t: Tier) => setTiers((now) => (now.includes(t) ? now.filter((x) => x !== t) : [...now, t]))
 
+  const search = (
+    <form ref={box} className="search" role="search" onSubmit={(ev) => { ev.preventDefault(); if (route) box.current?.querySelector<HTMLElement>('.found a')?.click(); else if (first) { select(first.id); setFinding(false) } }}>
+      <label htmlFor="q" className="sr-only">Search: {EVERY ? FINDS.toLowerCase() : WORDS.search}</label>
+      <input id="q" type="search" placeholder={EVERY ? FINDS : WORDS.search} autoComplete="off" value={query} onFocus={() => setFinding(true)} onChange={(ev) => { setQuery(ev.target.value); setFinding(true) }} />
+      {EVERY && finding && query.trim() && (
+        <div className="found">
+          {found.length > 0 && found.length < all.length && (
+            <section><h3>Events</h3><ul>{found.slice(0, 5).map((e) => <li key={e.id}><a href={`#${e.id}`} onClick={() => setFinding(false)}><b>{e.name}</b><span>{e.start.slice(0, 4)}</span></a></li>)}</ul></section>
+          )}
+          <Find query={query} onPick={() => setFinding(false)} />
+        </div>
+      )}
+    </form>
+  )
+
   return (
     <div className="flex h-full flex-col">
       <header>
-        <h1>{route ? `${site.publisher} comics timeline` : WORDS.heading}</h1>
-        <nav className="pages" aria-label="Timelines">
-          {pagesFrom(site.at, !!route).map((p) => (
-            <a key={p.name} href={p.href} aria-current={p.current ? 'page' : undefined}
-              onClick={p.href === '#' ? (ev) => { ev.preventDefault(); close(); setRoute(null) } : undefined}>{p.name}</a>
-          ))}
-          {!appChooses() && (
-            <select className="btn theme" aria-label="Colors" value={theme} onChange={(ev) => { setTheme(ev.target.value); pickTheme(ev.target.value) }}>
-              <option value="">Black, white and red</option>
-              {THEMES.map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}
-            </select>
-          )}
-        </nav>
-        <form ref={box} className="search" role="search" onSubmit={(ev) => { ev.preventDefault(); if (route) box.current?.querySelector<HTMLElement>('.found a')?.click(); else if (first) { select(first.id); setFinding(false) } }}>
-          <label htmlFor="q" className="sr-only">Search: {EVERY ? FINDS.toLowerCase() : WORDS.search}</label>
-          <input id="q" type="search" placeholder={EVERY ? FINDS : WORDS.search} autoComplete="off" value={query} onFocus={() => setFinding(true)} onChange={(ev) => { setQuery(ev.target.value); setFinding(true) }} />
-          {EVERY && finding && query.trim() && (
-            <div className="found">
-              {found.length > 0 && found.length < all.length && (
-                <section><h3>Events</h3><ul>{found.slice(0, 5).map((e) => <li key={e.id}><a href={`#${e.id}`} onClick={() => setFinding(false)}><b>{e.name}</b><span>{e.start.slice(0, 4)}</span></a></li>)}</ul></section>
-              )}
-              <Find query={query} onPick={() => setFinding(false)} />
-            </div>
-          )}
-        </form>
+        <Top heading={route ? `${site.publisher} comics timeline` : WORDS.heading} at={site.at} all={!!route} onSelf={() => { close(); setRoute(null) }} />
+        {narrow && !route && search}
         {narrow && !route && <button type="button" className="btn" aria-expanded={open} aria-controls="filters" onClick={() => setOpen(!open)}>Filters{filters > 0 && ` (${filters})`}</button>}
         {!narrow && !route && (
           <div className="chips zoom" role="group" aria-label="Zoom">
@@ -165,11 +155,12 @@ export function App() {
                 {Object.entries(UNIVERSES).slice(1).map(([id, name]) => <option key={id} value={`universe:${id}`}>{name}</option>)}
               </optgroup>
             </select>
+            {!narrow && search}
           </div>
         )}
       </header>
       <main className="relative flex min-h-0 flex-1">
-        {route ? <Comics route={route} narrow={narrow} /> : narrow ? <Down ref={line} events={found} selected={selected} onSelect={select} /> : (
+        {route ? <Comics route={route} narrow={narrow} search={search} /> : narrow ? <Down ref={line} events={found} selected={selected} onSelect={select} /> : (
           <Across ref={line} events={events} hits={hits} selected={selected} onSelect={select} />
         )}
         {!route && event && <Detail event={event} events={found} onSelect={select} onClose={close} />}
