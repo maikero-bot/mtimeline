@@ -2,9 +2,9 @@ import { expect, test } from 'vitest'
 import { pagesFrom, PUBLISHERS } from './pages'
 
 test('links climb out of the page they are on', () => {
-  expect(pagesFrom('', false).map((p) => p.href)).toEqual(['#', './marvel/#titles', './dc/#titles', './image/#titles', './dc/vertigo/', './marvel/', './dc/'])
-  expect(pagesFrom('dc/', true).map((p) => p.href)).toEqual(['../', '../marvel/#titles', '#titles', '../image/#titles', '../dc/vertigo/', '../marvel/', '#'])
-  expect(pagesFrom('dc/vertigo/', false).map((p) => p.href)).toEqual(['../../', '../../marvel/#titles', '../../dc/#titles', '../../image/#titles', '#', '../../marvel/', '../../dc/'])
+  expect(pagesFrom('', false).map((p) => p.href)).toEqual(['#', './marvel/#titles', './dc/#titles', './image/#titles', './dc/vertigo/', './storylines/', './marvel/', './dc/'])
+  expect(pagesFrom('dc/', true).map((p) => p.href)).toEqual(['../', '../marvel/#titles', '#titles', '../image/#titles', '../dc/vertigo/', '../storylines/', '../marvel/', '#'])
+  expect(pagesFrom('dc/vertigo/', false).map((p) => p.href)).toEqual(['../../', '../../marvel/#titles', '../../dc/#titles', '../../image/#titles', '#', '../../storylines/', '../../marvel/', '../../dc/'])
 })
 test('one page is the current one', () => {
   expect(pagesFrom('', false).filter((p) => p.current).map((p) => p.name)).toEqual(['All'])

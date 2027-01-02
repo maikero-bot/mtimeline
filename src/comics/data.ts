@@ -93,16 +93,16 @@ export function rank(list: Hit[], asked: string[]): Hit[] {
 /** Ids share a file in groups. Long lists have a file of their own, and the group says so with a 1. */
 const GROUP = 64
 export const groupOf = (id: string) => (/^\d+$/.test(id) ? String(Math.floor(Number(id) / GROUP)) : id.slice(0, 3))
-export async function entity(kind: Kind, id: string): Promise<Entity | undefined> {
-  const found = (await load<Record<string, Entity | 1>>(`${kind}/${groupOf(id)}`))?.[id]
-  return found === 1 ? load<Entity>(`${kind}/one-${id}`) : found
+export async function entity(kind: Kind, id: string, of?: string): Promise<Entity | undefined> {
+  const found = (await load<Record<string, Entity | 1>>(`${kind}/${groupOf(id)}`, of))?.[id]
+  return found === 1 ? load<Entity>(`${kind}/one-${id}`, of) : found
 }
 /** Comics that only Metron has carry its id plus this. Keep in step with OWN in scripts/comics/metron.py. */
 export const fromMetron = (id: number) => id >= 50_000_000
-export const issue = async (id: number) => (await load<Record<string, Issue>>(`issue/${groupOf(String(id))}`))?.[id]
+export const issue = async (id: number, of?: string) => (await load<Record<string, Issue>>(`issue/${groupOf(String(id))}`, of))?.[id]
 
 /** The cover of a title's first issue, where one was found. */
-export const coverOf = async (id: string) => (await load<Record<string, Cover>>(`cover/${groupOf(id)}`))?.[id]
+export const coverOf = async (id: string, of?: string) => (await load<Record<string, Cover>>(`cover/${groupOf(id)}`, of))?.[id]
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 /** Books in one stretch of time, such as a month. `books` is missing until its year has arrived. */

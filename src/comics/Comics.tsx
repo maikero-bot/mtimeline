@@ -9,6 +9,7 @@ import { openComic } from './reading'
 import { hasReader } from '../reader'
 import { TitleCover } from './TitleCover'
 import { Titles } from './Titles'
+import { addLink, company, storylines } from '../storylines/links'
 
 /** Every title, every comic by month, or only those of one character, creator or title. */
 export function Comics({ route, narrow, search }: { route: Route; narrow: boolean; search: ReactNode }) {
@@ -115,6 +116,7 @@ export function Comics({ route, narrow, search }: { route: Route; narrow: boolea
             {route.view === 'creator' && one && written(one.books, true).length > 0 && <a className="aside" href={authorLink(route.id)}>Only what they wrote</a>}
             {!titles && !author && route.view !== 'authors' && route.view !== 'date' && <label>Year <select className="btn" value="" onChange={(ev) => flow.current?.go(Number(ev.target.value))}><option value="" disabled>Go to</option>{have.map((y) => <option key={y}>{y}</option>)}</select></label>}
             {route.view === 'all' && <MonthPick onPick={(m) => (location.hash = `all-${m}`)} years={have} />}
+            {route.view === 'title' && one && <a className="aside" href={storylines() + addLink(company(), Number(route.id))}>Add to a storyline</a>}
             {search}
           </div>
         </div>
