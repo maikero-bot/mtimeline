@@ -1,10 +1,10 @@
-// Finds the cover of the first issue of every Vertigo, Marvel and DC title on Comic Vine.
+// Finds the cover of the first issue of every Vertigo, Marvel, DC and Image title on Comic Vine.
 //
 //   COMIC_VINE_KEY=... node scripts/title-covers.mjs <titles folder> <cache folder> [most requests per resource] [Metron's first issues]
 //
-// The titles folder holds the site's own lists, marvel.json and dc.json (/data/marvel/titles.json and so on).
+// The titles folder holds the site's own lists, marvel.json, dc.json and image.json (/data/marvel/titles.json and so on).
 // Metron's list fills the gaps: metron-first-issues.json, a list of {company, id, series, began, number, cover, image}.
-// Writes src/vertigo/covers.json and scripts/comics/covers/marvel.json and dc.json. Everything Comic Vine
+// Writes src/vertigo/covers.json and scripts/comics/covers/. Everything Comic Vine
 // answers is kept in the cache folder, so the script can be stopped and run again. It asks for 100 records at
 // a time, and Comic Vine allows 200 requests per resource an hour. The key is never printed or saved.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -70,15 +70,21 @@ const months = (ym) => Number(ym.slice(0, 4)) * 12 + Number(ym.slice(5, 7))
 const SETS = {
   vertigo: { publisher: 'dc', out: 'src/vertigo/covers.json', titles: read(join(root, 'src/vertigo/titles.json')).map((t) => ({ id: t.id, name: bare(t.name), year: Number(t.start.slice(0, 4)), month: Number(t.start.slice(5, 7)) || 0, count: 0, from: /#(\d+)/.exec(t.core[0] ?? '')?.[1] })) },
 }
-for (const p of ['marvel', 'dc']) SETS[p] = { publisher: p, out: `scripts/comics/covers/${p}.json`, titles: read(join(folder, `${p}.json`)).map(([id, name, year, month, , , count]) => ({ id, name, year, month, count })) }
+/** Comic Vine's publishers for each of ours: Top Cow and WildStorm, for one, have lists of their own. */
+const PUBLISHERS = { marvel: [31, 447], dc: [10, 708], image: [513, 606, 708, 9504] }
+for (const p of Object.keys(PUBLISHERS)) SETS[p] = { publisher: p, out: `scripts/comics/covers/${p}.json`, titles: read(join(folder, `${p}.json`)).map(([id, name, year, month, , , count]) => ({ id, name, year, month, count })) }
 
 mkdirSync(cache, { recursive: true })
 const names = {}
-for (const [p, id] of [['marvel', 31], ['dc', 10]]) {
-  const path = join(cache, `publisher-${p}.json`)
-  if (!existsSync(path)) writeFileSync(path, JSON.stringify((await get(`publisher/4010-${id}`, { field_list: 'volumes' })).volumes.map((v) => [v.id, v.name])))
+for (const [p, ids] of Object.entries(PUBLISHERS)) {
   const by = { tight: new Map(), loose: new Map() }
-  for (const [v, name] of read(path)) for (const [how, f] of [['tight', tight], ['loose', loose]]) {
+  const list = []
+  for (const id of ids) {
+    const path = join(cache, `publisher-${id}.json`)
+    if (!existsSync(path)) writeFileSync(path, JSON.stringify((await get(`publisher/4010-${id}`, { field_list: 'volumes' })).volumes.map((v) => [v.id, v.name])))
+    list.push(...read(path))
+  }
+  for (const [v, name] of list) for (const [how, f] of [['tight', tight], ['loose', loose]]) {
     const k = f(name)
     if (k) by[how].set(k, [...(by[how].get(k) ?? []), v])
   }
@@ -115,10 +121,10 @@ const firsts = Object.values(SETS).flatMap((s) => s.titles.flatMap((t) => (t.vol
 const issues = await records('issues', firsts.filter((id) => !known.has(id)), 'id,image,issue_number,cover_date,site_detail_url',
   (i) => ({ number: i.issue_number, date: i.cover_date, image: i.image?.medium_url, page: i.site_detail_url }))
 
-// A series that joined Vertigo in the middle needs the first issue it had there, not its first ever. Some Marvel
-// and DC titles are also only part of a longer volume on Comic Vine: starts.json gives their first number.
+// A series that joined Vertigo in the middle needs the first issue it had there, not its first ever. Some other
+// titles are also only part of a longer volume on Comic Vine: starts.json gives their first number.
 const starts = read(join(folder, 'starts.json'), {})
-for (const p of ['marvel', 'dc']) for (const t of SETS[p].titles) if (!t.volume) t.from = starts[t.id]
+for (const p of Object.keys(PUBLISHERS)) for (const t of SETS[p].titles) if (!t.volume) t.from = starts[t.id]
 const midway = join(cache, 'midway.json')
 const middles = read(midway, {})
 try {
