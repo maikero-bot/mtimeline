@@ -19,6 +19,10 @@ export type Title = [id: number, name: string, y1: number, m1: number, y2: numbe
 export interface Index {
   /** The day the source's copy was made. */
   asOf: string
+  /** The day the newer comics were last read from Metron. */
+  metron?: string
+  /** When the files were packed. */
+  made?: number
   /** Comics per month, January first, with those that have no known month at the end. `cast` is how many name their characters. */
   years: Record<string, { months: number[]; cast: number }>
 }
@@ -36,6 +40,12 @@ declare global {
 const company = site.publisher.toLowerCase()
 const kept = new Map<string, Promise<unknown>>()
 
+const get = (url: string, how?: RequestInit) => fetch(url, how).then((r) => {
+  if (r.status === 404) return undefined
+  if (!r.ok) throw new Error(`${r.status}`)
+  return r.json()
+})
+
 /** One packed file, or undefined when there is none under that name. */
 export function load<T>(key: string): Promise<T | undefined> {
   const path = `${company}/${key}`
@@ -43,11 +53,10 @@ export function load<T>(key: string): Promise<T | undefined> {
   if (!wait) {
     wait = window.comicsFile
       ? window.comicsFile(path)
-      : fetch(`/data/${path}.json`).then((r) => {
-          if (r.status === 404) return undefined
-          if (!r.ok) throw new Error(`${r.status}`)
-          return r.json()
-        })
+      : key === 'index'
+        ? get(`/data/${path}.json`, { cache: 'no-cache' })
+        // Files are kept for a day, under an address that changes with every update.
+        : load<Index>('index').then((i) => get(`/data/${path}.json?v=${i?.made ?? ''}`))
     // A failed request may work the next time.
     wait.catch(() => kept.delete(path))
     kept.set(path, wait)
@@ -85,6 +94,8 @@ export async function entity(kind: Kind, id: string): Promise<Entity | undefined
   const found = (await load<Record<string, Entity | 1>>(`${kind}/${groupOf(id)}`))?.[id]
   return found === 1 ? load<Entity>(`${kind}/one-${id}`) : found
 }
+/** Comics that only Metron has carry its id plus this. Keep in step with OWN in scripts/comics/metron.py. */
+export const fromMetron = (id: number) => id >= 50_000_000
 export const issue = async (id: number) => (await load<Record<string, Issue>>(`issue/${groupOf(String(id))}`))?.[id]
 
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']

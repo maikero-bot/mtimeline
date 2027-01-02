@@ -13,11 +13,11 @@ const issues = (n: number) => `${n} ${n === 1 ? 'issue' : 'issues'}`
 export function Cover({ event: e }: { event: ComicEvent }) {
   const [lost, setLost] = useState(false)
   const cover = site.covers[e.id]
-  // Comic Vine asks for a link back wherever its data is used.
+  // Each source gets a link back wherever its covers are used.
   if (cover && !lost) return (
     <figure className="cover">
       <img src={cover.image} alt={`Cover of ${cover.issue}`} onError={() => setLost(true)} />
-      <figcaption>{cover.issue}. Cover from <a href={cover.page}>Comic Vine</a>.</figcaption>
+      <figcaption>{cover.issue}. Cover from <a href={cover.page}>{/^https:\/\/metron\.cloud\//.test(cover.page) ? 'Metron' : 'Comic Vine'}</a>.</figcaption>
     </figure>
   )
   const main = count(coreRuns(e))
