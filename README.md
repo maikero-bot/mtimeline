@@ -68,10 +68,12 @@ The data comes from the [Grand Comics Database™](https://www.comics.org/) unde
 
 ```
 python3 scripts/comics/extract.py <database dump> comics.sqlite <date of the dump>
+python3 scripts/comics/metron.py comics.sqlite metron-issues.json   # comics newer than the dump
 python3 scripts/comics/pack.py comics.sqlite data/out     # npm run dev reads this folder too
 python3 scripts/comics/upload.py data/out                 # sends only what changed
 ```
 
+- Comics newer than the dump come from [Metron](https://metron.cloud), which is also under CC BY-SA 4.0 and must be named and linked. `metron.py` matches its series, characters and creators to the older ones. It learns from comics that both have, and otherwise goes by name: a bare name is the best known character who has it. About nine in ten names match correctly by name alone.
 - US editions in English. Collected editions, books other than graphic novels, and variant covers are left out.
 - A comic sits in its cover month, or only in its year when that is all the source has.
 - An appearance is a story that lists the character. Covers and reprints don't count. About a fifth of the comics have no character list.

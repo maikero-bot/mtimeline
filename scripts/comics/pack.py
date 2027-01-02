@@ -16,7 +16,7 @@ Every file is fetched whole, so each holds one thing a reader can ask for:
 
 src/comics/data.ts reads them. Keep the two in step.
 """
-import json, re, sqlite3, sys, unicodedata
+import json, re, sqlite3, sys, unicodedata, time
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -127,8 +127,8 @@ def pack(db, company, write):
         y['cast'] += bool(extra[b[0]]['cast'])
         shelf[b[3]]['books'].append(b)
         shelf[b[3]]['series'][b[1]] = series[b[1]]
-    as_of = db.execute("SELECT value FROM about WHERE key = 'asOf'").fetchone()[0]
-    write(f'{company}/index', {'asOf': as_of, 'years': {y: years[y] for y in sorted(years)}})
+    about = dict(db.execute('SELECT key, value FROM about'))
+    write(f'{company}/index', {'asOf': about['asOf'], 'made': int(time.time()), **({'metron': about['metron']} if 'metron' in about else {}), 'years': {y: years[y] for y in sorted(years)}})
     for y, s in shelf.items():
         s['books'].sort(key=lambda b: (b[4] or 13, words(series[b[1]][0]), b[1], b[0]))
         write(f'{company}/year/{y}', s)
