@@ -38,6 +38,8 @@ Most dates come from Wikipedia's [list of Marvel crossover events](https://en.wi
 
 `src/covers.json` holds one cover address per event, from [Comic Vine](https://comicvine.gamespot.com). To fill it, run `node scripts/covers.mjs` with `COMIC_VINE_KEY` set. The key stays on your machine and is never part of the site. Comic Vine allows non-commercial use only and asks for a link back.
 
+`node scripts/title-covers.mjs` finds the first issue's cover for every Vertigo, Marvel and DC title. It writes `src/vertigo/covers.json` and `scripts/comics/covers/`, and its first lines say how to run it. Comic Vine comes first, and Metron fills the gaps. `pack.py` puts the Marvel and DC ones next to the comics, and a title's page shows its cover. Metron holds no license for the cover images it shows.
+
 ## The DC data
 
 `src/dc/` holds the same files for DC: `events.json`, `issues.json` and `covers.json`. The fields mean the same.
