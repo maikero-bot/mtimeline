@@ -392,7 +392,7 @@ footer [role='status'] { font-weight: 600; }
 .tight .jump .pages { flex-wrap: nowrap; }
 
 /* Authors by last name, with a bar for every year that they wrote. Then one author's titles and issues. */
-.author-row { position: absolute; left: 0; right: 0; display: grid; grid-template-columns: 250px 110px 110px 90px 1fr; align-items: center; padding: 0 20px; font-size: 15px; text-decoration: none; }
+.author-row { position: absolute; left: 0; right: 0; display: grid; grid-template-columns: 230px 104px 106px 84px 140px 1fr; align-items: center; padding: 0 20px; font-size: 15px; text-decoration: none; }
 .author-row:hover { color: var(--red); }
 .author-row strong { overflow: hidden; padding-right: 14px; font-weight: 400; white-space: nowrap; text-overflow: ellipsis; }
 .author-row strong b { font-weight: 600; }
@@ -400,7 +400,7 @@ footer [role='status'] { font-weight: 600; }
 .author-row .track { position: relative; height: 100%; border-bottom: 1px solid var(--hair); }
 .author-row u { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--hair); }
 .author-row svg { position: absolute; inset: 3px 0 0; width: 100%; height: calc(100% - 3px); fill: currentColor; }
-.authors .az-head .track { margin-left: 560px; }
+.authors .az-head .track { margin-left: 664px; }
 .authors.narrow .az-head .track { margin-left: 0; }
 .authors.narrow .author-row { grid-template: 24px 26px / 1fr auto auto; gap: 0 10px; padding: 4px 16px 0; font-size: 14px; }
 .authors.narrow .author-row strong { padding: 0; font-size: 16px; }
@@ -421,7 +421,6 @@ footer [role='status'] { font-weight: 600; }
 @media (max-width: 760px) {
   .works section { grid-template-columns: 1fr; padding: 10px 16px; }
   .works .numbers { gap: 8px; }
-  .works .numbers li { border-radius: 18px; }
   .works .numbers button { min-width: 40px; line-height: 36px; font-size: 15px; }
   .tight .jump { min-width: 0; max-width: 100%; }
   .tight .jump .pages { overflow-x: auto; scrollbar-width: none; }
@@ -578,4 +577,29 @@ textarea { display: block; width: 100%; padding: 8px 10px; font: inherit; color:
   .links > li > span { flex-basis: 100%; margin-top: 6px; }
   .maker-sides { grid-template-columns: minmax(0, 1fr); padding-inline: 16px; }
   .chapter .square { width: 44px; min-height: 44px; }
+}
+
+/* One author across publishers: a section for each on the timeline, which its heading folds. */
+.part { position: absolute; left: 0; right: 0; border-top: 1px solid var(--ink); }
+.part:first-of-type { border-top: 0; }
+.shelf .part h2 { position: sticky; top: 38px; left: 0; z-index: 2; width: max-content; height: auto; padding: 0; }
+.part h2 button { display: flex; align-items: baseline; gap: 12px; height: 32px; padding: 0 16px; font-size: 18px; letter-spacing: 0.1em; line-height: 32px; text-transform: uppercase; background: var(--ink); color: var(--paper); cursor: pointer; }
+.part h2 button::before { content: '−'; width: 10px; }
+.part h2 button[aria-expanded='false']::before { content: '+'; }
+.shelf .part h2 small { font-size: 14px; letter-spacing: 0; text-transform: none; color: inherit; }
+.part h2 button:hover { background: var(--red); }
+.pubs { display: flex; flex-wrap: wrap; }
+.pubs button { min-height: 40px; padding: 0 14px; border: 1px solid var(--ink); cursor: pointer; }
+.pubs button + button { border-left: 0; }
+.pubs button small { font-size: 14px; color: var(--soft); }
+.pubs button:hover { color: var(--red); }
+.pubs button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.pubs button[aria-pressed='true'] small { color: inherit; }
+.shelf li em { flex: none; margin-left: auto; padding-left: 8px; font-size: 14px; font-style: normal; color: var(--soft); }
+.works h2 { position: sticky; top: 0; z-index: 1; padding: 6px 20px; font-size: 18px; background: var(--ink); color: var(--paper); }
+@media (max-width: 760px) {
+  .pubs { order: 1; }
+  .pubs button { padding: 0 9px; font-size: 15px; }
+  .person .jump { gap: 4px 14px; }
+  .works h2 { padding-inline: 16px; }
 }

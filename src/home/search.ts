@@ -1,3 +1,4 @@
+import { joinHits, personAt } from '../authors/people'
 import { find, linkTo, words, type Hit, type Kind } from '../comics/data'
 import { countOf, HEADS } from '../comics/Find'
 import dc from '../dc/events.json'
@@ -52,8 +53,9 @@ export async function search(query: string): Promise<{ groups: Group[]; missing:
     rows: hits.filter(({ h }) => h[0] === kind).map(({ h, p }: { h: Hit; p: { name: string; at: string } }) => (
       { href: `./${p.at}${linkTo(kind, h[1])}`, name: h[2], note: h[3], side: `${p.name}, ${countOf(h)}` })),
   })
+  const people: Group = { head: HEADS.creator, rows: joinHits(hits.filter(({ h }) => h[0] === 'creator').map(({ h, p }): [string, Hit] => [p.name.toLowerCase(), h]), query).map((p) => ({ href: personAt(p.id, './'), name: p.name, side: p.side })) }
   const lines = NAMED.filter((s) => asked.every((a) => s.words.some((w) => w.startsWith(a)))).map((s): Row => ({ href: `./storylines/#${s.id}`, name: s.name, side: s.side }))
-  const groups = [{ head: 'Events', rows: among(EVENTS, asked) }, of('character'), of('creator'), of('title'), { head: 'Iconic Storylines', rows: lines }, { head: 'On the Vertigo timeline', rows: among(VERTIGO, asked) }]
+  const groups = [{ head: 'Events', rows: among(EVENTS, asked) }, of('character'), people, of('title'), { head: 'Iconic Storylines', rows: lines }, { head: 'On the Vertigo timeline', rows: among(VERTIGO, asked) }]
   const first = (g: Group) => Number(g.rows.some((r) => exact(r.name)))
   return { groups: groups.filter((g) => g.rows.length).sort((a, b) => first(b) - first(a)), missing }
 }

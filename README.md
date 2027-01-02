@@ -12,6 +12,7 @@ npm run dev:dc     # the DC page, locally
 npm run dev:vertigo
 npm run dev:image
 npm run dev:storylines
+npm run dev:authors
 npm test           # data and filter tests
 npm run build      # static site in dist/
 npm run deploy     # scripts/deploy.sh: builds the latest main and puts it live (needs CLOUDFLARE_API_TOKEN)
@@ -82,7 +83,9 @@ Left out on purpose: collected editions, softcover, deluxe or omnibus reissues o
 
 ## Every comic
 
-"Marvel", "DC" and "Image" in the header are the lists of every comic. The first two live on the same pages as the events (`src/comics/`), at `#titles` (a bar per title), `#az` (every title from A to Z, with each run and its years), `#all` (every month in a row), `#date` (everything from one year, or one month of it) and `#authors` (everyone who wrote a comic). `#date-1991`, `#date-1991-04`, `#all-1991-04`, `#title-<id>`, `#character-<id>` and `#creator-<id>` open one thing. `#author-<id>` is what one person wrote as a timeline, and `#author-<id>-list` the same by title.
+"Marvel", "DC" and "Image" in the header are the lists of every comic. The first two live on the same pages as the events (`src/comics/`), at `#titles` (a bar per title), `#az` (every title from A to Z, with each run and its years), `#all` (every month in a row), and `#date` (everything from one year, or one month of it). `#date-1991`, `#date-1991-04`, `#all-1991-04`, `#title-<id>`, `#character-<id>` and `#creator-<id>` open one thing.
+
+Authors have a page of their own at `/authors/` (`src/authors/`), for all publishers at once: everyone who wrote a comic, `#author-<id>` for one person's timeline with a section per publisher, and `#author-<id>-list` for the same by title. Every author link and search result leads there, and so do the older addresses on the publishers' pages. People who never wrote, such as artists, have a page there with all their work. A comic by two publishers is in both sections and counts once.
 
 The data comes from the [Grand Comics Database™](https://www.comics.org/) under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Both must stay named and linked on the page. The packed files are too big for this repository, so they are made by three scripts and kept in a Cloudflare D1 database, which the Worker hands out under `/data/`:
 
