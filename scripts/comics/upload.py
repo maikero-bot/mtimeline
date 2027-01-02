@@ -54,8 +54,10 @@ def main(folder):
     for path in sorted(Path(folder).rglob('*.json')):
         body = path.read_text(encoding='utf-8')
         files.append((path.relative_to(folder).with_suffix('').as_posix(), hashlib.sha256(body.encode()).hexdigest()[:16], body))
-    if not any(key == 'marvel/index' for key, *_ in files) or not any(key == 'dc/index' for key, *_ in files):
-        sys.exit('STOP: both marvel and dc must be in the folder')
+    # Only the companies in the folder are touched. Others may have been uploaded from another computer.
+    here = {key.split('/')[0] for key, *_ in files}
+    if not here or any(f'{c}/index' not in {key for key, *_ in files} for c in here):
+        sys.exit('STOP: each company in the folder needs its index')
 
     database = re.search(r'"database_id":\s*"([0-9a-f-]{36})"', CONFIG.read_text())
     if not database:
@@ -65,7 +67,7 @@ def main(folder):
     query({'sql': TABLE})
     there, last = {}, ''
     while rows := query({'sql': 'SELECT key, hash FROM file WHERE key > ? ORDER BY key LIMIT 10000', 'params': [last]})[0]['results']:
-        there.update((r['key'], r['hash']) for r in rows)
+        there.update((r['key'], r['hash']) for r in rows if r['key'].split('/')[0] in here)
         last = rows[-1]['key']
     new = [f for f in files if there.get(f[0]) != f[1]]
     gone = sorted(there.keys() - {f[0] for f in files})
