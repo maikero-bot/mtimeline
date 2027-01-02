@@ -8,6 +8,6 @@ import { Home } from './Home'
 if (location.hash.length > 1) location.replace(`./marvel/${location.hash}`)
 else {
   startTheme()
-startWheel()
+  startWheel()
   createRoot(document.getElementById('root')!).render(<Home />)
 }
