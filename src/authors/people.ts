@@ -1,9 +1,9 @@
 import { words, type Book, type Entity, type Hit, type Series, type Writer } from '../comics/data'
-import { PUBLISHERS } from '../pages'
+import { publisherName, PUBLISHERS } from '../pages'
 
 /** The publishers as in the addresses of their data, in the order of the top bar. */
-export const PUBS = PUBLISHERS.map((p) => p.name.toLowerCase())
-export const nameOf = (pub: string) => PUBLISHERS.find((p) => p.name.toLowerCase() === pub)?.name ?? pub
+export const PUBS = PUBLISHERS.map((p) => p.key)
+export const nameOf = publisherName
 /** A person has one id at every publisher. This is their page, for pages next to it such as /dc/. */
 export const personAt = (id: string, up = '../') => `${up}authors/#author-${id}`
 

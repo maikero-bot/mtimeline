@@ -45,7 +45,7 @@ export function Overview({ narrow }: { narrow: boolean }) {
       <section>
         <div className="lines-head">
           <h2>Yours</h2>
-          <p>{own.length ? stored ? 'Saved on this computer.' : 'This browser doesn’t keep them. Copy the code of each one before you close the page.' : 'Link series and issues into a storyline of your own, in any order, across Marvel, DC and Image.'}</p>
+          <p>{own.length ? stored ? 'Saved on this computer.' : 'This browser doesn’t keep them. Copy the code of each one before you close the page.' : 'Link series and issues into a storyline of your own, in any order, across publishers.'}</p>
           <button type="button" className="btn" onClick={make}>Make a storyline</button>
           <a href="#code-">Add from a code</a>
         </div>

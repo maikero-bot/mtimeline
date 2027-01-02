@@ -42,7 +42,7 @@ export async function search(query: string): Promise<{ groups: Group[]; missing:
   const missing: string[] = []
   const hits = (await Promise.all(PUBLISHERS.map(async (p) => {
     try {
-      return (await find(query, p.name.toLowerCase())).map((h) => ({ h, p }))
+      return (await find(query, p.key)).map((h) => ({ h, p }))
     } catch {
       missing.push(p.name)
       return []
@@ -50,10 +50,10 @@ export async function search(query: string): Promise<{ groups: Group[]; missing:
   }))).flat().sort((a, b) => Number(exact(b.h[2])) - Number(exact(a.h[2])) || b.h[4] - a.h[4])
   const of = (kind: Kind): Group => ({
     head: HEADS[kind],
-    rows: hits.filter(({ h }) => h[0] === kind).map(({ h, p }: { h: Hit; p: { name: string; at: string } }) => (
+    rows: hits.filter(({ h }) => h[0] === kind).map(({ h, p }: { h: Hit; p: { name: string; at: string; key: string } }) => (
       { href: `./${p.at}${linkTo(kind, h[1])}`, name: h[2], note: h[3], side: `${p.name}, ${countOf(h)}` })),
   })
-  const people: Group = { head: HEADS.creator, rows: joinHits(hits.filter(({ h }) => h[0] === 'creator').map(({ h, p }): [string, Hit] => [p.name.toLowerCase(), h]), query).map((p) => ({ href: personAt(p.id, './'), name: p.name, side: p.side })) }
+  const people: Group = { head: HEADS.creator, rows: joinHits(hits.filter(({ h }) => h[0] === 'creator').map(({ h, p }): [string, Hit] => [p.key, h]), query).map((p) => ({ href: personAt(p.id, './'), name: p.name, side: p.side })) }
   const lines = NAMED.filter((s) => asked.every((a) => s.words.some((w) => w.startsWith(a)))).map((s): Row => ({ href: `./storylines/#${s.id}`, name: s.name, side: s.side }))
   const groups = [{ head: 'Events', rows: among(EVENTS, asked) }, of('character'), people, of('title'), { head: 'Iconic Storylines', rows: lines }, { head: 'On the Vertigo timeline', rows: among(VERTIGO, asked) }]
   const first = (g: Group) => Number(g.rows.some((r) => exact(r.name)))

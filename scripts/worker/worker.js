@@ -1,14 +1,20 @@
 import authors from './authors.html'
+import boom from './boom.html'
+import darkhorse from './darkhorse.html'
 import dc from './dc.html'
+import dynamite from './dynamite.html'
 import home from './home.html'
+import idw from './idw.html'
 import image from './image.html'
 import marvel from './marvel.html'
 import storylines from './storylines.html'
+import titan from './titan.html'
 import vertigo from './vertigo.html'
 
-const PAGES = { '/': home, '/marvel/': marvel, '/dc/': dc, '/image/': image, '/dc/vertigo/': vertigo, '/authors/': authors, '/storylines/': storylines }
+const LISTS = { marvel, dc, image, idw, darkhorse, boom, dynamite, titan }
+const PAGES = { '/': home, '/dc/vertigo/': vertigo, '/authors/': authors, '/storylines/': storylines, ...Object.fromEntries(Object.entries(LISTS).map(([key, page]) => [`/${key}/`, page])) }
 // The files that scripts/comics/pack.py makes, kept in a database by scripts/comics/upload.py.
-const DATA = /^\/data\/((?:marvel|dc|image)\/.{1,80})\.json$/
+const DATA = new RegExp(`^/data/((?:${Object.keys(LISTS).join('|')})/.{1,80})\\.json$`)
 const JSON_TYPE = { 'content-type': 'application/json; charset=utf-8', 'x-content-type-options': 'nosniff' }
 
 async function data(path, db) {

@@ -1,7 +1,7 @@
 import { monthAt, MONTHS, type Book } from '../comics/data'
 import { PUBLISHERS } from '../pages'
 
-/** Publisher in lower case, name, and year of the first issue. */
+/** Publisher (its key in pages.ts), name, and year of the first issue. */
 export type From = [of: string, name: string, began: number]
 export interface Part { name: string; books: Book[] }
 /** Comics from any number of series, in the order to read them. */
@@ -102,7 +102,7 @@ export function move(s: Story, part: number, run: number, by: -1 | 1): Story {
 }
 
 const text = (v: unknown, most: number) => (typeof v === 'string' ? v.slice(0, most) : '')
-const COMPANIES = new Set(PUBLISHERS.map((p) => p.name.toLowerCase()))
+const COMPANIES = new Set(PUBLISHERS.map((p) => p.key))
 /** A story from storage or from someone's code, with only what belongs in it, or null. */
 export function clean(raw: unknown): Story | null {
   if (!raw || typeof raw !== 'object') return null

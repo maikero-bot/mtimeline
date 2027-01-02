@@ -17,7 +17,7 @@ OWN = 50_000_000  # Added to Metron's ids, far above those of the Grand Comics D
 BOOKS = re.compile('paperback|hardcover|omnibus|digital|collection', re.I)
 REPRINT = re.compile(r'facsimile|true believers', re.I)
 FORMAT = {'Single Issue': 'ongoing series', 'Ongoing Series': 'ongoing series', 'Annual': 'ongoing series', 'Limited Series': 'limited series', 'One-Shot': 'one-shot', 'Graphic Novel': 'graphic novel'}
-IMPRINT = {'Vertigo Comics': 'Vertigo', 'DC Black Label': 'Black Label', 'Milestone Media': 'Milestone', 'Ultimate Comics': 'Ultimate', 'Top Cow': 'Top Cow', 'Ghost Machine': 'Ghost Machine'}
+IMPRINT = {'Vertigo Comics': 'Vertigo', 'DC Black Label': 'Black Label', 'Milestone Media': 'Milestone', 'Ultimate Comics': 'Ultimate', 'Top Cow': 'Top Cow', 'Archaia': 'Archaia', 'KaBOOM!': 'KaBOOM!', 'Hard Case Crime': 'Hard Case Crime', 'Top Shelf Productions': 'Top Shelf', 'IDW Dark': 'IDW Dark', 'Ghost Machine': 'Ghost Machine'}
 PART = {'Writer': ['Writer'], 'Script': ['Writer'], 'Story': ['Writer'], 'Plot': ['Writer'], 'Artist': ['Penciler', 'Inker'], 'Penciller': ['Penciler'], 'Breakdowns': ['Penciler'],
         'Layouts': ['Penciler'], 'Illustrator': ['Penciler', 'Inker'], 'Painter': ['Painter'], 'Inker': ['Inker'], 'Finishes': ['Inker'], 'Embellisher': ['Inker'], 'Colorist': ['Colorist'],
         'Letterer': ['Letterer'], 'Editor': ['Editor'], 'Senior Editor': ['Editor'], 'Cover': ['Cover artist']}

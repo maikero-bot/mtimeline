@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { words } from '../comics/data'
 import { Found } from '../Found'
+import { PUBLISHERS } from '../pages'
 import { Top } from '../Top'
 import { Burst } from './Burst'
 import { search } from './search'
@@ -46,7 +47,7 @@ export function Home() {
         </div>
       </main>
       <footer>
-        <span>Every Marvel, DC and Image comic, and Marvel’s and DC’s events. Unofficial fan project.</span>
+        <span>Every comic by {PUBLISHERS.slice(0, -1).map((p) => p.name).join(', ')} and {PUBLISHERS.at(-1)!.name}, and Marvel’s and DC’s events. Unofficial fan project.</span>
         <span>Data from the <a href="https://www.comics.org/">Grand Comics Database™</a> and <a href="https://metron.cloud/">Metron</a>, both under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</span>
       </footer>
     </div>

@@ -21,7 +21,8 @@ import json, re, sqlite3, sys, unicodedata, time
 from collections import Counter, defaultdict
 from pathlib import Path
 
-COMPANIES = ('marvel', 'dc', 'image')
+# In the order of src/pages.ts. A comic by two of them counts for the first in lists of authors.
+COMPANIES = ('marvel', 'dc', 'image', 'idw', 'darkhorse', 'boom', 'dynamite', 'titan')
 GROUP = 64
 OWN_FILE = 250
 SHARD = 3

@@ -1,4 +1,5 @@
 import { site } from 'site'
+import { keyAt } from '../pages'
 import type { Cover } from '../types'
 
 /** A published comic: database id, series id, number, year, month (0 if the source gives none), and for a creator's list, the parts they had. */
@@ -40,7 +41,7 @@ declare global {
   }
 }
 
-const company = site.publisher.toLowerCase()
+const company = keyAt(site.at)
 const kept = new Map<string, Promise<unknown>>()
 
 const get = (url: string, how?: RequestInit) => fetch(url, how).then((r) => {
