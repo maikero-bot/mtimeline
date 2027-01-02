@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useMemo, useRef } from 'react'
 import { MONTHS, type Book } from '../comics/data'
 import { seriesOf, when, type Story } from './story'
 
@@ -39,20 +39,6 @@ export function Thread({ story: s, selected, onOpen }: { story: Story; selected?
     }
     return { lanes, tiles, parts, dates, width: x }
   }, [s])
-
-  // The wheel moves through the story, as on the other timelines. With Shift it moves between lanes.
-  useEffect(() => {
-    const el = box.current!
-    const on = (ev: WheelEvent) => {
-      if (ev.ctrlKey || Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return
-      ev.preventDefault()
-      const by = ev.deltaMode === 1 ? ev.deltaY * 30 : ev.deltaY
-      if (ev.shiftKey) el.scrollTop += by
-      else el.scrollLeft += by
-    }
-    el.addEventListener('wheel', on, { passive: false })
-    return () => el.removeEventListener('wheel', on)
-  }, [])
 
   const middle = (lane: number) => HEAD + lane * LANE + LANE / 2
   const path = tiles.map((t, i) => {

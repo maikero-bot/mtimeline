@@ -19,7 +19,7 @@ export function StoryPage({ story: s, list, narrow }: { story: Story; list: bool
   const own = mine().some((m) => m.id === s.id)
   const books = booksOf(s)
   const reader = hasReader()
-  const read = (b: Book) => { const [, name, began] = s.series[b[1]]; openComic([name, began], b[2]) }
+  const read = (b: Book) => { const [, name, began] = s.series[b[1]]; openComic([name, began], b[2], b[3]) }
   const show = (b: Book) => { setOpen(b); read(b) }
   useEffect(() => {
     const esc = (ev: KeyboardEvent) => ev.key === 'Escape' && setOpen(undefined)
