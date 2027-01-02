@@ -55,8 +55,10 @@ New comics of every publisher on the site come from [Metron](https://metron.clou
 3. Run `python3 scripts/comics/metron.py comics.sqlite metron-issues.json`. Look at what it prints:
    - **names alone** should have at least ten right for each wrong.
    - **new comics** should be higher than last week's by roughly 20 to 40.
-4. `python3 scripts/comics/pack.py comics.sqlite data/out`, then `python3 scripts/comics/upload.py data/out`. The upload is live at once, without a deploy.
-5. If a count fell or looks wrong, don't upload. Say so in the report.
+4. `python3 scripts/comics/pack.py comics.sqlite data/out`.
+5. Find covers for the new titles: `NODE_USE_ENV_PROXY=1 node scripts/title-covers.mjs data/out <cache folder> 190 metron-issues.json`. The owner's project keeps the cache as `title-covers/cache`. It needs `COMIC_VINE_KEY` for Comic Vine's covers, and without it only adds Metron's. Covers that are already there stay. Each publisher's count should be the same as before or a little higher. If Comic Vine refuses, go on with what there is: the next week's run picks up the rest. Look at a few of the new covers, and commit `scripts/comics/covers/`.
+6. Run `pack.py` again, so that it takes in the new covers, then `python3 scripts/comics/upload.py data/out`. The upload is live at once, without a deploy.
+7. If a count fell or looks wrong, don't upload. Say so in the report.
 
 A newer copy of the Grand Comics Database replaces Metron for the months it covers. It comes from <https://www.comics.org/download/> with a free account, or from the Library of Congress without one, though later. Run `extract.py` on it, then the steps above.
 
